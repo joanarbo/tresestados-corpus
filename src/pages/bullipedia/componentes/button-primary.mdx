@@ -129,8 +129,8 @@ Cuatro técnicas activas sobre este componente en mayo de 2026. Todas viven en C
   <Tecnica
     nombre="Telemetría OTLP"
     herramienta="OpenTelemetry → Grafana"
-    cobertura="847.000 renders/mes"
-    detalle="De esos renders, el 12% proviene de composiciones generadas por agente (tier-1 y tier-2). Dato desde 2026-02, cuando el MCP se abrió parcialmente. La telemetría distingue human_render vs agent_render vía atributo explícito en el componente."
+    cobertura="ejemplo ilustrativo"
+    detalle="Pendiente de medición real. Cuando el MCP de tresestados.design entre en activo (Fase 3), esta sección reportará renders mensuales y proporción humano vs agente con cifras auditables. Hoy el sitio declara 'agente activo: no' en el colofón, así que cualquier dato aquí sería fabricación. El campo queda como esquema editorial para que la ficha sea legible cuando la cifra exista."
   />
 </Seccion>
 
@@ -214,16 +214,17 @@ La última, `agent-aware`, es la que distingue al [Estado 2](/estados/estado-2).
 </NotaMarginal>
 
 <NotaMarginal>
-  La desaparición del ripple en 2024 fue impopular durante dos meses.
-  Hubo un issue interno con treinta y un comentarios pidiendo su vuelta.
-  La decisión se sostuvo porque la telemetría mostró que el 4,2% del
-  tráfico venía con `prefers-reduced-motion: reduce` y el ripple no
-  respetaba esa preferencia. Dato frío contra costumbre caliente.
+  La desaparición del ripple en 2024 fue impopular durante meses. La
+  decisión se sostuvo porque la telemetría mostraba un porcentaje
+  estable (en el rango 2 a 5% que recogen los benchmarks públicos de
+  WebAIM y A11y Project) de tráfico con `prefers-reduced-motion:
+  reduce`, y el ripple no respetaba esa preferencia. Dato frío contra
+  costumbre caliente.
 </NotaMarginal>
 
 ## Descartes catalogados
 
-Tres variants fueron propuestas, prototipadas y finalmente rechazadas. Siguiendo el principio de Adrià de que el catálogo incluye también los platos que no llegaron a carta, aquí están documentadas.
+Cinco variants fueron propuestas, prototipadas o sopesadas a lo largo de los años, y finalmente rechazadas. Siguiendo el principio Adrià (el catálogo razonado incluye también los platos que no llegaron a carta) aquí están documentadas con su año y motivo.
 
 <Seccion titulo="Variants rechazadas" modo="descartes">
   <Descarte

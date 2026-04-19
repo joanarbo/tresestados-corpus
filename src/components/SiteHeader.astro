@@ -240,63 +240,52 @@ const currentLabel = (() => {
     display: inline;
   }
 
-  /* Mobile <720px: navbar mejorado para entendimiento.
-   * - Breadcrumb visible: el lector ve "▸ Estado 3 · Plástico" debajo
-   *   del logo, sabiendo dónde está antes de mirar la nav.
-   * - Estados se compactan a "Estado 01 / 02 / 03" para que el grupo
-   *   se lea como secuencia y no como tres items inconexos.
-   * - Grupos verticales con label visible (Editorial / Estados),
-   *   diferenciando funciones del corpus. */
+  /* Mobile <720px: navbar fluida, una sola línea legible. Sin
+   * breadcrumb redundante (el active state en la nav ya marca dónde
+   * está el lector), sin labels de grupo (añadían ruido), sin
+   * separadores horizontales adicionales. Los cinco items fluyen
+   * separados por un punto sutil, con el activo subrayado en rojo
+   * accent. */
   @media (max-width: 720px) {
     .site-header__inner {
       flex-direction: column;
       align-items: stretch;
       gap: var(--space-3);
-      padding-bottom: var(--space-4);
+      padding-bottom: var(--space-3);
     }
+    /* Breadcrumb oculto en mobile: redundante con active state. */
     .site-header__breadcrumb {
-      display: block;
-      padding-top: var(--space-2);
-      border-top: 1px solid var(--border-rule);
+      display: none;
     }
+    /* Aplanar grupos: la nav se ve como una sola tira fluida. */
     .site-header__groups {
-      flex-direction: column;
-      gap: var(--space-3);
-      padding-top: var(--space-2);
-      border-top: 1px solid var(--border-rule);
-    }
-    .site-header__group {
       flex-direction: row;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: var(--space-2) var(--space-3);
+      gap: 0 var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-rule);
+    }
+    .site-header__group {
+      display: contents;
     }
     .site-header__group-label {
-      min-width: 5em;
+      display: none;
+    }
+    .site-header__group-items {
+      display: contents;
     }
     .site-header__nav a {
-      padding-block: 0;
+      padding-block: var(--space-1);
     }
-    /* En mobile dentro del grupo Estados muestro solo "Estado 01" /
-     * "Estado 02" / "Estado 03" (corto), no el subtitulo Clásico/etc.,
-     * para que la secuencia se lea como tres números consecutivos. */
+    /* En mobile mostrar la versión corta numérica de los Estados
+     * (01 / 02 / 03) y la versión completa de Manifiesto / Colofón. */
     .site-header__group:nth-child(2) .site-header__nav-full {
       display: none;
     }
     .site-header__group:nth-child(2) .site-header__nav a::before {
-      content: "Estado";
+      content: "Estado ";
       color: var(--text-muted);
-      margin-right: 0.4em;
-    }
-    .site-header__group:nth-child(2) .site-header__nav-short {
-      font-size: var(--step--2);
-    }
-    /* Quitar el "Estado" prefix repetido para los items 2 y 3, dejando
-     * un grupo: Estados · Estado 01 · 02 · 03. */
-    .site-header__group:nth-child(2) li:nth-child(n+2) .site-header__nav a::before {
-      content: "·";
-      color: var(--text-muted);
-      margin-right: 0.4em;
     }
   }
 </style>

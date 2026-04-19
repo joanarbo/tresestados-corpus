@@ -97,7 +97,7 @@ Las notas marginales y los TL;DR están escritos a mano en el MDX. La mutación 
 
 <h3 id="demo-geo">Demo tres · Ejemplo geográfico</h3>
 
-Los casos citados a continuación cambian según tu zona horaria. En España hoy puedes identificar fácilmente a <EjemploGeo ES={["BBVA", "Glovo", "Seat"]} UK={["Monzo", "Revolut", "Ocado"]} DE={["SAP Fiori", "N26", "Zalando"]} US={["Stripe", "Amazon Alexa", "IBM Carbon"]} LATAM={["Rappi", "Nubank", "Mercado Libre"]} fallback={["Stripe", "IBM Carbon", "Amazon Alexa"]} /> como compañías que operan ya con alguna forma de Estado 2 en sus design systems.
+Los casos citados a continuación cambian según tu zona horaria. En España hoy puedes leer una lista cualitativa de design systems públicos como <EjemploGeo ES={["BBVA Sky", "Polaris (Shopify)", "Carbon (IBM)"]} UK={["Polaris (Shopify)", "GOV.UK", "Carbon (IBM)"]} DE={["SAP Fiori", "Polaris (Shopify)", "Carbon (IBM)"]} US={["Polaris (Shopify)", "Carbon (IBM)", "Lightning (Salesforce)"]} LATAM={["Polaris (Shopify)", "Carbon (IBM)", "Material Design"]} fallback={["Polaris (Shopify)", "Carbon (IBM)", "Lightning (Salesforce)"]} /> cuyos repositorios públicos contienen elementos compatibles con lo que aquí llamamos Estado 2 (tokens en JSON, contract tests, exposición vía API documentada). La lista es inevitablemente parcial; el ejercicio es ilustrativo.
 
 La detección usa `Intl.DateTimeFormat().resolvedOptions().timeZone`, que el navegador proporciona sin cookies. Si la zona horaria no encaja en una región conocida, se cae al listado global.
 
@@ -151,10 +151,10 @@ La séptima regla es la que separa un Estado 3 serio de una copia *techno-soluti
 ### Lo que hay hoy
 
 - HTML semántico y progresive enhancement.
-- CSS con `oklch()` (disponible en todos los navegadores modernos desde 2023).
+- CSS con `oklch()` (Baseline cross-browser desde mayo de 2023).
 - `Intl.DateTimeFormat` (ECMAScript 2012).
 - `localStorage` (Web Storage API, 2009).
-- `IntersectionObserver` (2016).
+- `IntersectionObserver` (Chrome 51 en 2016, cross-browser estable desde Safari 12.1 en marzo de 2019).
 - Ninguna dependencia cliente pesada. Sin framework. Sin build step de IA.
 
 ### Lo que vendrá en Fase 3
