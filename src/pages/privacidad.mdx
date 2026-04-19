@@ -1,0 +1,41 @@
+---
+layout: ../layouts/EssayLayout.astro
+title: Privacidad
+description: Política mínima de tratamiento de datos en tresestados.design. Sin cookies propias, sin telemetría individual, sin analítica con PII. La deontología del corpus aplicada al tratamiento del lector.
+cat: "098"
+kind: seccion
+subtitle: Lo que el sitio recoge, lo que no recoge, dónde vive el corpus, y cómo ejercer derechos RGPD. Política mínima editorial, no plantilla legal genérica.
+published: 2026-05
+reading: 3 min
+pathname: /privacidad
+---
+
+## Qué datos no se recogen
+
+El sitio no inserta cookies propias, no contiene scripts de analítica con PII, no perfila al lector individualmente, no comparte datos con terceros, no usa pixel tracking, no carga fuentes desde servidores externos, no embebe vídeos con cookies (los vídeos del colofón usan `youtube-nocookie.com` en modo privacy-enhanced).
+
+Las mutaciones deterministas de [`/estados/estado-3`](/estados/estado-3) leen datos del navegador (hora local, scroll, zona horaria, historial en `localStorage`) pero **nada de eso sale del navegador**. Todo vive en tu equipo y se desactiva con un click desde el contador sticky.
+
+## Cookies que el hosting puede establecer
+
+El sitio se sirve desde Netlify. Netlify puede establecer hasta dos cookies de sesión técnicas (`nf_jwt`, `_netlify_session`) usadas exclusivamente para enrutamiento interno y prevención de fraude. No están bajo control editorial. La política completa de Netlify está en [netlify.com/privacy](https://www.netlify.com/privacy/).
+
+Si en una fase futura el sitio incorpora analítica agregada (Plausible o equivalente, sin cookies, sin PII), se anunciará con cambio de versión visible en el [colofón](/colofon) antes de activarse. La séptima regla deontológica del [Estado 3](/estados/estado-3#deontologia) cubre este compromiso.
+
+## Dónde vive el corpus
+
+El contenido editorial vive en un repositorio git público en GitHub bajo licencia CC BY-NC-SA 4.0 para texto y diagramas, MIT para código. El sitio compilado se aloja en Netlify (CDN global). No hay base de datos. No hay backend con datos del lector. Si Netlify desapareciera mañana, el corpus completo seguiría disponible en el repo y podría redesplegarse en cualquier hosting estático.
+
+## Derechos RGPD
+
+Como no se recogen datos personales identificables, los derechos de acceso, rectificación, supresión, oposición y portabilidad no aplican a este sitio. Si recibes correspondencia desde una dirección de tresestados.design (improbable: el dominio no envía correos automatizados), puedes ejercer cualquiera de esos derechos escribiendo a:
+
+**[hola@joanarbo.com](mailto:hola@joanarbo.com?subject=RGPD%20%C2%B7%20tresestados.design)**
+
+Respuesta garantizada en 30 días, normalmente en menos de 48 horas.
+
+## Editor responsable
+
+Joan Arbó · NIF disponible bajo solicitud · Contacto editorial: [hola@joanarbo.com](mailto:hola@joanarbo.com).
+
+Esta política es revisable. Cualquier cambio se anuncia en [`/cambios`](/cambios) con fecha y razón. Última revisión: 2026-05.

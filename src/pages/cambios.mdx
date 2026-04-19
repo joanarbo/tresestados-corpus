@@ -1,0 +1,51 @@
+---
+layout: ../layouts/EssayLayout.astro
+title: Cambios
+description: Bitácora editorial del corpus. Cada publicación, revisión sustantiva y decisión de método queda registrada con fecha. No es git log; es el latido público del sitio.
+cat: "097"
+kind: seccion
+subtitle: Bitácora editorial del corpus. Cada publicación, revisión sustantiva y decisión de método queda registrada aquí con fecha. No es el git log; es el latido público del sitio.
+published: 2026-05
+reading: 2 min
+pathname: /cambios
+---
+
+import Hito from "../components/Hito.astro";
+
+## 2026-05
+
+<Hito date="2026-05-22" iso="2026-05-22">Lanzamiento público bajo dominio propio.</Hito>
+
+Migración del subdominio Netlify a `tresestados.design`. Configuración de SSL automático. Página `/404` con voz editorial. Política de privacidad mínima en `/privacidad`. Firma "Editor · Joan Arbó" añadida al pie de cada pieza con mailto pre-poblado para correcciones. Feed RSS en `/feed.xml`. Esta misma página `/cambios` inaugurada como bitácora pública.
+
+Renombrada la fase del sitio en el colofón: de **Fase 0 · Shell editorial** a **Fase 1 · Shell editorial · primeras demostraciones**. El nombre antiguo subestimaba lo construido.
+
+<Hito date="2026-05-19" iso="2026-05-19">Ficha Nº 0247 · Button primary publicada.</Hito>
+
+Primera ficha completa de Bullipedia con disección Guillamet: nueve tokens consumidos, cuatro técnicas de governance activas, genealogía 2019 a 2026, cinco descartes catalogados. Estrena `FichaLayout`, ocho componentes ficha (`Header`, `Fotografia`, `Seccion`, `TokenConsumido`, `Tecnica`, `NotaMarginal`, `Descarte`, `GenealogiaNodo`) y `ButtonPreview` para la fotografía canónica.
+
+<Hito date="2026-05-19" iso="2026-05-19">Estado 3 reescrito como página-demostración.</Hito>
+
+Cinco mutaciones deterministas activas en el navegador: cromatismo temporal por hora local, densidad editorial adaptativa por velocidad de scroll, ejemplo geográfico por zona horaria, camino de lectura por historial local, contador de mutaciones sticky con desactivación granular. Séptima regla deontológica añadida: toda mutación en Fase 0 es determinista y declarada. Diagrama axonométrico SVG inline (Eisenman) del ciclo de vida del componente.
+
+<Hito date="2026-05-15" iso="2026-05-15">Cuatro piezas nuevas en el corpus.</Hito>
+
+Publicadas Nº 010 (Recetas agénticas · Paralelismo con contextos aislados), Nº 007 (Bullipedia · Técnicas · RAG con chunking coherente), Nº 030 (Casos · Rescate Leader Summaries) y Nº 032 (Glosario · Soberanía del dato y memoria externa). Marginalias cruzadas insertadas en `/manifiesto` y `/estados/estado-2` apuntando al caso Nº 030.
+
+<Hito date="2026-05-12" iso="2026-05-12">Diferenciación visual Adrià.</Hito>
+
+Sistema de catalogación Guillamet con número en cada pieza (`№ 001 · MANIFIESTO`). Set de ocho iconos custom monolínea (corpus, ficha, hito, pendiente, descarte, externo, referencia, rule). Navegador del corpus flotante en esquina inferior derecha (desktop ≥960px) con localStorage. Tres decoradores arquitectónicos: regla vertical de lomo, corner brackets en cada hero, fleurón de cierre.
+
+<Hito date="2026-05-08" iso="2026-05-08">Restyle Tramontana + media de referencia.</Hito>
+
+Migración de jerarquía sans-first a serif-first (Tiempos Headline + Tiempos Text). Componentes `Figure` y `VideoEmbed` nuevos. Tres imágenes históricas en dominio público: Minard 1869, Mendeléyev 1869, Unigrid NPS. Cuatro vídeos de referencia con poster + play opt-in privacy-enhanced.
+
+<Hito date="2026-05-01" iso="2026-05-01">Fase 0 desplegada.</Hito>
+
+Seis páginas iniciales: home, manifiesto, los tres estados, colofón. Tipografía Klim con fallback robusto. Paleta crema-tinta-rojo en OKLCH. Componente `Hito`, `Marginalia`, `RutaSelector`. Footer con triangulación a `joanarbo.com` e `institutoagentico.com`.
+
+## Cómo se mantiene esta bitácora
+
+Cada cambio sustantivo del corpus se registra aquí en menos de 48 horas. Las correcciones tipográficas o de microcopy no entran. Las decisiones de método (incorporar una técnica, cambiar la deontología, abrir o cerrar una familia de fichas) sí. Si echas en falta un cambio, escribe a [hola@joanarbo.com](mailto:hola@joanarbo.com?subject=/cambios%20%C2%B7%20entrada%20faltante) y se añade.
+
+Esta página tiene también [feed RSS](/feed.xml).

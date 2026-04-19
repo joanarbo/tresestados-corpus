@@ -86,6 +86,16 @@ const canonical = Astro.props.canonical ?? fm.canonical;
       <div class="essay__coda" aria-hidden="true">
         <span class="essay__fleuron">⁕</span>
       </div>
+      <footer class="essay__signoff">
+        <p class="essay__autoria">
+          Editor · <a href="https://joanarbo.com" rel="external">Joan Arbó</a>
+          <span class="essay__signoff-sep" aria-hidden="true">·</span>
+          <a
+            class="essay__correccion"
+            href={`mailto:hola@joanarbo.com?subject=Correcci%C3%B3n%20%C2%B7%20N%C2%BA%20${numero}%20${encodeURIComponent(titulo)}`}
+          >Proponer corrección</a>
+        </p>
+      </footer>
     </div>
   </article>
 </BaseLayout>

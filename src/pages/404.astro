@@ -1,0 +1,178 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La pieza solicitada no está en el corpus. Vuelve al manifiesto o consulta el navegador del corpus."
+  pathname="/404"
+>
+  <main class="not-found">
+    <div class="not-found__inner">
+      <p class="not-found__eyebrow">Error · 404 · Pieza no catalogada</p>
+      <h1 class="not-found__title">
+        Esta dirección no figura en el catálogo.
+      </h1>
+      <p class="not-found__lead serif">
+        El corpus de tresestados.design es deliberadamente acotado.
+        Lo que está fuera de él, no existe aquí.
+      </p>
+
+      <blockquote class="not-found__quote">
+        <p class="serif">
+          <em>
+            "El plato que no entró en el catálogo razonado nunca fue plato
+            del Bulli."
+          </em>
+        </p>
+        <cite class="mono">Adrià, paráfrasis editorial</cite>
+      </blockquote>
+
+      <div class="not-found__paths">
+        <p class="mono">Caminos sugeridos</p>
+        <ul>
+          <li>
+            <a href="/manifiesto">→ Leer el manifiesto</a>
+          </li>
+          <li>
+            <a href="/">→ Volver a la portada</a>
+          </li>
+          <li>
+            <a href="/colofon#estado">→ Consultar el estado del corpus</a>
+          </li>
+        </ul>
+      </div>
+
+      <p class="not-found__pie mono">
+        Si llegaste aquí desde un enlace que dabas por correcto, escribe a
+        <a href="mailto:hola@joanarbo.com?subject=404%20en%20tresestados.design">
+          hola@joanarbo.com
+        </a>
+        e indícanos la URL. Lo arreglamos.
+      </p>
+    </div>
+  </main>
+
+  <style>
+    .not-found {
+      max-width: var(--measure-prose);
+      margin: 0 auto;
+      padding: var(--space-7) var(--space-5) var(--space-8);
+    }
+
+    .not-found__inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .not-found__eyebrow {
+      font-family: var(--font-sans);
+      font-size: var(--step--2);
+      letter-spacing: var(--tracking-unigrid);
+      text-transform: uppercase;
+      color: var(--text-accent);
+      margin: 0;
+    }
+
+    .not-found__title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: var(--step-5);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--tracking-tight);
+      color: var(--text-primary);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .not-found__lead {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--step-2);
+      line-height: var(--lh-heading);
+      color: var(--text-muted);
+      max-width: 42ch;
+      margin: 0;
+    }
+
+    .not-found__quote {
+      margin: var(--space-5) 0;
+      padding: var(--space-4) 0;
+      border-top: 1px solid var(--accent-rule);
+      border-bottom: 1px solid var(--accent-rule);
+      text-align: center;
+    }
+
+    .not-found__quote p {
+      font-family: var(--font-serif);
+      font-size: var(--step-1);
+      line-height: var(--lh-heading);
+      color: var(--text-primary);
+      margin: 0 0 var(--space-2);
+    }
+
+    .not-found__quote cite {
+      font-family: var(--font-mono);
+      font-size: var(--step--2);
+      letter-spacing: var(--tracking-wide);
+      color: var(--text-muted);
+      font-style: normal;
+    }
+
+    .not-found__paths {
+      margin-top: var(--space-3);
+    }
+
+    .not-found__paths p {
+      font-family: var(--font-mono);
+      font-size: var(--step--2);
+      letter-spacing: var(--tracking-unigrid);
+      text-transform: uppercase;
+      color: var(--text-accent);
+      margin: 0 0 var(--space-3);
+    }
+
+    .not-found__paths ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .not-found__paths a {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: var(--step-1);
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-rule);
+      padding-bottom: 0.15em;
+      transition: border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
+    }
+
+    .not-found__paths a:hover,
+    .not-found__paths a:focus-visible {
+      color: var(--text-accent);
+      border-color: var(--text-accent);
+    }
+
+    .not-found__pie {
+      margin-top: var(--space-7);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-rule);
+      font-family: var(--font-mono);
+      font-size: var(--step--2);
+      color: var(--text-muted);
+      line-height: var(--lh-body);
+    }
+
+    .not-found__pie a {
+      color: var(--text-accent);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  </style>
+</BaseLayout>

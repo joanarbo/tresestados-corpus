@@ -73,6 +73,20 @@ const kind = Astro.props.kind ?? fm.kind ?? "ensayo";
       <div class="essay__coda" aria-hidden="true">
         <span class="essay__fleuron">⁕</span>
       </div>
+      <footer class="essay__signoff">
+        <p class="essay__autoria">
+          Editor · <a href="https://joanarbo.com" rel="external">Joan Arbó</a>
+          {cat && (
+            <>
+              <span class="essay__signoff-sep" aria-hidden="true">·</span>
+              <a
+                class="essay__correccion"
+                href={`mailto:hola@joanarbo.com?subject=Correcci%C3%B3n%20%C2%B7%20N%C2%BA%20${cat}%20${encodeURIComponent(title)}`}
+              >Proponer corrección</a>
+            </>
+          )}
+        </p>
+      </footer>
     </div>
   </article>
 </BaseLayout>
@@ -239,6 +253,35 @@ const kind = Astro.props.kind ?? fm.kind ?? "ensayo";
     font-size: var(--step-3);
     color: var(--text-accent);
     letter-spacing: 0.3em;
+  }
+
+  .essay__signoff {
+    margin-top: var(--space-5);
+    padding-top: var(--space-3);
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .essay__signoff a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-rule);
+    padding-bottom: 0.1em;
+  }
+
+  .essay__signoff a:hover,
+  .essay__signoff a:focus-visible {
+    color: var(--text-accent);
+    border-color: var(--text-accent);
+  }
+
+  .essay__signoff-sep {
+    margin: 0 0.6em;
+    opacity: 0.55;
   }
 
   /* H2 Tramontana: numeración §N en sans-caps tracked antes del título, thin rule */
