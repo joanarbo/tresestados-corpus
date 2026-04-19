@@ -89,11 +89,12 @@ export const corpus: CorpusEntry[] = [
   },
   {
     cat: "007",
-    title: "Bullipedia · Técnicas",
+    title: "Bullipedia · Técnicas · RAG con chunking coherente",
     kind: "ficha",
-    status: "planned",
+    status: "published",
     phase: 2,
-    date: "2027-Q1",
+    path: "/bullipedia/tecnicas/rag-chunking-coherente",
+    date: "2026-Q4",
   },
   {
     cat: "008",
@@ -113,11 +114,12 @@ export const corpus: CorpusEntry[] = [
   },
   {
     cat: "010",
-    title: "Recetas agénticas",
+    title: "Recetas agénticas · Paralelismo con contextos aislados",
     kind: "seccion",
-    status: "planned",
+    status: "published",
     phase: 2,
-    date: "2027-Q1",
+    path: "/recetas-agenticas/paralelismo-contextos-aislados",
+    date: "2026-Q4",
   },
   {
     cat: "011",
@@ -150,6 +152,36 @@ export const corpus: CorpusEntry[] = [
     status: "planned",
     phase: 4,
     date: "2027-Q3",
+  },
+
+  // Casos documentados (nueva familia)
+  {
+    cat: "030",
+    title: "Casos · Rescate de un negocio de contenido",
+    kind: "ficha",
+    status: "published",
+    phase: 2,
+    path: "/casos/rescate-leader-summaries",
+    date: "2026-Q4",
+  },
+  {
+    cat: "031",
+    title: "Casos · Catálogo abierto",
+    kind: "ficha",
+    status: "planned",
+    phase: 2,
+    date: "pendiente",
+  },
+
+  // Glosario editorial (nueva familia)
+  {
+    cat: "032",
+    title: "Glosario · Soberanía del dato y memoria externa",
+    kind: "ficha",
+    status: "published",
+    phase: 2,
+    path: "/glosario/soberania-dato-memoria-externa",
+    date: "2026-Q3",
   },
 
   // Figures publicadas (dentro de ensayos)

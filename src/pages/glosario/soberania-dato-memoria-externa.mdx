@@ -1,0 +1,35 @@
+---
+layout: ../../layouts/EssayLayout.astro
+title: Soberanía del dato y memoria externa
+description: Dos conceptos que el corpus usa repetidamente y que conviene definir con precisión. Ambos heredados de la metodología agéntica documentada por Eugenio Oller, ambos reformulados aquí en clave de design system.
+cat: "032"
+kind: glosario
+subtitle: Dos conceptos operativos que aparecen en el corpus y conviene fijar con precisión. Ambos heredados del campo agéntico amplio, ambos reformulados en clave de design system.
+published: 2026-Q3
+reading: 3 min
+pathname: /glosario/soberania-dato-memoria-externa
+---
+
+## Soberanía del dato
+
+**Definición**. Capacidad efectiva de exportar, migrar y poseer el contenido propio sin depender de un proveedor que pueda revocar el acceso.
+
+**En este corpus**. Aplicado a design systems significa: nunca alojar el sistema completo en una herramienta cuyos formatos de exportación sean incompletos. Si tu sistema vive solo en Figma sin tokens en JSON exportables en repo, no eres soberano de tu propio sistema. Si tu documentación vive solo en Notion sin script de exportación a markdown, tampoco. La regla práctica: un sistema cuyo backup no puedes generar mañana en menos de una hora no es tuyo.
+
+**Dónde aparece**. En el [Estado 2 · Agéntico](/estados/estado-2), como condición previa para que las técnicas de governance tengan sentido. En el [caso Nº 030](/casos/rescate-leader-summaries) como diagnóstico inicial del rescate.
+
+## Memoria externa
+
+**Definición**. Conjunto de fuentes consultables por un agente LLM mediante recuperación semántica, en lugar de inyectar todo el conocimiento dentro del modelo o del prompt.
+
+**En este corpus**. Aplicado a design systems significa: el agente no debe *saber* cómo es el `<Button>` por entrenamiento; debe *consultar* el corpus del sistema cada vez que lo necesite. La consecuencia operativa: tu sistema necesita estar en formato consultable (markdown estructurado, JSON normalizado, base vectorial) y necesita exponer una interfaz de consulta (típicamente MCP). Sin memoria externa estructurada, el agente alucina; con ella, extiende lo existente.
+
+**Dónde aparece**. En la técnica [Nº 007 · RAG con chunking coherente](/bullipedia/tecnicas/rag-chunking-coherente). En el [Estado 3 · Plástico](/estados/estado-3) como condición técnica para la auto-generación. En la deontología del agente del [colofón](/colofon#deontologia).
+
+## Por qué juntos
+
+Soberanía del dato y memoria externa son las dos caras de la misma decisión arquitectural. Sin soberanía no puedes construir memoria externa propia: dependerías de la API del proveedor que ya te bloqueó. Sin memoria externa, la soberanía no se aprovecha: tienes los datos pero el agente no los usa. Las dos juntas son la condición mínima para entrar al Estado 2.
+
+## Origen del par
+
+Estos dos conceptos vienen del campo agéntico amplio (no son invenciones de este sitio). La formulación que el corpus toma como referencia es la de Eugenio Oller en su rescate de Leader Summaries (2024 a 2025), [documentado como caso Nº 030](/casos/rescate-leader-summaries). La aplicación al dominio del design system es interpretación editorial firmada por Joan Arbó.
