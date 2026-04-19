@@ -27,19 +27,25 @@
   --space-9: 6rem;
   --space-10: 8rem;
 
-  /* Primitive · typography family */
+  /* Primitive · typography family
+   * Tramontana-style serif-first hierarchy:
+   * - display & headings: Tiempos Headline (serif display)
+   * - body roman: Tiempos Text Regular
+   * - italic / citas / marginalia: Tiempos Text Italic
+   * - eyebrows / labels / nav: Founders Grotesk small-caps tracked
+   * - fechas tabulares: Söhne Mono */
   --font-display:
-    "Söhne Breit", "Founders Grotesk", ui-sans-serif, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    "Tiempos Headline", "Tiempos Text", ui-serif, Charter, "Iowan Old Style",
+    "Apple Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-serif:
+    "Tiempos Text", ui-serif, Charter, "Iowan Old Style", "Apple Garamond",
+    Georgia, Cambria, "Times New Roman", Times, serif;
   --font-sans:
     "Founders Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont,
     "Segoe UI", Helvetica, Arial, sans-serif;
   --font-mono:
     "Söhne Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
-  --font-serif:
-    "Tiempos Text", ui-serif, Charter, "Iowan Old Style", "Apple Garamond",
-    Georgia, Cambria, "Times New Roman", Times, serif;
 
   /* Primitive · type scale (Utopia-style fluid) */
   --step--2: clamp(0.75rem, 0.73rem + 0.12vw, 0.8125rem);
@@ -92,6 +98,9 @@
   --border-rule: var(--p-papel-sombra);
   --border-strong: var(--p-tinta);
   --border-accent: var(--p-rojo);
+
+  /* Accent rule para pull quotes y separadores suaves (Tramontana) */
+  --accent-rule: color-mix(in oklch, var(--p-rojo) 35%, transparent);
 
   /* Focus ring */
   --focus-ring: 2px solid var(--p-rojo);

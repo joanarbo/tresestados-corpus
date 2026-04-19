@@ -21,8 +21,8 @@ const { date, iso } = Astro.props;
   }
 
   .hito__dot {
-    width: 0.5em;
-    height: 0.5em;
+    width: 0.45em;
+    height: 0.45em;
     border-radius: 50%;
     background: var(--text-accent);
     display: inline-block;
@@ -31,13 +31,16 @@ const { date, iso } = Astro.props;
   }
 
   .hito__date {
-    color: var(--text-accent);
-    font-feature-settings: "tnum";
-    font-size: 0.9em;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    font-size: 0.85em;
     letter-spacing: var(--tracking-wide);
   }
 
   .hito__label {
-    color: var(--text-primary);
+    color: var(--text-muted);
+    font-family: var(--font-serif);
+    font-style: italic;
   }
 </style>

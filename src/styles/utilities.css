@@ -72,23 +72,41 @@
 }
 
 /* Tags editoriales */
+/* Eyebrow Tramontana: sans-caps tracked, no mono. */
 .eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: var(--step--2);
   letter-spacing: var(--tracking-unigrid);
   text-transform: uppercase;
   color: var(--text-muted);
+  font-weight: 400;
 }
 
+/* Drop cap Tramontana: serif roman grande, 4 líneas, color tinta. */
 .dropcap::first-letter {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 4.2em;
+  float: left;
+  line-height: 0.82;
+  padding-right: 0.08em;
+  padding-top: 0.08em;
+  margin-bottom: -0.1em;
+  color: var(--text-primary);
+}
+
+/* Variante italic para aperturas más editoriales. */
+.dropcap-italic::first-letter {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 3.5em;
+  font-weight: 400;
+  font-size: 4.2em;
   float: left;
-  line-height: 0.85;
+  line-height: 0.82;
   padding-right: 0.1em;
-  padding-top: 0.1em;
-  color: var(--text-accent);
+  padding-top: 0.08em;
+  color: var(--text-primary);
 }
 
 .rule {

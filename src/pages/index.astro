@@ -9,7 +9,7 @@ const description =
 <BaseLayout title="Los Tres Estados del Design System" description={description}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__grid">
-      <p class="hero__eyebrow mono">
+      <p class="hero__eyebrow">
         Manifiesto editorial · Joan Arbó · 2026 —
       </p>
 
@@ -31,7 +31,7 @@ const description =
 
       <div class="hero__actions">
         <a href="/manifiesto" class="hero__cta">Leer el manifiesto</a>
-        <span class="hero__cta-meta mono">~18 min de lectura</span>
+        <span class="hero__cta-meta">dieciocho minutos de lectura</span>
       </div>
     </div>
 
@@ -39,7 +39,7 @@ const description =
       <ol>
         <li>
           <a href="/estados/estado-1" class="state-card">
-            <span class="state-card__num mono">01</span>
+            <span class="state-card__num">01</span>
             <span class="state-card__title">Clásico</span>
             <span class="state-card__meta serif">
               tokens, componentes, documentación para humanos
@@ -48,7 +48,7 @@ const description =
         </li>
         <li>
           <a href="/estados/estado-2" class="state-card">
-            <span class="state-card__num mono">02</span>
+            <span class="state-card__num">02</span>
             <span class="state-card__title">Agéntico</span>
             <span class="state-card__meta serif">
               governable por máquina, contract tests, OPA, MCP
@@ -57,7 +57,7 @@ const description =
         </li>
         <li>
           <a href="/estados/estado-3" class="state-card state-card--plastico">
-            <span class="state-card__num mono">03</span>
+            <span class="state-card__num">03</span>
             <span class="state-card__title">Plástico</span>
             <span class="state-card__meta serif">
               se regenera bajo policies y declara su mutación
@@ -101,22 +101,26 @@ const description =
   }
 
   .hero__eyebrow {
-    font-size: var(--step--1);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: var(--step--2);
     letter-spacing: var(--tracking-unigrid);
     text-transform: uppercase;
     color: var(--text-muted);
-    margin: 0 0 var(--space-5);
+    margin: 0 0 var(--space-6);
     padding-bottom: var(--space-4);
     border-bottom: 1px solid var(--border-rule);
   }
 
   .hero__title {
     font-family: var(--font-display);
+    font-weight: 500;
     font-size: var(--step-6);
     line-height: 0.95;
     letter-spacing: var(--tracking-tight);
-    margin: 0 0 var(--space-5);
+    margin: 0 0 var(--space-6);
     display: grid;
+    text-wrap: balance;
   }
 
   .hero__title-line {
@@ -128,7 +132,7 @@ const description =
   }
 
   .hero__title-line--two {
-    color: var(--text-accent);
+    color: var(--text-primary);
     font-weight: 500;
   }
 
@@ -137,16 +141,23 @@ const description =
     font-style: italic;
     font-weight: 400;
     color: var(--text-muted);
-    font-size: 0.72em;
+    font-size: 0.82em;
     letter-spacing: -0.01em;
   }
 
   .hero__lead {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
     font-size: var(--step-1);
     line-height: var(--lh-body);
-    max-width: 50ch;
+    max-width: 52ch;
     margin-bottom: var(--space-6);
     color: var(--text-primary);
+  }
+
+  .hero__lead em {
+    font-style: normal;
   }
 
   .hero__actions {
@@ -157,14 +168,16 @@ const description =
   }
 
   .hero__cta {
-    font-family: var(--font-mono);
-    font-size: var(--step-0);
-    letter-spacing: var(--tracking-wide);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
     padding: var(--space-3) var(--space-5);
     background: var(--text-primary);
     color: var(--surface-paper);
     text-decoration: none;
-    border-radius: var(--radius-sm);
+    border-radius: 0;
     transition: background var(--duration-fast) ease-out;
   }
 
@@ -175,9 +188,10 @@ const description =
   }
 
   .hero__cta-meta {
+    font-family: var(--font-serif);
+    font-style: italic;
     font-size: var(--step--1);
     color: var(--text-muted);
-    letter-spacing: var(--tracking-wide);
   }
 
   .hero__states ol {
@@ -212,8 +226,11 @@ const description =
   }
 
   .state-card__num {
-    font-size: var(--step--1);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: var(--step--2);
     letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
     color: var(--text-muted);
   }
 
@@ -225,13 +242,17 @@ const description =
   }
 
   .state-card__meta {
+    font-family: var(--font-serif);
+    font-style: italic;
     color: var(--text-muted);
     font-size: var(--step--1);
     line-height: var(--lh-body);
   }
 
   .state-card--plastico .state-card__title {
-    color: var(--text-accent);
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-weight: 400;
   }
 
   .hero__footnote {

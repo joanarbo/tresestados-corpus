@@ -88,10 +88,18 @@ const year = new Date().getFullYear();
   }
 
   .site-footer__links a {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    letter-spacing: var(--tracking-wide);
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    text-decoration: none;
     display: inline-block;
+    color: var(--text-primary);
+  }
+
+  .site-footer__links a:hover,
+  .site-footer__links a:focus-visible {
+    color: var(--text-accent);
   }
 
   .site-footer__note {

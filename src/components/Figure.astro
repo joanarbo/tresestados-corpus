@@ -1,0 +1,160 @@
+---
+/*
+ * Figure · imagen histórica con ficha editorial completa estilo Guillamet.
+ * Uso:
+ *   <Figure
+ *     src="/images/minard-1869.jpg"
+ *     alt="..."
+ *     caption="Minard, Carte figurative (1869)"
+ *     credit="Charles Joseph Minard"
+ *     source="https://commons.wikimedia.org/..."
+ *     license="PD"
+ *     year="1869"
+ *   />
+ */
+
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  credit?: string;
+  source?: string;
+  license?: "PD" | "CC0" | "CC-BY" | "CC-BY-SA" | "Editorial" | "Gov-PD";
+  year?: string | number;
+  width?: number;
+  height?: number;
+  wide?: boolean;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  credit,
+  source,
+  license = "PD",
+  year,
+  width,
+  height,
+  wide = false,
+} = Astro.props;
+
+const licenseLabel: Record<string, string> = {
+  PD: "Dominio público",
+  CC0: "CC0",
+  "CC-BY": "CC BY",
+  "CC-BY-SA": "CC BY-SA",
+  Editorial: "Uso editorial",
+  "Gov-PD": "Obra del dominio público (Gov. US)",
+};
+---
+
+<figure class:list={["figure", { "figure--wide": wide }]}>
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading="lazy"
+    decoding="async"
+  />
+  {
+    (caption || credit || source || year) && (
+      <figcaption class="figure__caption">
+        {caption && <span class="figure__caption-main">{caption}</span>}
+        <span class="figure__meta">
+          {credit && <span class="figure__credit">{credit}</span>}
+          {year && <span class="figure__year">{year}</span>}
+          <span class="figure__license">{licenseLabel[license]}</span>
+          {source && (
+            <a href={source} class="figure__source" rel="external nofollow">
+              Fuente
+            </a>
+          )}
+        </span>
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .figure {
+    margin-block: var(--space-7);
+    padding: 0;
+  }
+
+  .figure--wide {
+    max-width: var(--measure-wide);
+    margin-inline: calc((var(--measure-prose) - var(--measure-wide)) / 2);
+  }
+
+  .figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--surface-paper-shadow);
+  }
+
+  .figure__caption {
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-rule);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .figure__caption-main {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+    max-width: 56ch;
+  }
+
+  .figure__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+    align-items: baseline;
+  }
+
+  .figure__credit {
+    color: var(--text-primary);
+  }
+
+  .figure__year {
+    font-family: var(--font-mono);
+    text-transform: none;
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .figure__license::before {
+    content: "·";
+    margin-right: var(--space-2);
+    color: var(--text-muted);
+  }
+
+  .figure__source {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .figure__source:hover,
+  .figure__source:focus-visible {
+    color: var(--text-accent);
+  }
+
+  @media (max-width: 640px) {
+    .figure--wide {
+      margin-inline: 0;
+    }
+  }
+</style>

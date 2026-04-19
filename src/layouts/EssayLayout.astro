@@ -84,27 +84,34 @@ const pathname = Astro.props.pathname ?? fm.pathname;
   }
 
   .essay__title {
-    font-size: var(--step-5);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-6);
     line-height: var(--lh-tight);
     letter-spacing: var(--tracking-tight);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
     text-wrap: balance;
   }
 
   .essay__subtitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
     font-size: var(--step-2);
     line-height: var(--lh-heading);
     color: var(--text-muted);
-    max-width: 42ch;
-    margin-bottom: var(--space-5);
+    max-width: 46ch;
+    margin-bottom: var(--space-6);
   }
 
   .essay__meta {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-6);
+    font-family: var(--font-sans);
     font-size: var(--step--2);
-    letter-spacing: var(--tracking-wide);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
     color: var(--text-muted);
     margin: 0;
   }
@@ -116,8 +123,7 @@ const pathname = Astro.props.pathname ?? fm.pathname;
   }
 
   .essay__meta dt {
-    text-transform: uppercase;
-    font-size: 0.9em;
+    font-size: 0.85em;
     color: var(--text-muted);
   }
 
@@ -130,24 +136,46 @@ const pathname = Astro.props.pathname ?? fm.pathname;
     max-width: var(--measure-prose);
     margin-inline: auto;
     padding-inline: var(--space-5);
+    font-family: var(--font-serif);
     font-size: var(--step-0);
     line-height: var(--lh-editorial);
+    text-align: left;
+    counter-reset: section;
   }
 
+  /* H2 Tramontana: numeración §N en sans-caps tracked antes del título, thin rule */
   .essay__body h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
     font-size: var(--step-3);
-    margin-top: var(--space-8);
-    padding-top: var(--space-4);
+    letter-spacing: var(--tracking-tight);
+    margin-top: var(--space-9);
+    padding-top: var(--space-5);
     border-top: 1px solid var(--border-rule);
+    counter-increment: section;
+    position: relative;
   }
 
-  .essay__body h2 + p::first-line {
-    letter-spacing: var(--tracking-wide);
+  .essay__body h2::before {
+    content: "§ " counter(section);
+    display: block;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin-bottom: var(--space-3);
   }
 
   .essay__body h3 {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
     font-size: var(--step-2);
-    margin-top: var(--space-6);
+    letter-spacing: 0;
+    margin-top: var(--space-7);
+    color: var(--text-primary);
   }
 
   .essay__body > p:first-of-type {
@@ -156,28 +184,7 @@ const pathname = Astro.props.pathname ?? fm.pathname;
     color: var(--text-primary);
   }
 
-  .essay__body blockquote {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: var(--step-1);
-    line-height: var(--lh-body);
-    color: var(--text-primary);
-    padding-left: var(--space-5);
-    border-left: 2px solid var(--border-accent);
-    max-width: 40ch;
-    margin-inline: auto;
-    margin-block: var(--space-6);
-  }
-
-  .essay__body blockquote cite {
-    display: block;
-    font-family: var(--font-mono);
-    font-style: normal;
-    font-size: var(--step--1);
-    color: var(--text-muted);
-    margin-top: var(--space-3);
-    letter-spacing: var(--tracking-wide);
-  }
+  /* Pull quote hereda de global.css (blockquote Tramontana italic centered) */
 
   .essay__body ul,
   .essay__body ol {

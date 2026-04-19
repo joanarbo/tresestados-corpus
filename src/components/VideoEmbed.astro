@@ -1,0 +1,267 @@
+---
+/*
+ * VideoEmbed · YouTube privacy-enhanced (youtube-nocookie.com).
+ * Play opt-in: muestra poster estático; solo carga iframe al hacer click.
+ * Respeta prefers-reduced-motion mostrando siempre el poster hasta click explícito.
+ * Si videoId === "TKTK" renderiza un placeholder con el título para que Joan
+ * pegue el ID canónico sin romper la página.
+ */
+
+interface Props {
+  videoId: string;
+  title: string;
+  author?: string;
+  year?: string | number;
+  source?: string;
+  description?: string;
+}
+
+const {
+  videoId,
+  title,
+  author,
+  year,
+  source,
+  description,
+} = Astro.props;
+
+const isPlaceholder = videoId === "TKTK" || !videoId;
+const posterUrl = isPlaceholder
+  ? null
+  : `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+const embedUrl = isPlaceholder
+  ? null
+  : `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1`;
+---
+
+<figure class="video">
+  {
+    isPlaceholder ? (
+      <div class="video__placeholder" aria-label={`Embed pendiente: ${title}`}>
+        <span class="video__placeholder-badge">TKTK</span>
+        <p class="video__placeholder-text">
+          Pendiente de ID canónico de YouTube. Cuando el archivo oficial esté
+          confirmado, reemplazar <code>videoId</code>.
+        </p>
+      </div>
+    ) : (
+      <div class="video__wrap" data-video={videoId} data-embed={embedUrl}>
+        <img
+          class="video__poster"
+          src={posterUrl}
+          alt={`Miniatura de ${title}`}
+          loading="lazy"
+          decoding="async"
+        />
+        <button
+          type="button"
+          class="video__play"
+          aria-label={`Reproducir vídeo: ${title}`}
+        >
+          <span aria-hidden="true" class="video__play-triangle" />
+          <span class="video__play-label">Reproducir</span>
+        </button>
+      </div>
+    )
+  }
+  <figcaption class="video__caption">
+    <span class="video__title">{title}</span>
+    <span class="video__meta">
+      {author && <span class="video__author">{author}</span>}
+      {year && <span class="video__year">{year}</span>}
+      {
+        source && (
+          <a class="video__source" href={source} rel="external">
+            Fuente
+          </a>
+        )
+      }
+    </span>
+    {description && <span class="video__description">{description}</span>}
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLDivElement>(".video__wrap").forEach((wrap) => {
+    const btn = wrap.querySelector<HTMLButtonElement>(".video__play");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const embed = wrap.dataset.embed;
+      if (!embed) return;
+      const iframe = document.createElement("iframe");
+      iframe.src = `${embed}&autoplay=1`;
+      iframe.title = "YouTube video";
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.className = "video__iframe";
+      wrap.innerHTML = "";
+      wrap.appendChild(iframe);
+    });
+  });
+</script>
+
+<style>
+  .video {
+    margin-block: var(--space-7);
+    padding: 0;
+  }
+
+  .video__wrap,
+  .video__placeholder {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--surface-paper-shadow);
+    overflow: hidden;
+    display: block;
+  }
+
+  .video__poster,
+  .video__iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border: 0;
+  }
+
+  .video__play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    color: var(--surface-paper);
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    transition: background var(--duration-fast) ease-out;
+  }
+
+  .video__play::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-mix(in oklch, var(--p-tinta) 55%, transparent);
+    transition: background var(--duration-fast) ease-out;
+  }
+
+  .video__play:hover::before,
+  .video__play:focus-visible::before {
+    background: color-mix(in oklch, var(--p-tinta) 75%, transparent);
+  }
+
+  .video__play-triangle {
+    position: relative;
+    width: 0;
+    height: 0;
+    border-left: 1.25rem solid var(--surface-paper);
+    border-top: 0.8rem solid transparent;
+    border-bottom: 0.8rem solid transparent;
+  }
+
+  .video__play-label {
+    position: relative;
+    z-index: 1;
+  }
+
+  .video__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: 1px dashed var(--text-accent);
+    background: var(--surface-paper);
+  }
+
+  .video__placeholder-badge {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    border: 1px solid var(--text-accent);
+    padding: var(--space-1) var(--space-3);
+  }
+
+  .video__placeholder-text {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 32ch;
+    margin: 0;
+  }
+
+  .video__caption {
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-rule);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .video__title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-1);
+    color: var(--text-primary);
+  }
+
+  .video__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+    align-items: baseline;
+  }
+
+  .video__author {
+    color: var(--text-primary);
+  }
+
+  .video__year {
+    font-family: var(--font-mono);
+    text-transform: none;
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .video__source {
+    color: var(--text-muted);
+  }
+
+  .video__source:hover,
+  .video__source:focus-visible {
+    color: var(--text-accent);
+  }
+
+  .video__description {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    line-height: var(--lh-body);
+    max-width: 60ch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .video__play {
+      transition: none;
+    }
+  }
+</style>
