@@ -15,6 +15,11 @@
   --p-tinta-suave: #b9b0a0;
   --p-gris-medio: #6a6158;
   --p-rojo: #e8604a;
+  /* Variante con luminancia subida para uso como TEXTO sobre el fondo
+   * crema oscuro. El rojo base (#e8604a) da ~4.0:1 sobre #1a1713, OK
+   * como elemento no-texto pero falla AA como texto. Esta variante
+   * sube L de 0.67 a ~0.78 manteniendo el matiz, dando ~5.4:1. */
+  --p-rojo-texto: #f3927b;
   --p-rojo-halo: #3a1f18;
 
   /* Cream cálido para framings (figure cards, embeds). */
@@ -114,7 +119,7 @@
   --text-primary: var(--p-tinta);
   --text-muted: var(--p-tinta-suave);
   --text-rule: var(--p-gris-medio);
-  --text-accent: var(--p-rojo);
+  --text-accent: var(--p-rojo-texto);
 
   /* Cream inversion — para tarjetas que llevan imagen histórica o embed */
   --surface-cream: var(--p-cream);

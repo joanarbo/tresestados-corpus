@@ -1,19 +1,39 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
-
 interface Props {
   current?: string;
 }
 
 const { current = "" } = Astro.props;
 
-const nav = [
-  { href: "/manifiesto", label: "Manifiesto" },
-  { href: "/estados/estado-1", label: "Estado 1" },
-  { href: "/estados/estado-2", label: "Estado 2" },
-  { href: "/estados/estado-3", label: "Estado 3" },
-  { href: "/colofon", label: "Colofón" },
+type NavItem = { href: string; label: string; short?: string };
+type NavGroup = { label: string; items: NavItem[] };
+
+const groups: NavGroup[] = [
+  {
+    label: "Editorial",
+    items: [
+      { href: "/manifiesto", label: "Manifiesto" },
+      { href: "/colofon", label: "Colofón" },
+    ],
+  },
+  {
+    label: "Estados",
+    items: [
+      { href: "/estados/estado-1", label: "Estado 1 · Clásico", short: "01" },
+      { href: "/estados/estado-2", label: "Estado 2 · Agéntico", short: "02" },
+      { href: "/estados/estado-3", label: "Estado 3 · Plástico", short: "03" },
+    ],
+  },
 ];
+
+const currentLabel = (() => {
+  for (const g of groups) {
+    const match = g.items.find((i) => i.href === current);
+    if (match) return match.label;
+  }
+  if (current === "/") return "Portada";
+  return null;
+})();
 ---
 
 <header class="site-header" role="banner">
@@ -24,20 +44,41 @@ const nav = [
       <span class="mark-line mark-line--3">del Design System</span>
     </a>
 
+    {
+      currentLabel && (
+        <p class="site-header__breadcrumb mono" aria-hidden="true">
+          <span class="site-header__breadcrumb-mark">▸</span>
+          {currentLabel}
+        </p>
+      )
+    }
+
     <nav class="site-header__nav" aria-label="Secciones del sitio">
-      <ul>
-        {
-          nav.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={current === item.href ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
+      <ul class="site-header__groups">
+        {groups.map((group) => (
+          <li class="site-header__group">
+            <span class="site-header__group-label" aria-hidden="true">
+              {group.label}
+            </span>
+            <ul class="site-header__group-items">
+              {group.items.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={current === item.href ? "page" : undefined}
+                  >
+                    <span class="site-header__nav-full">{item.label}</span>
+                    {item.short && (
+                      <span class="site-header__nav-short" aria-hidden="true">
+                        {item.short}
+                      </span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
       </ul>
     </nav>
   </div>
@@ -110,16 +151,57 @@ const nav = [
     margin-top: 0.2em;
   }
 
-  .site-header__nav ul {
+  .site-header__breadcrumb {
+    display: none;
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-wide);
+    color: var(--text-accent);
+    margin: 0;
+    align-self: center;
+  }
+
+  .site-header__breadcrumb-mark {
+    color: var(--text-muted);
+    margin-right: 0.5em;
+  }
+
+  .site-header__groups {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4);
+    gap: var(--space-5);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .site-header__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+  }
+
+  .site-header__group-label {
+    font-family: var(--font-sans);
+    font-size: calc(var(--step--2) * 0.88);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    line-height: 1;
+  }
+
+  .site-header__group-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
     list-style: none;
     padding: 0;
     margin: 0;
   }
 
   .site-header__nav a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4em;
     color: var(--text-muted);
     font-family: var(--font-sans);
     font-weight: 400;
@@ -129,25 +211,92 @@ const nav = [
     text-decoration: none;
     padding-block: var(--space-1);
     border-bottom: 1px solid transparent;
+    transition: color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
   }
 
   .site-header__nav a[aria-current="page"] {
-    color: var(--text-primary);
-    border-bottom-color: var(--border-accent);
+    color: var(--text-accent);
+    border-bottom-color: var(--text-accent);
   }
 
   .site-header__nav a:hover,
   .site-header__nav a:focus-visible {
     color: var(--text-primary);
+    border-bottom-color: var(--border-rule);
   }
 
+  .site-header__nav-short {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    font-size: calc(var(--step--2) * 0.95);
+    color: var(--text-muted);
+  }
+
+  .site-header__nav a[aria-current="page"] .site-header__nav-short {
+    color: var(--text-accent);
+  }
+
+  .site-header__nav-full {
+    display: inline;
+  }
+
+  /* Mobile <720px: navbar mejorado para entendimiento.
+   * - Breadcrumb visible: el lector ve "▸ Estado 3 · Plástico" debajo
+   *   del logo, sabiendo dónde está antes de mirar la nav.
+   * - Estados se compactan a "Estado 01 / 02 / 03" para que el grupo
+   *   se lea como secuencia y no como tres items inconexos.
+   * - Grupos verticales con label visible (Editorial / Estados),
+   *   diferenciando funciones del corpus. */
   @media (max-width: 720px) {
     .site-header__inner {
       flex-direction: column;
-      align-items: flex-start;
-    }
-    .site-header__nav ul {
+      align-items: stretch;
       gap: var(--space-3);
+      padding-bottom: var(--space-4);
+    }
+    .site-header__breadcrumb {
+      display: block;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-rule);
+    }
+    .site-header__groups {
+      flex-direction: column;
+      gap: var(--space-3);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-rule);
+    }
+    .site-header__group {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-2) var(--space-3);
+    }
+    .site-header__group-label {
+      min-width: 5em;
+    }
+    .site-header__nav a {
+      padding-block: 0;
+    }
+    /* En mobile dentro del grupo Estados muestro solo "Estado 01" /
+     * "Estado 02" / "Estado 03" (corto), no el subtitulo Clásico/etc.,
+     * para que la secuencia se lea como tres números consecutivos. */
+    .site-header__group:nth-child(2) .site-header__nav-full {
+      display: none;
+    }
+    .site-header__group:nth-child(2) .site-header__nav a::before {
+      content: "Estado";
+      color: var(--text-muted);
+      margin-right: 0.4em;
+    }
+    .site-header__group:nth-child(2) .site-header__nav-short {
+      font-size: var(--step--2);
+    }
+    /* Quitar el "Estado" prefix repetido para los items 2 y 3, dejando
+     * un grupo: Estados · Estado 01 · 02 · 03. */
+    .site-header__group:nth-child(2) li:nth-child(n+2) .site-header__nav a::before {
+      content: "·";
+      color: var(--text-muted);
+      margin-right: 0.4em;
     }
   }
 </style>

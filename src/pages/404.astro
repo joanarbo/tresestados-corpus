@@ -7,10 +7,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   description="La pieza solicitada no está en el corpus. Vuelve al manifiesto o consulta el navegador del corpus."
   pathname="/404"
 >
-  <main class="not-found">
+  <article class="not-found" aria-labelledby="not-found-title">
     <div class="not-found__inner">
       <p class="not-found__eyebrow">Error · 404 · Pieza no catalogada</p>
-      <h1 class="not-found__title">
+      <h1 class="not-found__title" id="not-found-title">
         Esta dirección no figura en el catálogo.
       </h1>
       <p class="not-found__lead serif">
@@ -51,7 +51,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         e indícanos la URL. Lo arreglamos.
       </p>
     </div>
-  </main>
+  </article>
 
   <style>
     .not-found {
