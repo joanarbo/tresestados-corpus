@@ -1,0 +1,134 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Modal · diálogo bloqueante"
+numero: "0253"
+familia: "Overlays"
+estado_fisico: "Agentic-consumable"
+creacion: "2019"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "5 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet del Modal. El componente más abusado del sistema. Tres reglas de cuándo usarlo, dos de cuándo no, y la trampa accesible más común en agentes generativos."
+canonical: /bullipedia/componentes/modal
+---
+
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+
+<p class="ficha-entradilla">
+  El Modal interrumpe. Esa es su esencia y su pecado. Solo se usa para
+  decisiones que requieren atención exclusiva inmediata: confirmación
+  destructiva, autenticación, error bloqueante. Para cualquier otra
+  cosa hay alternativas mejores: Drawer, Toast, página dedicada. Esta
+  ficha documenta cuándo el Modal es la respuesta y cuándo es el
+  problema.
+</p>
+
+## Tokens consumidos
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.surface.modal.bg"
+    valor="oklch(0.99 0.005 75)"
+    rol="Fondo del modal sobre el dim del backdrop"
+  />
+  <TokenConsumido
+    ref="color.surface.backdrop"
+    valor="oklch(0 0 0 / 0.55)"
+    rol="Backdrop semitransparente"
+  />
+  <TokenConsumido
+    ref="space.modal.padding"
+    valor="2rem"
+    rol="Padding interno generoso"
+  />
+  <TokenConsumido
+    ref="size.modal.maxwidth"
+    valor="32rem"
+    rol="Ancho máximo, 512px en base 16"
+  />
+  <TokenConsumido
+    ref="motion.modal.enter"
+    valor="{ duration: 200ms, easing: cubic-bezier(0.2, 0, 0.38, 1) }"
+    rol="Animación de entrada, opacidad y scale 0.98 a 1, deshabilitada con prefers-reduced-motion"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="Focus trap obligatorio"
+    herramienta="focus-trap-react + restauración del foco previo"
+    cobertura="WAI-ARIA dialog modal"
+    detalle="El foco no puede salir del modal mientras está abierto. Tab y Shift+Tab ciclan dentro. Al cerrar, el foco vuelve al elemento que lo abrió. Escape cierra siempre."
+  />
+  <Tecnica
+    nombre="Inert para el resto del DOM"
+    herramienta="atributo HTML inert"
+    cobertura="Todo el árbol fuera del modal"
+    detalle="Mientras el modal está abierto, el resto del DOM se marca como inert: no recibe foco, ni lectura por SR, ni clicks. Sustituye al hack histórico de aria-hidden + tabindex -1."
+  />
+  <Tecnica
+    nombre="Policy de uso restrictiva"
+    herramienta="OPA policy"
+    cobertura="3 casos permitidos, resto rechazados"
+    detalle="Casos permitidos: confirmación destructiva, autenticación bloqueante, error que requiere acción inmediata. El agente que componga un Modal para mostrar contenido informativo o un formulario opcional recibe rechazo con sugerencia de Drawer o página dedicada."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025. La policy OPA es estricta porque el Modal es el componente más fácil de abusar, especialmente por agentes que aprendieron de patrones marketing donde aparecen para newsletter signup.
+
+## Texturas soportadas
+
+`open`, `closing` (durante animación de salida), `confirming` (intermedio mientras espera respuesta del usuario), `agent-aware`. Sin texturas hover/focus en el contenedor (el contenido interno tiene las suyas).
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo año="2019" etapa="Modal con div + display" descripcion="Sin focus trap. Sin restauración. Bug recurrente: foco perdido tras cerrar." consumidor="Producto · 8 productos" />
+  <GenealogiaNodo año="2022" etapa="Modal con WAI-ARIA dialog" descripcion="Implementación correcta del pattern. Focus trap. Aria-hidden en el resto." consumidor="Producto · 22 productos" />
+  <GenealogiaNodo año="2024" etapa="Modal governable" descripcion="Migración de aria-hidden hack a atributo HTML inert nativo. Policy OPA restrictiva." consumidor="Producto · 30 productos" />
+  <GenealogiaNodo año="2025-11" etapa="Modal.AI · expuesto vía MCP" descripcion="Schema con casos permitidos enumerados. Agente que proponga Modal para contenido informativo recibe rechazo." consumidor="Humano + agente" />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  El error más caro detectado en composiciones agénticas fue un Modal
+  bloqueando un formulario para preguntar "¿Quieres usar este formulario?".
+  La policy OPA lo rechaza con el mensaje "el formulario es la respuesta;
+  no necesita confirmación previa". El agente aprendió rápido.
+</NotaMarginal>
+
+## Descartes catalogados
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='soft-modal'"
+    año="2022"
+    motivo="Modal sin backdrop ni focus trap, solo overlay visual. No era modal: era una caja flotante. Movido a componente <Card floating /> separado."
+  />
+  <Descarte
+    nombre="variant='nested'"
+    año="2023"
+    motivo="Modal dentro de Modal. Imposible de gestionar con SR sin perder contexto. Sustituido por la regla de un solo modal abierto a la vez; el segundo cierra el primero."
+  />
+  <Descarte
+    nombre="variant='full-bleed'"
+    año="2024"
+    motivo="Modal a pantalla completa indistinguible de página. Rompía la expectativa de cerrar y volver al contexto. Promovido a Route component cuando el contenido lo requería."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+- Familia: [Overlays](/bullipedia#overlays).
+- Componente relacionado: [Nº 0257 · Toast](/bullipedia/componentes/toast).

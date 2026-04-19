@@ -1,0 +1,122 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Badge · etiqueta de estado"
+numero: "0255"
+familia: "Indicators"
+estado_fisico: "Agentic-consumable"
+creacion: "2020"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "3 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet del Badge. Etiqueta corta que comunica estado, conteo o categoría. Tres reglas de uso, dos descartes sobre la frontera con el botón."
+canonical: /bullipedia/componentes/badge
+---
+
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+
+<p class="ficha-entradilla">
+  El Badge es la etiqueta corta. Comunica estado, conteo, categoría o
+  tag, en menos de tres palabras. No es interactivo (si lo es, es
+  Button). No es decorativo (si lo es, sobra). Esta ficha documenta
+  las tres semánticas del Badge y dónde sus tres semánticas se
+  separan visualmente.
+</p>
+
+## Tokens consumidos
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.badge.bg.neutral"
+    valor="oklch(0.92 0.005 75)"
+    rol="Fondo neutro, default"
+  />
+  <TokenConsumido
+    ref="color.badge.bg.success"
+    valor="oklch(0.85 0.08 145)"
+    rol="Fondo verde para estados positivos confirmados"
+  />
+  <TokenConsumido
+    ref="color.badge.bg.warning"
+    valor="oklch(0.88 0.1 80)"
+    rol="Fondo ámbar para estados intermedios"
+  />
+  <TokenConsumido
+    ref="color.badge.bg.danger"
+    valor="oklch(0.85 0.1 28)"
+    rol="Fondo rojo claro para estados destructivos o errores"
+  />
+  <TokenConsumido
+    ref="space.badge.padding"
+    valor="0.125rem 0.5rem"
+    rol="Padding compacto, badge nunca debe sentirse como botón"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="Restricción semántica enum"
+    herramienta="Zod enum + lint editorial"
+    cobertura="6 valores válidos"
+    detalle="Variants permitidas: neutral, info, success, warning, danger, brand. Cualquier otra es rechazada por OPA. La regla evita la inflación de variants accent que ha plagado design systems durante años."
+  />
+  <Tecnica
+    nombre="Texto + color, nunca solo color"
+    herramienta="Contract test"
+    cobertura="WCAG SC 1.4.1 Use of Color"
+    detalle="Un Badge nunca comunica estado solo con color (rojo = error). Siempre incluye texto descriptivo. La policy rechaza Badges con prop label vacío o solo emoji."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025. El enum cerrado de variants impide que el agente proponga "warning-soft" o "success-light" inventadas.
+
+## Texturas soportadas
+
+`default`, `with-icon` (icono semántico al lado del texto), `with-count` (numérico, sin texto). Sin estados interactivos: el Badge no se hover, no se focuse, no se pulsa.
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo año="2020" etapa="Badge inicial con 12 variants" descripcion="Cada equipo de producto añadía su variant favorita. Inflación incontrolada." consumidor="Producto · 8 productos" />
+  <GenealogiaNodo año="2023" etapa="Poda a 6 variants canónicas" descripcion="Auditoría editorial reduce variants. Migración costosa." consumidor="Producto · 22 productos" />
+  <GenealogiaNodo año="2024" etapa="Badge governable" descripcion="Enum cerrado en código. Lint que rechaza variants nuevas." consumidor="Producto · 28 productos" />
+  <GenealogiaNodo año="2025-11" etapa="Badge.AI · expuesto vía MCP" descripcion="Schema con enum cerrado. Auto-completion correcta para agentes." consumidor="Humano + agente" />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  El test del agente: pedirle un Badge para "modo beta" debería
+  resolverse en variant=info, no en una variant nueva "beta". Si el
+  agente propone una variant nueva, el OPA explica que el sistema
+  prefiere reutilizar las seis existentes a inflar el catálogo.
+</NotaMarginal>
+
+## Descartes catalogados
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='dismissible'"
+    año="2022"
+    motivo="Badge con botón X para cerrarlo. Si es interactivo, debería ser un Tag (Chip). Movido a componente <Tag /> separado."
+  />
+  <Descarte
+    nombre="variant='gradient'"
+    año="2023"
+    motivo="Fondo con gradiente para destacar estados premium. Rompía la disciplina cromática del sistema. Sustituido por una sola variant brand sólida."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+- Familia: [Indicators](/bullipedia#indicators).
+- Componente hermano: [Nº 0256 · Tooltip](/bullipedia/componentes/tooltip).

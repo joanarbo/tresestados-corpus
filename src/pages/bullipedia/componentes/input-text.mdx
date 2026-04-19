@@ -1,0 +1,162 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Input · type=text"
+numero: "0248"
+familia: "Inputs / Form fields"
+estado_fisico: "Agentic-consumable"
+creacion: "2019"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "5 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet del campo de entrada de texto. Tokens consumidos, técnicas de governance, comportamientos soportados, genealogía y descartes. El componente más invisible cuando funciona y el más doloroso cuando falla."
+canonical: /bullipedia/componentes/input-text
+---
+
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+
+<p class="ficha-entradilla">
+  El campo de entrada es el lugar donde el sistema acepta o rechaza al
+  usuario. Su contrato no es solo visual: es semántico, accesible,
+  validado en cliente y en servidor, idiomático en cada locale, y
+  resistente a autocompletado de gestores externos. Esta ficha documenta
+  el estado del Input texto en mayo de 2026.
+</p>
+
+## Tokens consumidos
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.surface.input.bg"
+    valor="oklch(0.99 0.005 75)"
+    rol="Fondo en reposo, contraste suave sobre superficie del formulario"
+  />
+  <TokenConsumido
+    ref="color.text.input.fg"
+    valor="oklch(0.18 0 0)"
+    rol="Texto del usuario, contraste AAA verificado"
+  />
+  <TokenConsumido
+    ref="color.border.input.default"
+    valor="oklch(0.78 0.005 75)"
+    rol="Borde en reposo, 1.5px"
+  />
+  <TokenConsumido
+    ref="color.border.input.focus"
+    valor="oklch(0.53 0.18 26 / 0.7)"
+    rol="Borde en focus visible, halo opcional 4px"
+  />
+  <TokenConsumido
+    ref="space.input.x"
+    valor="0.875rem"
+    rol="Padding horizontal"
+  />
+  <TokenConsumido
+    ref="space.input.y"
+    valor="0.625rem"
+    rol="Padding vertical, hit-target mínimo 44px combinado con line-height"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="Validación dual"
+    herramienta="Zod en cliente · esquema replicado en backend"
+    cobertura="Tipo, longitud, patrón, requerido"
+    detalle="El esquema vive en una sola fuente y se compila a JSON Schema para servidor. Sin replicación manual: el contract es el mismo en frontend y backend."
+  />
+  <Tecnica
+    nombre="Autocompletado idiomático"
+    herramienta="autocomplete + inputmode + autocapitalize"
+    cobertura="14 valores estándar"
+    detalle="email, given-name, family-name, address-line1, postal-code, etc. El campo declara su semántica para que el navegador y los gestores de contraseñas lo reconozcan correctamente."
+  />
+  <Tecnica
+    nombre="Mensajería accesible de error"
+    herramienta="aria-invalid + aria-describedby + role=alert dosificado"
+    cobertura="9 estados de error documentados"
+    detalle="El error se anuncia al lector de pantalla solo cuando se confirma (blur o submit), no en cada keystroke. La regla evita el ruido y respeta SC 4.1.3."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025. El Input expone vía MCP los tres atributos que un agente necesita conocer para construir un formulario válido: tipo semántico, schema de validación, y mensajes de error en español.
+
+## Texturas soportadas
+
+`hover`, `focus-visible`, `disabled`, `readonly`, `invalid`, `loading` (estado intermedio durante validación asíncrona), `agent-aware`. La textura `loading` es deliberadamente sutil: un borde tenue animado que no compite con el contenido.
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo
+    año="2019"
+    etapa="HTML estilizado"
+    descripcion="<input type='text'> con clase CSS y validación HTML5 nativa (required, pattern)."
+    consumidor="Diseñador en Figma + desarrollador frontend"
+  />
+  <GenealogiaNodo
+    año="2022"
+    etapa="Componente React + esquema externo"
+    descripcion="Validación en cliente con Yup. Mensajes traducidos a tres idiomas. Primer Storybook."
+    consumidor="Equipo de producto, dieciocho productos"
+  />
+  <GenealogiaNodo
+    año="2024"
+    etapa="Input governable"
+    descripcion="Migración de Yup a Zod. Schema único compartido cliente y servidor. Auditoría WCAG completa."
+    consumidor="Veintinueve productos, primera adopción multi-equipo"
+  />
+  <GenealogiaNodo
+    año="2025-11"
+    etapa="Input.AI · expuesto vía MCP"
+    descripcion="Schema y mensajes accesibles vía MCP. OPA policy: agente tier-2 puede componer formularios pero no inventar tipos semánticos."
+    consumidor="Humano + agente tier-1 + agente tier-2"
+  />
+  <GenealogiaNodo
+    año="2026-Q4"
+    etapa="Input plástico"
+    descripcion="Adaptación de inputmode y teclado virtual al contexto del dispositivo y al idioma del lector."
+    consumidor="Estado 3 · cualquier cliente MCP"
+    estado="planificado"
+  />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  El error más documentado en agentes generando formularios es la
+  invención de `type` HTML5 inexistentes (type="phonenumber",
+  type="creditcard"). El schema strict del Input rechaza cualquier
+  type fuera del listado oficial WHATWG; la alucinación se contiene
+  en el contract, no se propaga al DOM.
+</NotaMarginal>
+
+## Descartes catalogados
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='floating-label'"
+    año="2022"
+    motivo="Floating label de Material Design rompía el comportamiento de autocompletado en gestores de contraseñas y degradaba la lectura por SR. Sustituido por label estática arriba."
+  />
+  <Descarte
+    nombre="variant='inline-validation-keystroke'"
+    año="2023"
+    motivo="Validar en cada keystroke generaba ruido cognitivo y violaciones de SC 3.3.1. Restringido a validación on-blur y on-submit."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+- Familia: [Inputs / Form fields](/bullipedia#inputs-form-fields).
+- Técnica relacionada: [Nº 007 · RAG con chunking coherente](/bullipedia/tecnicas/rag-chunking-coherente).
+- Estado al que pertenece: [Estado 2 · Agéntico](/estados/estado-2).

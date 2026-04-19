@@ -1,0 +1,145 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Checkbox"
+numero: "0250"
+familia: "Inputs / Form fields"
+estado_fisico: "Agentic-consumable"
+creacion: "2019"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "4 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet del Checkbox. El componente más simple en apariencia y el más cargado en jurisprudencia accesible. Tres estados, tres comportamientos, dos descartes."
+canonical: /bullipedia/componentes/checkbox
+---
+
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+
+<p class="ficha-entradilla">
+  El Checkbox parece trivial hasta que uno cuenta sus estados (marcado,
+  no marcado, indeterminado, disabled, focus, error) y sus modos
+  (single, grupo con select-all, persistente entre sesiones). Esta ficha
+  documenta el Checkbox del sistema en mayo de 2026, con énfasis en su
+  estado indeterminado, históricamente la fuente del 80% de los bugs
+  reportados.
+</p>
+
+## Tokens consumidos
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.checkbox.bg.unchecked"
+    valor="oklch(0.99 0.005 75)"
+    rol="Fondo en estado no marcado"
+  />
+  <TokenConsumido
+    ref="color.checkbox.bg.checked"
+    valor="oklch(0.53 0.18 26)"
+    rol="Fondo cuando está marcado, color action primary"
+  />
+  <TokenConsumido
+    ref="color.checkbox.icon.checked"
+    valor="oklch(0.99 0.005 75)"
+    rol="Icono check sobre fondo accent, contraste AAA"
+  />
+  <TokenConsumido
+    ref="color.checkbox.border"
+    valor="oklch(0.78 0.005 75)"
+    rol="Borde unificado con resto de inputs"
+  />
+  <TokenConsumido
+    ref="space.checkbox.size"
+    valor="1.125rem"
+    rol="18px, alineado con la altura de la x del cuerpo de texto"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="Estado indeterminado obligatorio"
+    herramienta="Contract test"
+    cobertura="Grupos de checkboxes con padre y N hijos"
+    detalle="Si el componente recibe estado=indeterminate, el atributo HTML5 indeterminate se aplica via JS (no es propagable como atributo declarativo). El test cubre los tres estados visualmente y aria-checked='mixed'."
+  />
+  <Tecnica
+    nombre="Hit-target ampliado"
+    herramienta="Wrapper label clickeable"
+    cobertura="Toda el área del label más el cuadro suma >=44x44px"
+    detalle="WCAG 2.5.5. La regla rechaza checkboxes con label de menos de 24 caracteres porque el área hit no alcanzaría el mínimo táctil."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025. Un agente puede componer formularios con grupos de checkboxes; el contract incluye reglas para grupo (todo seleccionado, ninguno, mixed).
+
+## Texturas soportadas
+
+`hover`, `focus-visible`, `disabled`, `checked`, `indeterminate`, `invalid`, `agent-aware`. La textura `indeterminate` es la única que requiere JavaScript para aplicarse (no existe atributo HTML).
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo
+    año="2019"
+    etapa="<input type='checkbox'> nativo estilizado"
+    descripcion="Reemplazo CSS clásico con clip-path para esconder el control y SVG decorativo encima."
+    consumidor="Diseñador y desarrollador"
+  />
+  <GenealogiaNodo
+    año="2022"
+    etapa="Componente React + estado indeterminado"
+    descripcion="Primer support para grupos. El bug del estado mixed apareció en cuatro productos durante seis meses."
+    consumidor="Producto · 12 productos"
+  />
+  <GenealogiaNodo
+    año="2024"
+    etapa="Checkbox governable"
+    descripcion="Contract test que cubre los tres estados como matriz. Hit-target ampliado obligatorio. Migrado a accent-color CSS donde el navegador lo soporta."
+    consumidor="Producto · 28 productos"
+  />
+  <GenealogiaNodo
+    año="2025-11"
+    etapa="Checkbox.AI · expuesto vía MCP"
+    descripcion="Schema de grupo expuesto con estados (all, none, mixed). Agente tier-2 puede componer listas filtrables sin inventar estados."
+    consumidor="Humano + agente"
+  />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  El estado indeterminate solo existe via JavaScript: no es un valor
+  válido del atributo HTML checked. La policy OPA detecta cualquier
+  intento de un agente de declararlo en JSX o markup y rechaza la
+  composición proponiendo el patrón correcto: prop indeterminate=true
+  que el componente aplica al DOM tras montar.
+</NotaMarginal>
+
+## Descartes catalogados
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='switch-style'"
+    año="2023"
+    motivo="Checkbox con apariencia de switch. Confusión semántica: switch implica on/off inmediato, checkbox implica selección que se confirma luego. Se mantuvo como componente <Toggle /> separado con su contrato propio."
+  />
+  <Descarte
+    nombre="variant='tri-state-cycle'"
+    año="2024"
+    motivo="Click cíclico checked → indeterminate → unchecked. Imposible de explicar al usuario en menos de cinco palabras y rompía las expectativas de gestores de pantalla. Se restringió a estados binarios con indeterminate sólo derivado de grupo."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+- Familia: [Inputs / Form fields](/bullipedia#inputs-form-fields).
+- Componente hermano: [Nº 0251 · Radio](/bullipedia/componentes/radio).
+- Componente relacionado: [Nº 0252 · Toggle](/bullipedia/componentes/toggle).

@@ -1,0 +1,162 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Select · single value"
+numero: "0249"
+familia: "Inputs / Form fields"
+estado_fisico: "Agentic-consumable"
+creacion: "2019"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "5 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet del componente de selección de un valor entre un conjunto cerrado. Tokens, técnicas, comportamientos accesibles, genealogía y descartes."
+canonical: /bullipedia/componentes/select
+---
+
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+
+<p class="ficha-entradilla">
+  El Select es la respuesta a una pregunta cerrada. Su desafío no es
+  visual sino combinatorio: cómo presentar entre tres y cien opciones
+  de forma que el usuario encuentre la suya en menos de dos segundos,
+  sin perder accesibilidad, sin reinventar el control nativo cuando este
+  basta. Esta ficha documenta el contrato del Select en mayo de 2026.
+</p>
+
+## Tokens consumidos
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.surface.input.bg"
+    valor="oklch(0.99 0.005 75)"
+    rol="Fondo del control en reposo"
+  />
+  <TokenConsumido
+    ref="color.surface.menu.bg"
+    valor="oklch(0.97 0.01 75)"
+    rol="Fondo del menú desplegado, ligero offset visual"
+  />
+  <TokenConsumido
+    ref="color.surface.menu.option-hover"
+    valor="oklch(0.92 0.01 75)"
+    rol="Estado hover de cada opción del menú"
+  />
+  <TokenConsumido
+    ref="color.border.input.default"
+    valor="oklch(0.78 0.005 75)"
+    rol="Borde unificado con resto de inputs"
+  />
+  <TokenConsumido
+    ref="space.menu.option.y"
+    valor="0.5rem"
+    rol="Padding vertical de cada opción, hit-target 44px"
+  />
+  <TokenConsumido
+    ref="motion.menu.expand"
+    valor="{ duration: 140ms, easing: cubic-bezier(0.2, 0, 0.38, 1) }"
+    rol="Expansión del menú, deshabilitada con prefers-reduced-motion"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="Native-first"
+    herramienta="<select> HTML cuando el listado no excede 12 opciones"
+    cobertura="Decisión en design system policy"
+    detalle="Por defecto el componente renderiza <select> nativo. Solo cuando hay búsqueda, agrupación, o más de 12 opciones, se promueve a combobox custom WAI-ARIA. La regla evita reinventar accesibilidad en el 80% de los casos."
+  />
+  <Tecnica
+    nombre="Combobox WAI-ARIA"
+    herramienta="ARIA Authoring Practices 1.2 + Floating UI"
+    cobertura="14 estados covered"
+    detalle="Cuando el listado supera el umbral, el componente custom implementa el patrón combobox completo: aria-expanded, aria-controls, aria-activedescendant, navegación con flechas, búsqueda por tecla, escape para cerrar."
+  />
+  <Tecnica
+    nombre="Schema enumerado"
+    herramienta="Zod enum + JSON Schema oneOf"
+    cobertura="Cierre estricto del rango de valores aceptados"
+    detalle="Un agente que componga un Select tiene que elegir un valor del enum. Si propone uno fuera, OPA rechaza. La governance rompe la tentación clásica de los LLM de inventar opciones plausibles."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025. Las opciones se exponen vía MCP como enum cerrado. El agente no puede ampliar el rango sin un cambio governance-firmado.
+
+## Texturas soportadas
+
+`hover`, `focus-visible`, `disabled`, `loading` (durante carga asíncrona de opciones), `multi-select` (variant), `searchable` (variant), `agent-aware`. La textura `searchable` se activa automáticamente cuando el rango supera 12 opciones.
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo
+    año="2019"
+    etapa="<select> nativo"
+    descripcion="Sin componente. Estilizado con CSS dentro de los límites del control nativo."
+    consumidor="Diseñador y desarrollador"
+  />
+  <GenealogiaNodo
+    año="2021"
+    etapa="Componente React custom"
+    descripcion="Reescrito como <Select /> con menú custom para soportar búsqueda. Rompió accesibilidad en mobile."
+    consumidor="Producto · 6 productos"
+  />
+  <GenealogiaNodo
+    año="2023"
+    etapa="Política native-first"
+    descripcion="Marcha atrás. Se vuelve a <select> nativo por defecto. El custom queda como variant promovida bajo umbral."
+    consumidor="Producto · 22 productos"
+  />
+  <GenealogiaNodo
+    año="2025-11"
+    etapa="Select.AI · expuesto vía MCP"
+    descripcion="Enum publicado vía MCP. Agente tier-2 puede componer formularios con Select cerrado."
+    consumidor="Humano + agente tier-1 + agente tier-2"
+  />
+  <GenealogiaNodo
+    año="2026-Q4"
+    etapa="Select plástico"
+    descripcion="Reordenación contextual del listado según historia local del usuario. Sin ocultar opciones; solo reordenando lo más usado al principio."
+    consumidor="Estado 3"
+    estado="planificado"
+  />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  La regla "native-first" se introdujo en 2023 tras una auditoría WCAG
+  que detectó que el combobox custom de 2021 no respetaba VoiceOver en
+  iOS. La lección: reinventar el Select nativo solo se justifica
+  cuando hay búsqueda o agrupación. La accesibilidad gratis del nativo
+  es un activo que no se debe gastar.
+</NotaMarginal>
+
+## Descartes catalogados
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='cascading'"
+    año="2022"
+    motivo="Selects encadenados (país → región → ciudad) generaban estados intermedios difíciles de validar y de explicar a un agente. Sustituido por componente <CascadingSelect /> separado con su propio contrato."
+  />
+  <Descarte
+    nombre="variant='editable'"
+    año="2024"
+    motivo="Combobox que permite escribir valores fuera del enum. Conflicto con la regla de cierre estricto del schema. Movido a un componente <Combobox editable=true /> distinto."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+- Familia: [Inputs / Form fields](/bullipedia#inputs-form-fields).
+- Componente hermano: [Nº 0250 · Checkbox](/bullipedia/componentes/checkbox).
+- Estado al que pertenece: [Estado 2 · Agéntico](/estados/estado-2).

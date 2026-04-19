@@ -1,0 +1,135 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Toast · notificación efímera"
+numero: "0257"
+familia: "Overlays"
+estado_fisico: "Agentic-consumable"
+creacion: "2020"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "4 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet del Toast. Notificación efímera no bloqueante. Cuatro reglas de uso, tres descartes sobre la frontera con Modal y Banner."
+canonical: /bullipedia/componentes/toast
+---
+
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+
+<p class="ficha-entradilla">
+  El Toast confirma sin interrumpir. Aparece, dura cinco segundos, se
+  va. No requiere acción del usuario para desaparecer (aunque la
+  permite). Su frontera con Modal (interrumpe) y con Banner
+  (persiste) está bien dibujada en la policy. Esta ficha la
+  documenta.
+</p>
+
+## Tokens consumidos
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.toast.bg.success"
+    valor="oklch(0.92 0.06 145)"
+    rol="Fondo verde claro para confirmaciones positivas"
+  />
+  <TokenConsumido
+    ref="color.toast.bg.danger"
+    valor="oklch(0.92 0.08 28)"
+    rol="Fondo rojo claro para errores no bloqueantes"
+  />
+  <TokenConsumido
+    ref="space.toast.padding"
+    valor="0.875rem 1rem"
+    rol="Padding compacto, no debe sentirse como Modal"
+  />
+  <TokenConsumido
+    ref="motion.toast.life"
+    valor="5000ms"
+    rol="Duración estándar antes de auto-cerrar"
+  />
+  <TokenConsumido
+    ref="motion.toast.enter"
+    valor="{ duration: 200ms, easing: cubic-bezier(0.2, 0, 0.38, 1) }"
+    rol="Animación de entrada slide-up, deshabilitada con prefers-reduced-motion"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="aria-live polite"
+    herramienta="Region wrapper con role=status"
+    cobertura="WAI-ARIA Live Regions"
+    detalle="El Toast se anuncia en una región aria-live=polite. Si es error crítico, aria-live=assertive. La diferencia importa para SR: assertive interrumpe; polite espera al siguiente hueco de habla."
+  />
+  <Tecnica
+    nombre="No información que requiera acción inmediata"
+    herramienta="OPA policy"
+    cobertura="Toast con CTAs"
+    detalle="Si el contenido del Toast requiere que el usuario actúe (no solo informar), debe ser Modal o Banner. La regla evita que decisiones críticas se pierdan en cinco segundos."
+  />
+  <Tecnica
+    nombre="Pause on hover y on focus"
+    herramienta="Listener de focus + hover"
+    cobertura="WCAG SC 2.2.1 Timing Adjustable"
+    detalle="Si el usuario pasa el cursor o tabula al Toast, el contador de auto-cerrado se pausa. Permite leer el contenido sin presión de tiempo."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025. La policy es estricta porque el Toast es el componente que más fácil pierde información crítica si se abusa.
+
+## Texturas soportadas
+
+`entering` (animación slide-up), `visible` (cuenta regresiva), `paused` (hover/focus activo), `dismissing` (animación slide-down). El cierre manual es opcional y nunca obligatorio para que el Toast desaparezca.
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo año="2020" etapa="Toast con setTimeout simple" descripcion="Sin pause on hover. Sin aria-live. Inaccesible." consumidor="Producto · 8 productos" />
+  <GenealogiaNodo año="2022" etapa="Toast con aria-live + Floating UI" descripcion="Implementación accesible. Sortable region en bottom-right." consumidor="Producto · 22 productos" />
+  <GenealogiaNodo año="2024" etapa="Toast governable" descripcion="Pause on hover/focus. Policy OPA contra acciones críticas. Auditoría WCAG completa." consumidor="Producto · 28 productos" />
+  <GenealogiaNodo año="2025-11" etapa="Toast.AI · expuesto vía MCP" descripcion="Schema con tipos válidos y restricción de payload accionable." consumidor="Humano + agente" />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  El bug recurrente más caro fue Toasts con CTA "deshacer" que
+  desaparecían en 5 segundos. Si el usuario acababa de borrar algo
+  importante y miraba a otra pantalla, perdía la oportunidad de
+  recuperarlo. La solución fue permitir Toasts con duración extendida
+  (15s) cuando el contenido incluye acción reversible.
+</NotaMarginal>
+
+## Descartes catalogados
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='persistent'"
+    año="2022"
+    motivo="Toast que no se auto-cerraba. Indistinguible de Banner. Reescrito como Banner cuando el patrón aplicaba."
+  />
+  <Descarte
+    nombre="variant='blocking-action'"
+    año="2023"
+    motivo="Toast con CTA crítico que bloqueaba el resto de la pantalla hasta acción. Es Modal, no Toast. Promovido a Modal."
+  />
+  <Descarte
+    nombre="variant='stacked-six'"
+    año="2024"
+    motivo="Hasta seis Toasts apilados simultáneamente. Cognitivamente abusivo, lecturas SR incomprensibles. Limitado a tres simultáneos máximo."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+- Familia: [Overlays](/bullipedia#overlays).
+- Componente hermano: [Nº 0253 · Modal](/bullipedia/componentes/modal).
+- Componente hermano: [Nº 0256 · Tooltip](/bullipedia/componentes/tooltip).

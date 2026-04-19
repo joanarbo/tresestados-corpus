@@ -1,0 +1,125 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Tooltip · ayuda contextual diferida"
+numero: "0256"
+familia: "Overlays"
+estado_fisico: "Agentic-consumable"
+creacion: "2020"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "4 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet del Tooltip. Ayuda contextual breve activada por hover o focus. Tres anti-patrones documentados (información crítica, elementos táctiles, nesting con modal)."
+canonical: /bullipedia/componentes/tooltip
+---
+
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+
+<p class="ficha-entradilla">
+  El Tooltip es la nota de ayuda más fácil de abusar. Su regla
+  cardinal: nunca contiene información crítica. Si la necesita, no es
+  Tooltip; es Popover, Drawer o Modal. Esta ficha documenta esa
+  frontera y los tres anti-patrones más caros que el sistema ha
+  visto en producción.
+</p>
+
+## Tokens consumidos
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.tooltip.bg"
+    valor="oklch(0.18 0 0)"
+    rol="Fondo oscuro, alto contraste con el texto"
+  />
+  <TokenConsumido
+    ref="color.tooltip.fg"
+    valor="oklch(0.99 0.005 75)"
+    rol="Texto crema sobre fondo oscuro"
+  />
+  <TokenConsumido
+    ref="size.tooltip.maxwidth"
+    valor="16rem"
+    rol="Ancho máximo, 256px. Si el contenido excede, no es Tooltip"
+  />
+  <TokenConsumido
+    ref="motion.tooltip.delay"
+    valor="500ms"
+    rol="Delay antes de aparecer, evita parpadeo en hover accidental"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="No información crítica"
+    herramienta="Lint editorial + OPA policy"
+    cobertura="Texto del Tooltip"
+    detalle="El contenido no puede contener acciones, links, ni datos sin los cuales el flujo se rompe. La regla operativa: si quitas el Tooltip y el flujo sigue funcionando, el contenido es válido. Si no, hay que promover a otro componente."
+  />
+  <Tecnica
+    nombre="Activable por focus, no solo hover"
+    herramienta="Floating UI + focus listener"
+    cobertura="WCAG SC 2.1.1 Keyboard"
+    detalle="El Tooltip aparece tanto con mouseover como con focus por teclado. Sin esto, los usuarios de teclado y de SR pierden la ayuda contextual."
+  />
+  <Tecnica
+    nombre="No anidable en Modal"
+    herramienta="OPA policy"
+    cobertura="Composiciones automáticas"
+    detalle="Tooltip dentro de Modal multiplica capas de overlay y rompe focus management. La policy lo rechaza con sugerencia: usar texto descriptivo inline o aria-describedby."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025. La policy de "no información crítica" se chequea cualitativamente vía lint editorial humano cada release; el agente no puede decidir solo si su tooltip es crítico.
+
+## Texturas soportadas
+
+`appearing` (delay 500ms), `visible`, `dismissing`, `agent-aware`. Sin estado `clickable`: el tooltip no se interactúa.
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo año="2020" etapa="Tooltip nativo HTML title" descripcion="Atributo title en elementos. Sin estilo, sin control, inaccesible en mobile." consumidor="Diseñador y desarrollador" />
+  <GenealogiaNodo año="2022" etapa="Tooltip custom con Floating UI" descripcion="Implementación accesible con focus + hover. Posicionamiento con autoflip." consumidor="Producto · 16 productos" />
+  <GenealogiaNodo año="2024" etapa="Tooltip governable + policy de uso" descripcion="Lint editorial. Auditoría que detectó 12 casos de información crítica en Tooltip y los promovió a otros componentes." consumidor="Producto · 26 productos" />
+  <GenealogiaNodo año="2025-11" etapa="Tooltip.AI · expuesto vía MCP" descripcion="Schema con regla de longitud máxima y prohibición de elementos interactivos." consumidor="Humano + agente" />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  El error más caro fue un Tooltip con un link "Ver términos" que en
+  mobile era inalcanzable (no hay hover). Los usuarios mobile no
+  pudieron leer los términos durante seis meses. La auditoría reveló
+  doce casos similares; los doce migraron a Popover o página
+  dedicada.
+</NotaMarginal>
+
+## Descartes catalogados
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='clickable'"
+    año="2022"
+    motivo="Tooltip con click handler. Si es clickable, no es Tooltip: es Popover. Movido a componente <Popover /> separado con su gestión de focus propia."
+  />
+  <Descarte
+    nombre="variant='persistent'"
+    año="2024"
+    motivo="Tooltip que no se cierra automáticamente. Indistinguible de Popover. Reescrito como Popover."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+- Familia: [Overlays](/bullipedia#overlays).
+- Componente hermano: [Nº 0253 · Modal](/bullipedia/componentes/modal).
+- Componente hermano: [Nº 0257 · Toast](/bullipedia/componentes/toast).

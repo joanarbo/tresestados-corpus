@@ -24,6 +24,13 @@ const groups: NavGroup[] = [
       { href: "/estados/estado-3", label: "Estado 3 · Plástico", short: "03" },
     ],
   },
+  {
+    label: "Catálogo",
+    items: [
+      { href: "/bullipedia", label: "Bullipedia" },
+      { href: "/cambios", label: "Cambios" },
+    ],
+  },
 ];
 
 const currentLabel = (() => {
@@ -32,6 +39,14 @@ const currentLabel = (() => {
     if (match) return match.label;
   }
   if (current === "/") return "Portada";
+  if (current.startsWith("/bullipedia/componentes/")) return "Bullipedia · Componente";
+  if (current.startsWith("/bullipedia/tecnicas/")) return "Bullipedia · Técnica";
+  if (current.startsWith("/bullipedia")) return "Bullipedia";
+  if (current.startsWith("/casos/")) return "Bullipedia · Caso";
+  if (current.startsWith("/glosario/")) return "Bullipedia · Glosario";
+  if (current.startsWith("/recetas-agenticas/")) return "Bullipedia · Receta";
+  if (current === "/privacidad") return "Privacidad";
+  if (current === "/cambios") return "Cambios";
   return null;
 })();
 ---

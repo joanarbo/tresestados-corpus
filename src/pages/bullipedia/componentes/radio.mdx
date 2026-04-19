@@ -1,0 +1,118 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Radio · grupo de opción única"
+numero: "0251"
+familia: "Inputs / Form fields"
+estado_fisico: "Agentic-consumable"
+creacion: "2019"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "4 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet del Radio. Selección excluyente entre dos y siete opciones. Tokens, técnicas accesibles, descartes históricos y genealogía."
+canonical: /bullipedia/componentes/radio
+---
+
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+
+<p class="ficha-entradilla">
+  El Radio es la decisión visible. A diferencia del Select, no oculta
+  las opciones; las pone una al lado de la otra y obliga al usuario
+  a leerlas todas. Eficiente entre dos y siete opciones; doloroso
+  por encima de ese rango. Esta ficha documenta el contrato y la
+  policy de cuándo promover a Select.
+</p>
+
+## Tokens consumidos
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.radio.dot.checked"
+    valor="oklch(0.53 0.18 26)"
+    rol="Punto interior cuando el radio está seleccionado"
+  />
+  <TokenConsumido
+    ref="color.radio.border"
+    valor="oklch(0.78 0.005 75)"
+    rol="Anillo exterior, unificado con resto de inputs"
+  />
+  <TokenConsumido
+    ref="space.radio.size"
+    valor="1.125rem"
+    rol="18px, alineado con la x del cuerpo"
+  />
+  <TokenConsumido
+    ref="space.radio.gap"
+    valor="0.75rem"
+    rol="Distancia entre opciones del grupo, hit-target garantizado"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="Promoción a Select por umbral"
+    herramienta="Lint rule en design system"
+    cobertura="Grupos con más de 7 opciones"
+    detalle="Si el agente o el desarrollador propone un Radio con más de 7 opciones, el sistema sugiere el Select. La regla viene de Miller (1956) sobre el span de atención inmediata."
+  />
+  <Tecnica
+    nombre="Navegación por flechas obligatoria"
+    herramienta="Roving tabindex con flechas y Home/End"
+    cobertura="Pattern WAI-ARIA radiogroup"
+    detalle="Solo el radio seleccionado recibe tabindex 0; el resto tabindex -1. Las flechas mueven el foco y seleccionan en cascada."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025. Schema de grupo expuesto vía MCP con regla de promoción a Select cuando opciones > 7.
+
+## Texturas soportadas
+
+`hover`, `focus-visible` (en el radio enfocado, no en el grupo), `disabled`, `checked`, `invalid`, `agent-aware`.
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo año="2019" etapa="<input type='radio'> nativo estilizado" descripcion="Reemplazo CSS clásico." consumidor="Diseñador y desarrollador" />
+  <GenealogiaNodo año="2022" etapa="Componente React + roving tabindex" descripcion="Implementación accesible del pattern WAI-ARIA radiogroup." consumidor="Producto · 14 productos" />
+  <GenealogiaNodo año="2024" etapa="Radio governable" descripcion="Lint rule de promoción a Select. Migrado a accent-color CSS." consumidor="Producto · 26 productos" />
+  <GenealogiaNodo año="2025-11" etapa="Radio.AI · expuesto vía MCP" descripcion="Schema con promoción automática." consumidor="Humano + agente" />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  La regla del umbral 7 se introdujo tras observar que los agentes
+  generaban listas de Radio con 12 a 30 opciones porque la palabra
+  "radio" sonaba más simple que Select. El lint rule devuelve la
+  composición al patrón correcto sin que el agente tenga que
+  aprender la convención por ensayo y error.
+</NotaMarginal>
+
+## Descartes catalogados
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='card-style'"
+    año="2023"
+    motivo="Radios renderizados como cards grandes para destacar opciones premium. Generaba ambigüedad visual con Cards interactivas y rompía el pattern WAI-ARIA. Movido a componente <RadioCard /> separado."
+  />
+  <Descarte
+    nombre="variant='deselectable'"
+    año="2024"
+    motivo="Click sobre el radio seleccionado lo desmarcaba. Rompía la semántica básica del control radio (siempre debe haber uno seleccionado en un grupo). Sustituido por la combinación radio + opción explícita 'ninguno'."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+- Familia: [Inputs / Form fields](/bullipedia#inputs-form-fields).
+- Componente hermano: [Nº 0250 · Checkbox](/bullipedia/componentes/checkbox).

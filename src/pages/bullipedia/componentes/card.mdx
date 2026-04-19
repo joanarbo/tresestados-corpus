@@ -1,0 +1,122 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Card · contenedor agrupador"
+numero: "0254"
+familia: "Containers"
+estado_fisico: "Agentic-consumable"
+creacion: "2019"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "4 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet de la Card. El contenedor más usado del sistema y el más mal entendido. Cuándo es Card, cuándo es Section, cuándo es lista. Tres descartes que aclaran la frontera."
+canonical: /bullipedia/componentes/card
+---
+
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+
+<p class="ficha-entradilla">
+  La Card agrupa una unidad atómica de contenido relacionado, navegable
+  como una sola pieza. Su frontera con la Section editorial y con el
+  Item de lista se ha redibujado tres veces. Esta ficha documenta la
+  versión vigente: Card es lo que se puede llevar fuera de su contexto
+  sin perder sentido.
+</p>
+
+## Tokens consumidos
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.surface.card.bg"
+    valor="oklch(0.98 0.005 75)"
+    rol="Fondo de la Card sobre la superficie del cuerpo"
+  />
+  <TokenConsumido
+    ref="color.border.card"
+    valor="oklch(0.88 0.005 75)"
+    rol="Borde sutil opcional, no obligatorio si la Card vive sobre un fondo distinto"
+  />
+  <TokenConsumido
+    ref="space.card.padding"
+    valor="1.5rem"
+    rol="Padding interno, descontable si la Card contiene una imagen edge-to-edge"
+  />
+  <TokenConsumido
+    ref="radius.card"
+    valor="0.5rem"
+    rol="Curvatura, alineada con resto de surfaces"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="Test de portabilidad"
+    herramienta="Lint editorial"
+    cobertura="Toda Card propuesta"
+    detalle="Si el contenido de la Card no es comprensible cuando se saca de su contexto (página padre), no es Card: es Section. La regla evita el abuso de Card como decoración."
+  />
+  <Tecnica
+    nombre="Interactividad opcional, no automática"
+    herramienta="Variant explícita interactive=true"
+    cobertura="Cards con click handler"
+    detalle="Una Card no se vuelve clickable por defecto. La interactividad se declara con interactive=true, y eso activa role=button + cursor + focus visible + Enter/Space handlers. Las Cards informativas siguen siendo article."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025. Schema con regla: una Card debe contener al menos un encabezado (h3-h5) y al menos un bloque de cuerpo. Cards vacías o solo con imagen son rechazadas.
+
+## Texturas soportadas
+
+`hover` (solo si interactive=true), `focus-visible` (idem), `selected`, `loading` (skeleton mientras carga), `disabled`. Sin `agent-aware` distinto: la Card es contenedor, los componentes internos heredan la marca.
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo año="2019" etapa="Card como div con sombra" descripcion="Estilo importado de Material Design. Sombras pesadas, sin policy de uso." consumidor="Producto · 6 productos" />
+  <GenealogiaNodo año="2022" etapa="Card sin sombra, con borde sutil" descripcion="Migración a estilo más editorial. Documentación primer borrador." consumidor="Producto · 18 productos" />
+  <GenealogiaNodo año="2024" etapa="Card governable + test de portabilidad" descripcion="Lint editorial que rechaza Cards con contenido no portable. Variant interactive explícita." consumidor="Producto · 28 productos" />
+  <GenealogiaNodo año="2025-11" etapa="Card.AI · expuesto vía MCP" descripcion="Schema estructural mínimo." consumidor="Humano + agente" />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  El abuso clásico de Card es usarla como Section visualmente
+  destacada dentro de una página. La regla operativa: si el contenido
+  pertenece a la página y no a un listado donde compite con sus
+  hermanos, no es Card. Es Section con borde.
+</NotaMarginal>
+
+## Descartes catalogados
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='media-only'"
+    año="2023"
+    motivo="Card que contenía solo una imagen sin texto. Rompía la regla del schema mínimo (encabezado + cuerpo). Movido a componente <ImageTile /> con su contrato propio."
+  />
+  <Descarte
+    nombre="variant='glass'"
+    año="2024"
+    motivo="Backdrop-filter blur sobre fondo translúcido. Inconsistente con la paleta editorial crema sobre tinta. Visualmente conflictivo con el rojo accent."
+  />
+  <Descarte
+    nombre="variant='full-clickable-with-link-inside'"
+    año="2025"
+    motivo="Card entera clickable más un link visible dentro. Patrón anti-accesible (el link no se puede activar sin disparar también el click de la card). Reescrito como variant solo-card-clickable o solo-link-clickable, nunca ambos."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+- Familia: [Containers](/bullipedia#containers).
+- Componente hermano: [Nº 0253 · Modal](/bullipedia/componentes/modal).

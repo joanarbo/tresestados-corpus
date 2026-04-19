@@ -1,0 +1,119 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Toggle · switch on/off"
+numero: "0252"
+familia: "Inputs / Form fields"
+estado_fisico: "Agentic-consumable"
+creacion: "2020"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "4 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet del Toggle. Conmuta una preferencia inmediata. No requiere submit. Tres descartes históricos sobre la frontera con Checkbox."
+canonical: /bullipedia/componentes/toggle
+---
+
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+
+<p class="ficha-entradilla">
+  El Toggle es la decisión sin confirmación. A diferencia del Checkbox
+  (que se confirma con un submit), el Toggle aplica el cambio en el
+  momento en que se conmuta. Por eso solo se usa para preferencias
+  reversibles, nunca para acciones destructivas. Esta ficha documenta
+  esa frontera y los tres descartes que la han probado.
+</p>
+
+## Tokens consumidos
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.toggle.track.off"
+    valor="oklch(0.78 0.005 75)"
+    rol="Track en estado off"
+  />
+  <TokenConsumido
+    ref="color.toggle.track.on"
+    valor="oklch(0.53 0.18 26)"
+    rol="Track en estado on, color action"
+  />
+  <TokenConsumido
+    ref="color.toggle.thumb"
+    valor="oklch(0.99 0.005 75)"
+    rol="Pulgar deslizable"
+  />
+  <TokenConsumido
+    ref="motion.toggle.slide"
+    valor="{ duration: 160ms, easing: cubic-bezier(0.2, 0, 0.38, 1) }"
+    rol="Animación del thumb, deshabilitada con prefers-reduced-motion"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="Confirmación obligatoria para destructivas"
+    herramienta="OPA policy"
+    cobertura="Toggle ligado a acción irreversible"
+    detalle="Si el Toggle controla una operación destructiva (eliminar cuenta, borrar datos), la policy exige el patrón ConfirmModal en lugar de Toggle. La regla evita acciones irreversibles en un solo gesto."
+  />
+  <Tecnica
+    nombre="Etiquetado on/off explícito"
+    herramienta="aria-label dual"
+    cobertura="14 idiomas"
+    detalle="El Toggle anuncia 'activado' o 'desactivado', no solo 'pulsado'. La etiqueta cambia tras el cambio de estado, no antes."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025. Schema con regla de exclusión: un Toggle no puede ligarse a un endpoint marcado como destructive en el OpenAPI del producto.
+
+## Texturas soportadas
+
+`hover`, `focus-visible`, `disabled`, `loading` (durante la persistencia asíncrona del cambio), `agent-aware`.
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo año="2020" etapa="Toggle inicial inspirado en iOS" descripcion="Reproducción del switch nativo de iOS. Sin policy de uso." consumidor="Producto · 4 productos" />
+  <GenealogiaNodo año="2022" etapa="Toggle vs Checkbox documentado" descripcion="Primer guideline editorial sobre cuándo usar uno y otro." consumidor="Producto · 16 productos" />
+  <GenealogiaNodo año="2024" etapa="Toggle governable" descripcion="Policy OPA para acciones destructivas. Auditoría WCAG cross-screen-reader." consumidor="Producto · 24 productos" />
+  <GenealogiaNodo año="2025-11" etapa="Toggle.AI · expuesto vía MCP" descripcion="Schema con regla de exclusión." consumidor="Humano + agente" />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  La diferencia editorial Toggle vs Checkbox es semántica, no visual.
+  Un agente que componga un formulario con Toggles para campos que
+  requieren submit posterior recibe rechazo OPA con el mensaje:
+  "Toggle implica aplicación inmediata. Para confirmar más tarde,
+  usar Checkbox."
+</NotaMarginal>
+
+## Descartes catalogados
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='three-state'"
+    año="2023"
+    motivo="Toggle con estado intermedio (on, off, neutral). Indistinguible visualmente de Checkbox indeterminate. Movido a un componente <Tristate /> aparte con su gramática propia."
+  />
+  <Descarte
+    nombre="variant='confirm-on-toggle'"
+    año="2024"
+    motivo="Toggle que pedía confirmación tras conmutar. Anulaba la propia razón de ser del Toggle (cambio inmediato). Sustituido por la regla: si necesita confirmación, usar Checkbox + Submit."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+- Familia: [Inputs / Form fields](/bullipedia#inputs-form-fields).
+- Componente relacionado: [Nº 0250 · Checkbox](/bullipedia/componentes/checkbox).
+- Componente relacionado: [Nº 0253 · Modal](/bullipedia/componentes/modal).
