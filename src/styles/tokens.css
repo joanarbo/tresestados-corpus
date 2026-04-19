@@ -5,14 +5,22 @@
  */
 
 :root {
-  /* Primitive · color (fallback sRGB) */
-  --p-papel: #f4ecdc;
-  --p-papel-sombra: #e8dfcf;
-  --p-tinta: #1a1713;
-  --p-tinta-suave: #5a544a;
-  --p-gris-medio: #9a9082;
-  --p-rojo: #c8321c;
-  --p-rojo-halo: #f2d4cc;
+  /* Primitive · color (fallback sRGB) — paleta nocturna cálida por defecto.
+   * El papel es oscuro cálido; el texto es crema. La cremita permanece como
+   * token 'cream' disponible para cards y framings cálidos claros. */
+  --p-papel-top: #1a1713;
+  --p-papel-bottom: #241d17;
+  --p-papel-sombra: #28211b;
+  --p-tinta: #f4ecdc;
+  --p-tinta-suave: #b9b0a0;
+  --p-gris-medio: #6a6158;
+  --p-rojo: #e8604a;
+  --p-rojo-halo: #3a1f18;
+
+  /* Cream cálido para framings (figure cards, embeds). */
+  --p-cream: #f4ecdc;
+  --p-cream-shadow: #e8dfcf;
+  --p-cream-ink: #1a1713;
 
   /* Primitive · spacing (8pt baseline) */
   --space-0: 0;
@@ -83,67 +91,65 @@
   --duration-slow: 400ms;
 
   /* Semantic · alias con intención */
-  --surface-paper: var(--p-papel);
+  --surface-paper: var(--p-papel-top);
   --surface-paper-shadow: var(--p-papel-sombra);
   --surface-danger: var(--p-rojo-halo);
+
+  /* Gradiente de fondo de página: degradado cálido muy sutil (3% delta),
+   * sin bordes abruptos. Se mueve ligeramente a medida que se pasa scroll. */
+  --page-gradient: linear-gradient(
+    180deg,
+    var(--p-papel-top) 0%,
+    var(--p-papel-bottom) 100%
+  );
+
+  /* Gradiente más presente en la zona de hero para dar respiro editorial. */
+  --hero-gradient: radial-gradient(
+    ellipse 120% 80% at 20% 0%,
+    #2a221b 0%,
+    var(--p-papel-top) 60%,
+    var(--p-papel-top) 100%
+  );
 
   --text-primary: var(--p-tinta);
   --text-muted: var(--p-tinta-suave);
   --text-rule: var(--p-gris-medio);
   --text-accent: var(--p-rojo);
 
+  /* Cream inversion — para tarjetas que llevan imagen histórica o embed */
+  --surface-cream: var(--p-cream);
+  --surface-cream-shadow: var(--p-cream-shadow);
+  --text-on-cream: var(--p-cream-ink);
+
   --action-primary: var(--p-rojo);
   --action-primary-hover: var(--p-tinta);
 
-  --border-rule: var(--p-papel-sombra);
+  --border-rule: color-mix(in oklch, var(--p-tinta) 18%, transparent);
   --border-strong: var(--p-tinta);
   --border-accent: var(--p-rojo);
 
   /* Accent rule para pull quotes y separadores suaves (Tramontana) */
-  --accent-rule: color-mix(in oklch, var(--p-rojo) 35%, transparent);
+  --accent-rule: color-mix(in oklch, var(--p-rojo) 45%, transparent);
 
-  /* Focus ring */
-  --focus-ring: 2px solid var(--p-rojo);
+  /* Focus ring — crema sobre oscuro, más visible que el rojo sangre */
+  --focus-ring: 2px solid var(--p-tinta);
   --focus-ring-offset: 3px;
 }
 
 /* OKLCH upgrade — reemplaza sRGB cuando el navegador lo soporta. */
 @supports (color: oklch(0 0 0)) {
   :root {
-    --p-papel: oklch(0.944 0.027 79);
-    --p-papel-sombra: oklch(0.9 0.028 78);
-    --p-tinta: oklch(0.173 0.013 52);
-    --p-tinta-suave: oklch(0.408 0.018 69);
-    --p-gris-medio: oklch(0.631 0.021 79);
-    --p-rojo: oklch(0.53 0.18 26);
-    --p-rojo-halo: oklch(0.884 0.04 24);
-  }
-}
-
-/* Dark mode automático — mantenemos la jerarquía editorial, invertimos superficie.
- * Sigue siendo paleta cálida, no oscuro clínico.
- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --p-papel: #1a1713;
-    --p-papel-sombra: #2a2520;
-    --p-tinta: #f4ecdc;
-    --p-tinta-suave: #bcb3a3;
-    --p-gris-medio: #7a7168;
-    --p-rojo: #e8604a;
-    --p-rojo-halo: #4a241d;
-  }
-
-  @supports (color: oklch(0 0 0)) {
-    :root {
-      --p-papel: oklch(0.18 0.015 54);
-      --p-papel-sombra: oklch(0.24 0.016 54);
-      --p-tinta: oklch(0.944 0.027 79);
-      --p-tinta-suave: oklch(0.78 0.025 75);
-      --p-gris-medio: oklch(0.52 0.018 70);
-      --p-rojo: oklch(0.67 0.18 28);
-      --p-rojo-halo: oklch(0.32 0.08 25);
-    }
+    --p-papel-top: oklch(0.18 0.014 54);
+    --p-papel-bottom: oklch(0.22 0.015 54);
+    --p-papel-sombra: oklch(0.24 0.016 54);
+    --p-tinta: oklch(0.944 0.027 79);
+    --p-tinta-suave: oklch(0.76 0.024 76);
+    --p-gris-medio: oklch(0.44 0.018 70);
+    --p-rojo: oklch(0.67 0.18 28);
+    --p-rojo-halo: oklch(0.28 0.06 25);
+    --p-cream: oklch(0.944 0.027 79);
+    --p-cream-shadow: oklch(0.9 0.028 78);
+    --p-cream-ink: oklch(0.173 0.013 52);
   }
 }
 

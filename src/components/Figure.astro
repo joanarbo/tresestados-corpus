@@ -50,14 +50,16 @@ const licenseLabel: Record<string, string> = {
 ---
 
 <figure class:list={["figure", { "figure--wide": wide }]}>
-  <img
-    src={src}
-    alt={alt}
-    width={width}
-    height={height}
-    loading="lazy"
-    decoding="async"
-  />
+  <div class="figure__plate">
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
   {
     (caption || credit || source || year) && (
       <figcaption class="figure__caption">
@@ -88,11 +90,20 @@ const licenseLabel: Record<string, string> = {
     margin-inline: calc((var(--measure-prose) - var(--measure-wide)) / 2);
   }
 
+  /* Cream card backdrop — imagenes históricas sobre papel cálido claro
+   * dentro de la página oscura. Da presencia editorial y evita el choque
+   * de PNGs con fondo blanco sobre bg nocturno. */
+  .figure__plate {
+    background: var(--surface-cream);
+    padding: var(--space-5);
+    border: 1px solid color-mix(in oklch, var(--p-cream-ink) 10%, transparent);
+  }
+
   .figure img {
     width: 100%;
     height: auto;
     display: block;
-    background: var(--surface-paper-shadow);
+    background: var(--surface-cream);
   }
 
   .figure__caption {

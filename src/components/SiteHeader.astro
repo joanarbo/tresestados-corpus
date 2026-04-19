@@ -18,7 +18,7 @@ const nav = [
 
 <header class="site-header" role="banner">
   <div class="site-header__inner">
-    <a href="/" class="site-header__mark" aria-label="Tres Estados — inicio">
+    <a href="/" class="site-header__mark" aria-label="Tres Estados, inicio">
       <span class="mark-line mark-line--1">Los Tres</span>
       <span class="mark-line mark-line--2">Estados</span>
       <span class="mark-line mark-line--3">del Design System</span>
@@ -46,11 +46,12 @@ const nav = [
 <style>
   .site-header {
     border-bottom: 1px solid var(--border-rule);
-    background: var(--surface-paper);
+    background: color-mix(in oklch, var(--surface-paper) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
     position: sticky;
     top: 0;
     z-index: 10;
-    backdrop-filter: saturate(180%);
   }
 
   .site-header__inner {
