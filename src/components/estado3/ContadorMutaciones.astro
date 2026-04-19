@@ -163,14 +163,26 @@ import Icon from "../Icon.astro";
 
 <style>
   .contador {
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 40;
     background: color-mix(in oklch, var(--surface-paper) 92%, transparent);
-    backdrop-filter: saturate(160%) blur(6px);
-    -webkit-backdrop-filter: saturate(160%) blur(6px);
+    border-top: 1px solid var(--border-rule);
     border-bottom: 1px solid var(--border-rule);
+    margin-block: var(--space-5);
     font-family: var(--font-sans);
+  }
+
+  /* Sticky solo en desktop. En mobile el sticky compite con el SiteHeader
+   * y el logo del sitio queda oculto. En desktop hay espacio. */
+  @media (min-width: 60rem) {
+    .contador {
+      position: sticky;
+      top: 0;
+      backdrop-filter: saturate(160%) blur(6px);
+      -webkit-backdrop-filter: saturate(160%) blur(6px);
+      margin-block: 0;
+      border-top: 0;
+    }
   }
 
   .contador__chip {

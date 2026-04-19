@@ -215,6 +215,10 @@ const transiciones: Transicion[] = cubos.slice(0, -1).map((c, i) => ({
       ))}
     </g>
   </svg>
+  <p class="diagrama-cv__nota-mobile" aria-hidden="true">
+    Diagrama axonométrico del ciclo de vida del componente
+    (cinco estados, 01 a 05). Visible en pantalla ancha.
+  </p>
   <figcaption id="diagrama-cv-caption" class="diagrama-cv__caption">
     Transformación del componente por estados (01 a 05). Diagrama
     axonométrico. El quinto estado se muestra con cubo denso y flecha
@@ -236,6 +240,33 @@ const transiciones: Transicion[] = cubos.slice(0, -1).map((c, i) => ({
     width: 100%;
     height: auto;
     color: var(--text-primary);
+  }
+
+  .diagrama-cv__nota-mobile {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.02em;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin: 0;
+    padding: var(--space-3) var(--space-2);
+    border-left: 2px solid var(--accent-rule);
+  }
+
+  /* En mobile el SVG es ilegible (cubos minusculos). Lo ocultamos y
+   * mostramos una nota explicando que el diagrama vive en pantalla
+   * ancha. La caption sigue visible en ambos viewports. */
+  @media (max-width: 45rem) {
+    .diagrama-cv {
+      padding: var(--space-3);
+    }
+    .diagrama-cv__svg {
+      display: none;
+    }
+    .diagrama-cv__nota-mobile {
+      display: block;
+    }
   }
 
   .diagrama-cv__svg .num {
