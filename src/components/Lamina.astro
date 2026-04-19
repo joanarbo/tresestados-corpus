@@ -1,0 +1,172 @@
+---
+/*
+ * Lamina · imagen arquitectonica de referencia (diagrama generado o
+ * escaneo historico). Renderizada como figura con fondo crema profundo,
+ * caption en mono compacto, atribucion editorial.
+ *
+ * Diferencia con Figure (componente existente para evidencia historica
+ * con licencia explicita): Lamina es para referencia disciplinar
+ * (arquitectos, diagramistas) usada como capa estructural del sitio,
+ * no como prueba documental. La caption explica el origen y la
+ * transposicion al dominio del design system.
+ *
+ * Si la imagen no existe en disco aun, renderiza un placeholder mono
+ * con la ruta esperada para que el editor sepa que subir.
+ */
+
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  referencia?: string;
+  numero?: string;
+  ratio?: "4-3" | "3-2" | "16-9" | "1-1";
+}
+
+const {
+  src,
+  alt,
+  caption,
+  referencia,
+  numero,
+  ratio = "4-3",
+} = Astro.props;
+---
+
+<figure class:list={["lamina", `lamina--ratio-${ratio}`]}>
+  <div class="lamina__encuadre">
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      class="lamina__img"
+      onerror="this.classList.add('lamina__img--missing'); this.parentElement.classList.add('lamina__encuadre--missing');"
+    />
+    <p class="lamina__placeholder" aria-hidden="true">
+      <span class="lamina__placeholder-mark">⁂</span>
+      <span class="lamina__placeholder-label">Lámina pendiente</span>
+      <span class="lamina__placeholder-path"><code>{src}</code></span>
+    </p>
+  </div>
+  <figcaption class="lamina__caption">
+    {numero && (
+      <span class="lamina__num">№ {numero}</span>
+    )}
+    <span class="lamina__caption-main">{caption}</span>
+    {referencia && (
+      <span class="lamina__ref">{referencia}</span>
+    )}
+  </figcaption>
+</figure>
+
+<style>
+  .lamina {
+    margin: var(--space-7) 0;
+  }
+
+  .lamina__encuadre {
+    background: #e8dfcf;
+    color: #1a1713;
+    border: 1px solid color-mix(in oklch, #1a1713 14%, transparent);
+    overflow: hidden;
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .lamina--ratio-4-3 .lamina__encuadre { aspect-ratio: 4 / 3; }
+  .lamina--ratio-3-2 .lamina__encuadre { aspect-ratio: 3 / 2; }
+  .lamina--ratio-16-9 .lamina__encuadre { aspect-ratio: 16 / 9; }
+  .lamina--ratio-1-1 .lamina__encuadre { aspect-ratio: 1 / 1; }
+
+  .lamina__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+  }
+
+  .lamina__img--missing {
+    display: none;
+  }
+
+  .lamina__placeholder {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-5);
+    text-align: center;
+    font-family: var(--font-mono);
+    color: color-mix(in oklch, #1a1713 70%, transparent);
+  }
+
+  .lamina__encuadre--missing .lamina__placeholder {
+    display: flex;
+  }
+
+  .lamina__placeholder-mark {
+    font-size: var(--step-3);
+    color: oklch(0.53 0.18 26);
+    line-height: 1;
+  }
+
+  .lamina__placeholder-label {
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+  }
+
+  .lamina__placeholder-path {
+    font-size: var(--step--2);
+    opacity: 0.7;
+    word-break: break-all;
+    max-width: 32em;
+  }
+
+  .lamina__placeholder-path code {
+    font-family: inherit;
+    background: rgba(26, 23, 19, 0.06);
+    padding: 0.15em 0.4em;
+  }
+
+  .lamina__caption {
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-rule);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 44em;
+  }
+
+  .lamina__num {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    color: var(--text-accent);
+    letter-spacing: 0.05em;
+  }
+
+  .lamina__caption-main {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step--1);
+    color: var(--text-primary);
+    line-height: var(--lh-body);
+  }
+
+  .lamina__ref {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-wide);
+    color: var(--text-muted);
+  }
+</style>
