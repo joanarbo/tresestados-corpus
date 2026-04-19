@@ -19,6 +19,11 @@ html {
   scrollbar-gutter: stable;
   hyphens: auto;
   hanging-punctuation: first last;
+  /* Defensiva: evita que un descendiente con padding/transform extienda
+   * el ancho del documento más allá del viewport y dispare scroll
+   * horizontal en mobile. overflow-x: clip no rompe position: sticky
+   * de descendientes (a diferencia de hidden). */
+  overflow-x: clip;
 }
 
 body {
@@ -37,6 +42,20 @@ body {
   -moz-osx-font-smoothing: grayscale;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100vw;
+}
+
+/* Asegurar que ningún elemento media (img, svg, video, iframe) supere
+ * el ancho del contenedor. Las laminas y figuras tienen sus propios
+ * encuadres pero esto cubre cualquier inline accidental. */
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+  height: auto;
 }
 
 h1,
