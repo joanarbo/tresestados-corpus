@@ -1,0 +1,91 @@
+---
+/*
+ * Lomo · número de catálogo Guillamet-style.
+ *
+ * Se renderiza siempre horizontal encima del H1 como línea de
+ * paratexto editorial:   №  001  ·  ENSAYO  ·  MANIFIESTO
+ *
+ * La variante visual (monolínea + glifo custom + mono en el número) es
+ * lo que hace que no parezca un eyebrow genérico de editorial. Añade una
+ * micro-rule vertical a la izquierda en desktop para dar presencia de lomo.
+ */
+
+import Icon from "./Icon.astro";
+
+interface Props {
+  cat: string;
+  kind?: string;
+  title?: string;
+}
+
+const { cat, kind, title } = Astro.props;
+const iconByKind: Record<string, "corpus" | "ficha" | "hito"> = {
+  ensayo: "corpus",
+  figura: "ficha",
+  video: "ficha",
+  ficha: "ficha",
+  seccion: "corpus",
+};
+const iconName = (kind && iconByKind[kind]) ?? "corpus";
+---
+
+<p class="lomo">
+  <span class="lomo__mark">
+    <Icon name={iconName} size={12} />
+  </span>
+  <span class="lomo__rune" aria-hidden="true">№</span>
+  <span class="lomo__num">{cat}</span>
+  {kind && <span class="lomo__sep" aria-hidden="true">·</span>}
+  {kind && <span class="lomo__kind">{kind}</span>}
+  {title && <span class="lomo__sep" aria-hidden="true">·</span>}
+  {title && <span class="lomo__title">{title}</span>}
+</p>
+
+<style>
+  .lomo {
+    margin: 0 0 var(--space-5);
+    padding-left: var(--space-3);
+    border-left: 1px solid var(--accent-rule);
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    flex-wrap: wrap;
+    line-height: 1;
+  }
+
+  .lomo__mark {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-accent);
+    margin-right: 0.25em;
+  }
+
+  .lomo__rune {
+    color: var(--text-accent);
+  }
+
+  .lomo__num {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+  }
+
+  .lomo__sep {
+    color: var(--text-muted);
+  }
+
+  .lomo__kind,
+  .lomo__title {
+    color: var(--text-muted);
+  }
+
+  .lomo__title {
+    color: var(--text-primary);
+  }
+</style>

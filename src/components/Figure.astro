@@ -13,6 +13,8 @@
  *   />
  */
 
+import Icon from "./Icon.astro";
+
 interface Props {
   src: string;
   alt: string;
@@ -24,6 +26,7 @@ interface Props {
   width?: number;
   height?: number;
   wide?: boolean;
+  cat?: string;
 }
 
 const {
@@ -37,6 +40,7 @@ const {
   width,
   height,
   wide = false,
+  cat,
 } = Astro.props;
 
 const licenseLabel: Record<string, string> = {
@@ -61,8 +65,15 @@ const licenseLabel: Record<string, string> = {
     />
   </div>
   {
-    (caption || credit || source || year) && (
+    (caption || credit || source || year || cat) && (
       <figcaption class="figure__caption">
+        {cat && (
+          <span class="figure__cat">
+            <Icon name="ficha" size={12} />
+            <span class="figure__cat-rune">№</span>
+            <span class="figure__cat-num">{cat}</span>
+          </span>
+        )}
         {caption && <span class="figure__caption-main">{caption}</span>}
         <span class="figure__meta">
           {credit && <span class="figure__credit">{credit}</span>}
@@ -70,7 +81,8 @@ const licenseLabel: Record<string, string> = {
           <span class="figure__license">{licenseLabel[license]}</span>
           {source && (
             <a href={source} class="figure__source" rel="external nofollow">
-              Fuente
+              <span>Fuente</span>
+              <Icon name="externo" size={10} />
             </a>
           )}
         </span>
@@ -113,6 +125,34 @@ const licenseLabel: Record<string, string> = {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
+  }
+
+  .figure__cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .figure__cat-rune {
+    color: var(--text-accent);
+  }
+
+  .figure__cat-num {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    color: var(--text-primary);
+    letter-spacing: 0.05em;
+  }
+
+  .figure__source {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
   }
 
   .figure__caption-main {

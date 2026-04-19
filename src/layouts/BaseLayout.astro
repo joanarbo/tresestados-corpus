@@ -6,6 +6,7 @@ import "../styles/utilities.css";
 import SkipLink from "../components/SkipLink.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import CorpusNavigator from "../components/CorpusNavigator.astro";
 
 interface Props {
   title: string;
@@ -66,6 +67,7 @@ const fullTitle =
       <slot />
     </main>
     <SiteFooter />
+    <CorpusNavigator />
   </body>
 </html>
 

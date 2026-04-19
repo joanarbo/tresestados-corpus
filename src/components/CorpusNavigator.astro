@@ -1,0 +1,334 @@
+---
+/*
+ * CorpusNavigator · widget plegable esquina inferior derecha (solo desktop ≥960px).
+ * Lee corpus.ts como fuente canónica.
+ * Estado por defecto colapsado; expande al click.
+ * Respeta prefers-reduced-motion.
+ * Cero tracking, cero cookies.
+ */
+
+import Icon from "./Icon.astro";
+import { corpus, corpusStats } from "../content/corpus";
+
+const published = corpus.filter((e) => e.status === "published");
+const planned = corpus.filter((e) => e.status === "planned");
+
+const current = Astro.url.pathname.replace(/\/$/, "");
+---
+
+<aside
+  class="corpus"
+  aria-label="Navegador del corpus"
+  data-collapsed="true"
+>
+  <button
+    type="button"
+    class="corpus__chip"
+    aria-expanded="false"
+    aria-controls="corpus-panel"
+  >
+    <Icon name="corpus" size={14} />
+    <span class="corpus__ratio">
+      <span class="corpus__published">{corpusStats.published}</span>
+      <span class="corpus__divider" aria-hidden="true">/</span>
+      <span class="corpus__total">{corpusStats.total}</span>
+    </span>
+    <span class="visually-hidden">piezas del corpus publicadas</span>
+  </button>
+
+  <section id="corpus-panel" class="corpus__panel" hidden>
+    <header class="corpus__head">
+      <p class="corpus__label">
+        <Icon name="corpus" size={12} />
+        <span>Corpus · Fase 0 · 2026.05</span>
+      </p>
+      <p class="corpus__progress">
+        <span class="corpus__progress-num">{corpusStats.published}</span> publicadas de
+        <span class="corpus__progress-total">{corpusStats.total}</span>
+      </p>
+    </header>
+
+    <ol class="corpus__list">
+      {
+        published.map((entry) => (
+          <li class:list={["corpus__item", { "corpus__item--current": entry.path === current }]}>
+            <a href={entry.path} class="corpus__link">
+              <span class="corpus__cat">№ {entry.cat}</span>
+              <span class="corpus__title">{entry.title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      planned.length > 0 && (
+        <>
+          <p class="corpus__label corpus__label--planned">
+            <Icon name="pendiente" size={12} />
+            <span>Planificado</span>
+          </p>
+          <ol class="corpus__list corpus__list--planned">
+            {planned.map((entry) => (
+              <li class="corpus__item">
+                <span class="corpus__cat">№ {entry.cat}</span>
+                <span class="corpus__title">{entry.title}</span>
+                {entry.date && <span class="corpus__date">{entry.date}</span>}
+              </li>
+            ))}
+          </ol>
+        </>
+      )
+    }
+
+    <footer class="corpus__foot">
+      <a href="/colofon#estado">Ver ficha de estado completa</a>
+    </footer>
+  </section>
+</aside>
+
+<script>
+  const STORAGE = "tresestados:corpus:collapsed";
+  const nav = document.querySelector<HTMLElement>(".corpus");
+  if (nav) {
+    const btn = nav.querySelector<HTMLButtonElement>(".corpus__chip");
+    const panel = nav.querySelector<HTMLElement>(".corpus__panel");
+    if (btn && panel) {
+      // Restore last state
+      try {
+        const stored = localStorage.getItem(STORAGE);
+        if (stored === "false") {
+          nav.dataset.collapsed = "false";
+          btn.setAttribute("aria-expanded", "true");
+          panel.hidden = false;
+        }
+      } catch (e) {}
+
+      btn.addEventListener("click", () => {
+        const collapsed = nav.dataset.collapsed !== "false";
+        const next = !collapsed ? "true" : "false";
+        nav.dataset.collapsed = next;
+        btn.setAttribute("aria-expanded", String(!collapsed));
+        panel.hidden = collapsed;
+        try {
+          localStorage.setItem(STORAGE, next);
+        } catch (e) {}
+      });
+    }
+  }
+</script>
+
+<style>
+  .corpus {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .corpus {
+      display: block;
+      position: fixed;
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: 50;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+    }
+  }
+
+  .corpus__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: var(--space-2) var(--space-3);
+    background: color-mix(in oklch, var(--surface-paper) 88%, transparent);
+    backdrop-filter: saturate(180%) blur(8px);
+    -webkit-backdrop-filter: saturate(180%) blur(8px);
+    border: 1px solid var(--border-rule);
+    border-radius: 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: border-color var(--duration-fast) ease-out;
+  }
+
+  .corpus__chip:hover,
+  .corpus__chip:focus-visible {
+    border-color: var(--border-accent);
+  }
+
+  .corpus__ratio {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    letter-spacing: 0.05em;
+    text-transform: none;
+  }
+
+  .corpus__published {
+    color: var(--text-accent);
+  }
+
+  .corpus__divider {
+    color: var(--text-muted);
+    margin: 0 0.1em;
+  }
+
+  .corpus__total {
+    color: var(--text-muted);
+  }
+
+  .corpus__panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + var(--space-2));
+    width: min(22rem, calc(100vw - var(--space-5) * 2));
+    max-height: 70vh;
+    overflow-y: auto;
+    background: color-mix(in oklch, var(--surface-paper) 95%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border: 1px solid var(--border-rule);
+    padding: var(--space-4);
+    font-size: var(--step--1);
+  }
+
+  .corpus__head {
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .corpus__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0 0 var(--space-2);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .corpus__label--planned {
+    margin-top: var(--space-4);
+    color: var(--text-muted);
+  }
+
+  .corpus__progress {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+  }
+
+  .corpus__progress-num {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-feature-settings: "tnum";
+  }
+
+  .corpus__progress-total {
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-feature-settings: "tnum";
+  }
+
+  .corpus__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .corpus__item {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    padding: 0.15em 0;
+    margin-bottom: 0;
+    line-height: 1.3;
+  }
+
+  .corpus__item--current {
+    background: color-mix(in oklch, var(--text-accent) 8%, transparent);
+    padding-inline: var(--space-2);
+    margin-inline: calc(var(--space-2) * -1);
+  }
+
+  .corpus__link {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    text-decoration: none;
+    color: inherit;
+    flex: 1;
+  }
+
+  .corpus__link:hover .corpus__title,
+  .corpus__link:focus-visible .corpus__title {
+    color: var(--text-accent);
+  }
+
+  .corpus__cat {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum";
+    font-size: var(--step--2);
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    min-width: 3.2em;
+  }
+
+  .corpus__title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--text-primary);
+  }
+
+  .corpus__list--planned .corpus__title {
+    color: var(--text-muted);
+  }
+
+  .corpus__date {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .corpus__foot {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-rule);
+    font-size: var(--step--2);
+  }
+
+  .corpus__foot a {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    letter-spacing: var(--tracking-wide);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .corpus__chip,
+    .corpus__panel {
+      transition: none;
+    }
+  }
+
+  /* Respect forced-colors */
+  @media (forced-colors: active) {
+    .corpus__chip,
+    .corpus__panel {
+      border-color: CanvasText;
+      background: Canvas;
+    }
+  }
+</style>

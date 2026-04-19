@@ -1,0 +1,221 @@
+/*
+ * corpus.ts — fuente canónica del inventario de tresestados.design.
+ * Cada pieza lleva un número de catálogo único (Guillamet-style).
+ * El CorpusNavigator lee este array para mostrar el estado del corpus.
+ *
+ * Reglas de numeración:
+ *   000–099  ensayos y secciones editoriales
+ *   100–199  fichas de Bullipedia (Fase 2+)
+ *   Ø01–Øxx  vídeos y referencias audiovisuales
+ *   Figures usan números dentro de 000–099 como metadato.
+ */
+
+export type CorpusStatus = "published" | "planned" | "draft";
+export type CorpusPhase = 0 | 0.5 | 0.6 | 1 | 2 | 3 | 4;
+
+export interface CorpusEntry {
+  cat: string;
+  title: string;
+  status: CorpusStatus;
+  phase: CorpusPhase;
+  path?: string;
+  date?: string;
+  kind: "ensayo" | "ficha" | "video" | "figura" | "seccion";
+}
+
+export const corpus: CorpusEntry[] = [
+  {
+    cat: "001",
+    title: "Manifiesto",
+    kind: "ensayo",
+    status: "published",
+    phase: 0,
+    path: "/manifiesto",
+    date: "2026-05",
+  },
+  {
+    cat: "002",
+    title: "Estado 1 · Clásico",
+    kind: "ensayo",
+    status: "published",
+    phase: 0,
+    path: "/estados/estado-1",
+    date: "2026-05",
+  },
+  {
+    cat: "003",
+    title: "Estado 2 · Agéntico",
+    kind: "ensayo",
+    status: "published",
+    phase: 0,
+    path: "/estados/estado-2",
+    date: "2026-05",
+  },
+  {
+    cat: "004",
+    title: "Estado 3 · Plástico",
+    kind: "ensayo",
+    status: "published",
+    phase: 0,
+    path: "/estados/estado-3",
+    date: "2026-05",
+  },
+  {
+    cat: "099",
+    title: "Colofón",
+    kind: "seccion",
+    status: "published",
+    phase: 0,
+    path: "/colofon",
+    date: "2026-05",
+  },
+
+  // Fase 1
+  {
+    cat: "005",
+    title: "Bullipedia · Tokens",
+    kind: "ficha",
+    status: "planned",
+    phase: 2,
+    date: "2026-Q4",
+  },
+  {
+    cat: "006",
+    title: "Bullipedia · Componentes",
+    kind: "ficha",
+    status: "planned",
+    phase: 2,
+    date: "2026-Q4",
+  },
+  {
+    cat: "007",
+    title: "Bullipedia · Técnicas",
+    kind: "ficha",
+    status: "planned",
+    phase: 2,
+    date: "2027-Q1",
+  },
+  {
+    cat: "008",
+    title: "Método · Seis pasos SAPIENS",
+    kind: "seccion",
+    status: "planned",
+    phase: 2,
+    date: "2026-Q4",
+  },
+  {
+    cat: "009",
+    title: "Genealogías · color.primary",
+    kind: "ficha",
+    status: "planned",
+    phase: 2,
+    date: "2027-Q1",
+  },
+  {
+    cat: "010",
+    title: "Recetas agénticas",
+    kind: "seccion",
+    status: "planned",
+    phase: 2,
+    date: "2027-Q1",
+  },
+  {
+    cat: "011",
+    title: "Biblioteca · Powers of Ten",
+    kind: "seccion",
+    status: "planned",
+    phase: 3,
+    date: "2027-Q2",
+  },
+  {
+    cat: "013",
+    title: "Biblioteca · Entrevistas advisory",
+    kind: "seccion",
+    status: "planned",
+    phase: 3,
+    date: "2027-Q2",
+  },
+  {
+    cat: "014",
+    title: "Diálogo · agente Claude + MCP",
+    kind: "seccion",
+    status: "planned",
+    phase: 3,
+    date: "2027-Q2",
+  },
+  {
+    cat: "015",
+    title: "Versión EN · en.tresestados.design",
+    kind: "seccion",
+    status: "planned",
+    phase: 4,
+    date: "2027-Q3",
+  },
+
+  // Figures publicadas (dentro de ensayos)
+  {
+    cat: "047",
+    title: "Minard · Carte figurative 1869",
+    kind: "figura",
+    status: "published",
+    phase: 0,
+    path: "/manifiesto#figura-047",
+  },
+  {
+    cat: "048",
+    title: "Mendeléyev · tabla 1869",
+    kind: "figura",
+    status: "published",
+    phase: 0,
+    path: "/manifiesto#figura-048",
+  },
+  {
+    cat: "012",
+    title: "Unigrid · homenaje editorial",
+    kind: "figura",
+    status: "published",
+    phase: 0,
+    path: "/estados/estado-1#figura-012",
+  },
+
+  // Vídeos de referencia
+  {
+    cat: "Ø07",
+    title: "Powers of Ten · Eames (1977)",
+    kind: "video",
+    status: "published",
+    phase: 0.5,
+    path: "/colofon#video-07",
+  },
+  {
+    cat: "Ø08",
+    title: "Agentic Design Systems · Frost",
+    kind: "video",
+    status: "draft",
+    phase: 0.5,
+    path: "/colofon#video-08",
+  },
+  {
+    cat: "Ø09",
+    title: "Data-ink ratio · Tufte",
+    kind: "video",
+    status: "draft",
+    phase: 0.5,
+    path: "/colofon#video-09",
+  },
+  {
+    cat: "Ø10",
+    title: "Cooking as an art form · Adrià",
+    kind: "video",
+    status: "draft",
+    phase: 0.5,
+    path: "/colofon#video-10",
+  },
+];
+
+export const corpusStats = {
+  total: corpus.length,
+  published: corpus.filter((e) => e.status === "published").length,
+  planned: corpus.filter((e) => e.status === "planned").length,
+  draft: corpus.filter((e) => e.status === "draft").length,
+};

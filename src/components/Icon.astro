@@ -1,0 +1,97 @@
+---
+/*
+ * Icon · sprite SVG inline, 8 glifos custom dibujados a mano.
+ * Inspiración: Otl Aicher (Munich 1972), Gerd Arntz (ISOTYPE),
+ * marcas de manuscrito medieval.
+ *
+ * Stroke 1.25px, viewBox 12×12, ligeras irregularidades para
+ * que no parezca Lucide/Phosphor/Heroicons. currentColor siempre.
+ *
+ * Uso decorativo (hito, rule, descarte): aria-hidden="true".
+ * Uso funcional con semántica (corpus link, externo): title + role="img".
+ */
+
+interface Props {
+  name:
+    | "corpus"
+    | "ficha"
+    | "hito"
+    | "pendiente"
+    | "descarte"
+    | "externo"
+    | "referencia"
+    | "rule";
+  size?: number;
+  label?: string;
+  class?: string;
+}
+
+const { name, size = 14, label, class: cls = "" } = Astro.props;
+const ariaProps = label
+  ? { role: "img", "aria-label": label }
+  : { "aria-hidden": "true" };
+---
+
+<svg
+  class:list={["icon", `icon-${name}`, cls]}
+  width={size}
+  height={size}
+  viewBox="0 0 12 12"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.25"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  {...ariaProps}
+>
+  {name === "corpus" && (
+    <>
+      <circle cx="6" cy="6" r="4.1" />
+      <circle cx="6" cy="6" r="1.1" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {name === "ficha" && (
+    <rect x="2.4" y="2.4" width="7.2" height="7.2" fill="currentColor" stroke="none" />
+  )}
+  {name === "hito" && (
+    <path d="M6 2.6 L9.7 9.2 L2.3 9.2 Z" />
+  )}
+  {name === "pendiente" && (
+    <>
+      <circle cx="2.8" cy="6" r="0.75" fill="currentColor" stroke="none" />
+      <circle cx="6" cy="6" r="0.75" fill="currentColor" stroke="none" />
+      <circle cx="9.2" cy="6" r="0.75" fill="currentColor" stroke="none" />
+    </>
+  )}
+  {name === "descarte" && (
+    <>
+      <path d="M2.6 2.9 L9.2 9.3" />
+      <path d="M9.2 2.6 L2.7 9.2" />
+    </>
+  )}
+  {name === "externo" && (
+    <>
+      <path d="M3.2 8.9 L8.9 3.2" />
+      <path d="M4.8 3.2 L8.9 3.2 L8.9 7.3" />
+    </>
+  )}
+  {name === "referencia" && (
+    <>
+      <path d="M6 1.8 L6 10.2" />
+      <path d="M3.5 3.8 L8.5 3.8" />
+      <path d="M3.8 8 L8.2 8" />
+    </>
+  )}
+  {name === "rule" && (
+    <path d="M1.6 6 L10.5 6" />
+  )}
+</svg>
+
+<style>
+  .icon {
+    display: inline-block;
+    vertical-align: baseline;
+    flex-shrink: 0;
+    color: inherit;
+  }
+</style>

@@ -1,4 +1,6 @@
 ---
+import Icon from "./Icon.astro";
+
 interface Props {
   date: string;
   iso?: string;
@@ -7,7 +9,9 @@ const { date, iso } = Astro.props;
 ---
 
 <span class="hito">
-  <span class="hito__dot" aria-hidden="true"></span>
+  <span class="hito__mark" aria-hidden="true">
+    <Icon name="hito" size={10} />
+  </span>
   <time class="hito__date mono" datetime={iso ?? date}>{date}</time>
   <span class="hito__label"><slot /></span>
 </span>
@@ -20,14 +24,12 @@ const { date, iso } = Astro.props;
     font-size: inherit;
   }
 
-  .hito__dot {
-    width: 0.45em;
-    height: 0.45em;
-    border-radius: 50%;
-    background: var(--text-accent);
-    display: inline-block;
-    flex-shrink: 0;
+  .hito__mark {
+    display: inline-flex;
+    align-items: center;
     align-self: center;
+    color: var(--text-accent);
+    flex-shrink: 0;
   }
 
   .hito__date {

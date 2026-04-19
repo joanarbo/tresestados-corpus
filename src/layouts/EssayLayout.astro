@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
+import Lomo from "../components/Lomo.astro";
 
 interface EssayFrontmatter {
   title: string;
@@ -9,6 +10,8 @@ interface EssayFrontmatter {
   published?: string;
   reading?: string;
   pathname?: string;
+  cat?: string;
+  kind?: string;
 }
 
 interface Props extends Partial<EssayFrontmatter> {
@@ -23,6 +26,8 @@ const subtitle = Astro.props.subtitle ?? fm.subtitle;
 const published = Astro.props.published ?? fm.published;
 const reading = Astro.props.reading ?? fm.reading;
 const pathname = Astro.props.pathname ?? fm.pathname;
+const cat = Astro.props.cat ?? fm.cat;
+const kind = Astro.props.kind ?? fm.kind ?? "ensayo";
 ---
 
 <BaseLayout
@@ -34,7 +39,10 @@ const pathname = Astro.props.pathname ?? fm.pathname;
   <article class="essay">
     <header class="essay__header">
       <div class="essay__header-inner">
-        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <span class="essay__corner essay__corner--bl" aria-hidden="true"></span>
+        <span class="essay__corner essay__corner--br" aria-hidden="true"></span>
+        {cat && <Lomo cat={cat} kind={kind} />}
+        {!cat && eyebrow && <p class="eyebrow">{eyebrow}</p>}
         <h1 class="essay__title">{title}</h1>
         {subtitle && <p class="essay__subtitle serif">{subtitle}</p>}
         <dl class="essay__meta mono">
@@ -62,6 +70,9 @@ const pathname = Astro.props.pathname ?? fm.pathname;
 
     <div class="essay__body">
       <slot />
+      <div class="essay__coda" aria-hidden="true">
+        <span class="essay__fleuron">⁕</span>
+      </div>
     </div>
   </article>
 </BaseLayout>
@@ -80,7 +91,60 @@ const pathname = Astro.props.pathname ?? fm.pathname;
   .essay__header-inner {
     max-width: var(--measure-wide);
     margin-inline: auto;
-    padding-inline: var(--space-5);
+    padding: var(--space-6) var(--space-5);
+    position: relative;
+  }
+
+  /* Corner brackets arquitectónicos. Solo ≥720px.
+   * Cuatro L de 14px en las esquinas del header del ensayo: dos en
+   * pseudo-elementos (top), dos en spans (bottom). Marcan la lámina
+   * editorial sin invadir el texto. */
+  .essay__corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    display: none;
+  }
+
+  @media (min-width: 45rem) {
+    .essay__header-inner::before,
+    .essay__header-inner::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 1px solid var(--accent-rule);
+      pointer-events: none;
+    }
+    .essay__header-inner::before {
+      top: 0;
+      left: 0;
+      border-right: 0;
+      border-bottom: 0;
+    }
+    .essay__header-inner::after {
+      top: 0;
+      right: 0;
+      border-left: 0;
+      border-bottom: 0;
+    }
+    .essay__corner {
+      display: block;
+      border: 1px solid var(--accent-rule);
+    }
+    .essay__corner--bl {
+      bottom: 0;
+      left: 0;
+      border-right: 0;
+      border-top: 0;
+    }
+    .essay__corner--br {
+      bottom: 0;
+      right: 0;
+      border-left: 0;
+      border-top: 0;
+    }
   }
 
   .essay__title {
@@ -141,6 +205,40 @@ const pathname = Astro.props.pathname ?? fm.pathname;
     line-height: var(--lh-editorial);
     text-align: left;
     counter-reset: section;
+    position: relative;
+  }
+
+  /* Regla vertical de lomo (bookbinding rule). Solo en ≥60rem donde la
+   * columna está centrada. Marca la encuadernación del texto sin tocar
+   * el flujo de lectura. */
+  @media (min-width: 60rem) {
+    .essay__body::before {
+      content: "";
+      position: absolute;
+      top: var(--space-3);
+      bottom: var(--space-9);
+      left: calc(var(--space-3) * -1);
+      width: 1px;
+      background: var(--accent-rule);
+      pointer-events: none;
+    }
+  }
+
+  /* Fleurón de cierre (end-of-text mark). Centrado, debajo del último párrafo. */
+  .essay__coda {
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-rule);
+    text-align: center;
+    line-height: 1;
+  }
+
+  .essay__fleuron {
+    font-family: var(--font-serif);
+    font-style: normal;
+    font-size: var(--step-3);
+    color: var(--text-accent);
+    letter-spacing: 0.3em;
   }
 
   /* H2 Tramontana: numeración §N en sans-caps tracked antes del título, thin rule */
