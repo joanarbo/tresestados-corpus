@@ -1,99 +1,225 @@
 ---
 /*
- * DiagramaCicloVida · axonometria del ciclo de vida de un componente
- * en cinco estados. Composicion tipo Peter Eisenman: cubos traslucidos
- * numerados, flechas finas de transicion, sin textura ni ornamento.
+ * DiagramaCicloVida · axonometria del ciclo de vida de un componente.
+ * Gramatica visual Eisenman-inspired: cinco cubos isometricos con
+ * plinto, evolucion de vacio a lattice solido, flechas dobles
+ * entre bases. Quinto estado (plastico) en stroke mas denso.
  *
- * Estados:
- *   01 Diseñado        → Figma / prototipo
- *   02 Tokenizado      → JSON / DTCG
- *   03 Governable      → Contract tests + visual regression
- *   04 Agentico        → MCP + OPA
- *   05 Plastico        → auto-generativo bajo policy (planificado)
- *
- * El SVG es estatico, 720x260, escalable por CSS. Sin animacion.
+ * Todos los calculos viven en el frontmatter para evitar que el
+ * compilador Astro confunda genericos TS con JSX en la plantilla.
  */
+
+const ISO_X = Math.cos(Math.PI / 6);
+const ISO_Y = Math.sin(Math.PI / 6);
+const SIZE = 70;
+const BASE_Y = 210;
+const PLINTH_OFFSET = 6;
+
+type LineSpec = { x1: number; y1: number; x2: number; y2: number; dashed: boolean };
+type CuboSpec = {
+  n: string;
+  cx: number;
+  label: string;
+  div: 0 | 1 | 2;
+  strong: boolean;
+};
+
+const cubos: CuboSpec[] = [
+  { n: "01", cx: 120, label: "Diseñado", div: 0, strong: false },
+  { n: "02", cx: 300, label: "Tokenizado", div: 0, strong: false },
+  { n: "03", cx: 480, label: "Governable", div: 1, strong: false },
+  { n: "04", cx: 660, label: "Agéntico", div: 2, strong: false },
+  { n: "05", cx: 860, label: "Plástico", div: 2, strong: true },
+];
+
+type CuboGeom = {
+  spec: CuboSpec;
+  A: { x: number; y: number };
+  B: { x: number; y: number };
+  C: { x: number; y: number };
+  D: { x: number; y: number };
+  A2: { x: number; y: number };
+  B2: { x: number; y: number };
+  C2: { x: number; y: number };
+  D2: { x: number; y: number };
+  P1: { x: number; y: number };
+  P2: { x: number; y: number };
+  P3: { x: number; y: number };
+  P4: { x: number; y: number };
+  lines: LineSpec[];
+  strokeW: number;
+  latticeW: number;
+  opacity: number;
+};
+
+function buildGeom(cubo: CuboSpec): CuboGeom {
+  const cx = cubo.cx;
+  const by = BASE_Y;
+  const s = SIZE;
+  const dx = ISO_X * s;
+  const dy = ISO_Y * s;
+
+  const A = { x: cx - dx, y: by - dy };
+  const B = { x: cx, y: by };
+  const C = { x: cx + dx, y: by - dy };
+  const D = { x: cx, y: by - 2 * dy };
+  const A2 = { x: A.x, y: A.y - s };
+  const B2 = { x: B.x, y: B.y - s };
+  const C2 = { x: C.x, y: C.y - s };
+  const D2 = { x: D.x, y: D.y - s };
+
+  const P1 = { x: A.x, y: A.y + PLINTH_OFFSET };
+  const P2 = { x: B.x, y: B.y + PLINTH_OFFSET };
+  const P3 = { x: C.x, y: C.y + PLINTH_OFFSET };
+  const P4 = { x: D.x, y: D.y + PLINTH_OFFSET };
+
+  const lines: LineSpec[] = [];
+
+  if (cubo.div >= 1) {
+    const ABm = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
+    const A2B2m = { x: (A2.x + B2.x) / 2, y: (A2.y + B2.y) / 2 };
+    lines.push({ x1: ABm.x, y1: ABm.y, x2: A2B2m.x, y2: A2B2m.y, dashed: true });
+    const BCm = { x: (B.x + C.x) / 2, y: (B.y + C.y) / 2 };
+    const B2C2m = { x: (B2.x + C2.x) / 2, y: (B2.y + C2.y) / 2 };
+    lines.push({ x1: BCm.x, y1: BCm.y, x2: B2C2m.x, y2: B2C2m.y, dashed: true });
+    const AA2m = { x: A.x, y: (A.y + A2.y) / 2 };
+    const BB2m = { x: B.x, y: (B.y + B2.y) / 2 };
+    const CC2m = { x: C.x, y: (C.y + C2.y) / 2 };
+    lines.push({ x1: AA2m.x, y1: AA2m.y, x2: BB2m.x, y2: BB2m.y, dashed: true });
+    lines.push({ x1: BB2m.x, y1: BB2m.y, x2: CC2m.x, y2: CC2m.y, dashed: true });
+  }
+
+  if (cubo.div >= 2) {
+    for (let i = 1; i <= 2; i++) {
+      const t = i / 3;
+      const vA = { x: A.x + (B.x - A.x) * t, y: A.y + (B.y - A.y) * t };
+      const vA2 = { x: A2.x + (B2.x - A2.x) * t, y: A2.y + (B2.y - A2.y) * t };
+      lines.push({ x1: vA.x, y1: vA.y, x2: vA2.x, y2: vA2.y, dashed: false });
+
+      const vB = { x: B.x + (C.x - B.x) * t, y: B.y + (C.y - B.y) * t };
+      const vB2 = { x: B2.x + (C2.x - B2.x) * t, y: B2.y + (C2.y - B2.y) * t };
+      lines.push({ x1: vB.x, y1: vB.y, x2: vB2.x, y2: vB2.y, dashed: false });
+
+      const hA = { x: A.x, y: A.y + (A2.y - A.y) * t };
+      const hB = { x: B.x, y: B.y + (B2.y - B.y) * t };
+      lines.push({ x1: hA.x, y1: hA.y, x2: hB.x, y2: hB.y, dashed: false });
+
+      const hC = { x: C.x, y: C.y + (C2.y - C.y) * t };
+      lines.push({ x1: hB.x, y1: hB.y, x2: hC.x, y2: hC.y, dashed: false });
+
+      const tA2 = { x: A2.x + (B2.x - A2.x) * t, y: A2.y + (B2.y - A2.y) * t };
+      const tD2 = { x: A2.x + (D2.x - A2.x) * t, y: A2.y + (D2.y - A2.y) * t };
+      lines.push({ x1: tA2.x, y1: tA2.y, x2: tD2.x, y2: tD2.y, dashed: false });
+
+      const tD2b = { x: D2.x + (C2.x - D2.x) * t, y: D2.y + (C2.y - D2.y) * t };
+      lines.push({ x1: tA2.x, y1: tA2.y, x2: tD2b.x, y2: tD2b.y, dashed: false });
+    }
+  }
+
+  return {
+    spec: cubo,
+    A, B, C, D, A2, B2, C2, D2, P1, P2, P3, P4,
+    lines,
+    strokeW: cubo.strong ? 1.25 : 0.6,
+    latticeW: cubo.strong ? 0.95 : 0.5,
+    opacity: cubo.strong ? 1 : 0.72,
+  };
+}
+
+const geom: CuboGeom[] = cubos.map(buildGeom);
+
+type Transicion = { from: number; to: number; y: number; planificada: boolean };
+
+const transiciones: Transicion[] = cubos.slice(0, -1).map((c, i) => ({
+  from: c.cx + SIZE * ISO_X + 10,
+  to: cubos[i + 1].cx - SIZE * ISO_X - 10,
+  y: BASE_Y - ISO_Y * SIZE - SIZE * 0.4,
+  planificada: i === cubos.length - 2,
+}));
 ---
 
 <figure class="diagrama-cv" aria-labelledby="diagrama-cv-caption">
   <svg
     class="diagrama-cv__svg"
-    viewBox="0 0 720 260"
+    viewBox="0 0 1000 320"
     xmlns="http://www.w3.org/2000/svg"
     role="img"
-    aria-label="Diagrama axonometrico: cinco estados del ciclo de vida de un componente, del disenado al plastico"
+    aria-label="Diagrama axonométrico: cinco estados del ciclo de vida de un componente, del diseñado al plástico"
   >
     <defs>
-      <marker
-        id="flecha-cv"
-        viewBox="0 0 10 10"
-        refX="8"
-        refY="5"
-        markerWidth="6"
-        markerHeight="6"
-        orient="auto"
-      >
-        <path d="M 0 0 L 8 5 L 0 10 z" fill="currentColor"></path>
+      <marker id="flecha-cv-iz" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 10 0 L 2 5 L 10 10" fill="none" stroke="currentColor" stroke-width="1"></path>
+      </marker>
+      <marker id="flecha-cv-de" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 8 5 L 0 10" fill="none" stroke="currentColor" stroke-width="1"></path>
       </marker>
     </defs>
 
-    <g class="diagrama-cv__grupo" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round">
-      {/* 01 Diseñado · cubo base, unico sin relleno de policy */}
-      <g class="cubo cubo--01">
-        <polygon points="48,150 108,120 168,150 108,180" stroke-width="1"></polygon>
-        <polygon points="48,150 48,200 108,230 108,180" stroke-width="1"></polygon>
-        <polygon points="168,150 168,200 108,230 108,180" stroke-width="1"></polygon>
-      </g>
-      <text x="66" y="96" class="num">01</text>
-      <text x="66" y="246" class="etapa">Diseñado</text>
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      {geom.map((g) => (
+        <g class:list={["cubo", `cubo--${g.spec.n}`, g.spec.strong ? "cubo--strong" : ""]}>
+          <polygon
+            points={`${g.P1.x},${g.P1.y} ${g.P2.x},${g.P2.y} ${g.P3.x},${g.P3.y} ${g.P4.x},${g.P4.y}`}
+            stroke-width="0.7"
+            opacity={g.opacity}
+          />
+          <polygon
+            points={`${g.A.x},${g.A.y} ${g.B.x},${g.B.y} ${g.B2.x},${g.B2.y} ${g.A2.x},${g.A2.y}`}
+            stroke-width={g.strokeW}
+            opacity={g.opacity}
+          />
+          <polygon
+            points={`${g.B.x},${g.B.y} ${g.C.x},${g.C.y} ${g.C2.x},${g.C2.y} ${g.B2.x},${g.B2.y}`}
+            stroke-width={g.strokeW}
+            opacity={g.opacity}
+          />
+          <polygon
+            points={`${g.A2.x},${g.A2.y} ${g.B2.x},${g.B2.y} ${g.C2.x},${g.C2.y} ${g.D2.x},${g.D2.y}`}
+            stroke-width={g.strokeW}
+            opacity={g.opacity}
+          />
 
-      {/* 02 Tokenizado */}
-      <g class="cubo cubo--02">
-        <polygon points="188,140 248,110 308,140 248,170" stroke-width="1"></polygon>
-        <polygon points="188,140 188,190 248,220 248,170" stroke-width="1"></polygon>
-        <polygon points="308,140 308,190 248,220 248,170" stroke-width="1"></polygon>
-      </g>
-      <text x="206" y="86" class="num">02</text>
-      <text x="196" y="236" class="etapa">Tokenizado</text>
+          <line x1={g.A.x} y1={g.A.y} x2={g.D.x} y2={g.D.y} stroke-width={g.strokeW * 0.7} stroke-dasharray="2 2.5" opacity={g.opacity * 0.75} />
+          <line x1={g.D.x} y1={g.D.y} x2={g.C.x} y2={g.C.y} stroke-width={g.strokeW * 0.7} stroke-dasharray="2 2.5" opacity={g.opacity * 0.75} />
+          <line x1={g.D.x} y1={g.D.y} x2={g.D2.x} y2={g.D2.y} stroke-width={g.strokeW * 0.7} stroke-dasharray="2 2.5" opacity={g.opacity * 0.75} />
 
-      {/* 03 Governable */}
-      <g class="cubo cubo--03">
-        <polygon points="328,130 388,100 448,130 388,160" stroke-width="1"></polygon>
-        <polygon points="328,130 328,180 388,210 388,160" stroke-width="1"></polygon>
-        <polygon points="448,130 448,180 388,210 388,160" stroke-width="1"></polygon>
-      </g>
-      <text x="346" y="76" class="num">03</text>
-      <text x="336" y="226" class="etapa">Governable</text>
+          {g.lines.map((l) => (
+            <line
+              x1={l.x1}
+              y1={l.y1}
+              x2={l.x2}
+              y2={l.y2}
+              stroke-width={g.latticeW}
+              stroke-dasharray={l.dashed ? "2 2.5" : "0"}
+              opacity={g.spec.strong ? 0.95 : 0.55}
+            />
+          ))}
 
-      {/* 04 Agentico */}
-      <g class="cubo cubo--04">
-        <polygon points="468,120 528,90 588,120 528,150" stroke-width="1"></polygon>
-        <polygon points="468,120 468,170 528,200 528,150" stroke-width="1"></polygon>
-        <polygon points="588,120 588,170 528,200 528,150" stroke-width="1"></polygon>
-      </g>
-      <text x="486" y="66" class="num">04</text>
-      <text x="486" y="216" class="etapa">Agéntico</text>
+          <text x={g.spec.cx} y={BASE_Y + 38} class:list={["num", g.spec.strong ? "num--strong" : ""]} text-anchor="middle">{g.spec.n}</text>
+          <text x={g.spec.cx} y={BASE_Y + 58} class:list={["etapa", g.spec.strong ? "etapa--strong" : ""]} text-anchor="middle">{g.spec.label}</text>
+        </g>
+      ))}
 
-      {/* 05 Plastico · aspecto dashed, planificado */}
-      <g class="cubo cubo--05 cubo--planificado">
-        <polygon points="608,110 668,80 720,110 668,140" stroke-width="1" stroke-dasharray="3 3"></polygon>
-        <polygon points="608,110 608,160 668,190 668,140" stroke-width="1" stroke-dasharray="3 3"></polygon>
-        <polygon points="720,110 720,160 668,190 668,140" stroke-width="1" stroke-dasharray="3 3"></polygon>
-      </g>
-      <text x="626" y="56" class="num num--plan">05</text>
-      <text x="624" y="206" class="etapa etapa--plan">Plástico</text>
-
-      {/* Flechas de transicion */}
-      <line x1="170" y1="170" x2="188" y2="160" marker-end="url(#flecha-cv)"></line>
-      <line x1="310" y1="160" x2="328" y2="150" marker-end="url(#flecha-cv)"></line>
-      <line x1="450" y1="150" x2="468" y2="140" marker-end="url(#flecha-cv)"></line>
-      <line x1="590" y1="140" x2="608" y2="130" stroke-dasharray="3 3" marker-end="url(#flecha-cv)"></line>
+      {transiciones.map((t) => (
+        <line
+          x1={t.from}
+          y1={t.y}
+          x2={t.to}
+          y2={t.y}
+          stroke-width="0.5"
+          stroke-dasharray={t.planificada ? "3 3" : "0"}
+          marker-start="url(#flecha-cv-iz)"
+          marker-end="url(#flecha-cv-de)"
+          opacity="0.75"
+        />
+      ))}
     </g>
   </svg>
   <figcaption id="diagrama-cv-caption" class="diagrama-cv__caption">
-    Transformación del componente por estados (01–05). Diagrama
-    axonométrico. El quinto estado se muestra con trazo discontinuo:
-    está planificado, no ejecutado. Cf. Eisenman, <em>Diagram Diaries</em>, 1999.
+    Transformación del componente por estados (01 a 05). Diagrama
+    axonométrico. El quinto estado se muestra con cubo denso y flecha
+    de transición discontinua: está planificado, no ejecutado.
+    Cf. Eisenman, <em>Diagram Diaries</em>, 1999.
   </figcaption>
 </figure>
 
@@ -116,32 +242,24 @@
     font-family: var(--font-mono);
     font-size: 13px;
     font-feature-settings: "tnum", "lnum";
-    fill: var(--text-accent);
+    fill: var(--text-muted);
     letter-spacing: 0.04em;
   }
 
-  .diagrama-cv__svg .num--plan {
-    fill: var(--text-muted);
+  .diagrama-cv__svg .num--strong {
+    fill: var(--text-accent);
   }
 
   .diagrama-cv__svg .etapa {
     font-family: var(--font-sans);
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    fill: var(--text-primary);
-  }
-
-  .diagrama-cv__svg .etapa--plan {
     fill: var(--text-muted);
   }
 
-  .cubo {
-    opacity: 0.7;
-  }
-
-  .cubo--planificado {
-    opacity: 0.45;
+  .diagrama-cv__svg .etapa--strong {
+    fill: var(--text-primary);
   }
 
   .diagrama-cv__caption {
