@@ -1,0 +1,207 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface EssayFrontmatter {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  subtitle?: string;
+  published?: string;
+  reading?: string;
+  pathname?: string;
+}
+
+interface Props extends Partial<EssayFrontmatter> {
+  frontmatter?: EssayFrontmatter;
+}
+
+const fm = (Astro.props.frontmatter ?? {}) as Partial<EssayFrontmatter>;
+const title = Astro.props.title ?? fm.title ?? "";
+const description = Astro.props.description ?? fm.description ?? "";
+const eyebrow = Astro.props.eyebrow ?? fm.eyebrow;
+const subtitle = Astro.props.subtitle ?? fm.subtitle;
+const published = Astro.props.published ?? fm.published;
+const reading = Astro.props.reading ?? fm.reading;
+const pathname = Astro.props.pathname ?? fm.pathname;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  type="article"
+>
+  <article class="essay">
+    <header class="essay__header">
+      <div class="essay__header-inner">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1 class="essay__title">{title}</h1>
+        {subtitle && <p class="essay__subtitle serif">{subtitle}</p>}
+        <dl class="essay__meta mono">
+          {
+            published && (
+              <div>
+                <dt>Publicado</dt>
+                <dd>
+                  <time datetime={published}>{published}</time>
+                </dd>
+              </div>
+            )
+          }
+          {
+            reading && (
+              <div>
+                <dt>Lectura</dt>
+                <dd>{reading}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </div>
+    </header>
+
+    <div class="essay__body">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .essay {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .essay__header {
+    border-bottom: 1px solid var(--border-rule);
+    margin-bottom: var(--space-7);
+    padding-bottom: var(--space-5);
+  }
+
+  .essay__header-inner {
+    max-width: var(--measure-wide);
+    margin-inline: auto;
+    padding-inline: var(--space-5);
+  }
+
+  .essay__title {
+    font-size: var(--step-5);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-tight);
+    margin-bottom: var(--space-4);
+    text-wrap: balance;
+  }
+
+  .essay__subtitle {
+    font-size: var(--step-2);
+    line-height: var(--lh-heading);
+    color: var(--text-muted);
+    max-width: 42ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .essay__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-wide);
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .essay__meta div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .essay__meta dt {
+    text-transform: uppercase;
+    font-size: 0.9em;
+    color: var(--text-muted);
+  }
+
+  .essay__meta dd {
+    margin: 0;
+    color: var(--text-primary);
+  }
+
+  .essay__body {
+    max-width: var(--measure-prose);
+    margin-inline: auto;
+    padding-inline: var(--space-5);
+    font-size: var(--step-0);
+    line-height: var(--lh-editorial);
+  }
+
+  .essay__body h2 {
+    font-size: var(--step-3);
+    margin-top: var(--space-8);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border-rule);
+  }
+
+  .essay__body h2 + p::first-line {
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .essay__body h3 {
+    font-size: var(--step-2);
+    margin-top: var(--space-6);
+  }
+
+  .essay__body > p:first-of-type {
+    font-size: var(--step-1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+  }
+
+  .essay__body blockquote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step-1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+    padding-left: var(--space-5);
+    border-left: 2px solid var(--border-accent);
+    max-width: 40ch;
+    margin-inline: auto;
+    margin-block: var(--space-6);
+  }
+
+  .essay__body blockquote cite {
+    display: block;
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    margin-top: var(--space-3);
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .essay__body ul,
+  .essay__body ol {
+    padding-left: var(--space-5);
+  }
+
+  .essay__body li {
+    margin-bottom: var(--space-3);
+  }
+
+  .essay__body table {
+    margin-block: var(--space-5);
+  }
+
+  .essay__body figure {
+    margin-block: var(--space-6);
+  }
+
+  .essay__body figcaption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: var(--space-2);
+  }
+</style>

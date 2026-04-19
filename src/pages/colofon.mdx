@@ -1,0 +1,183 @@
+---
+layout: ../layouts/EssayLayout.astro
+title: Colofón
+description: Método editorial, deontología del agente, créditos, licencia y estado del sitio. La ficha técnica de tresestados.design.
+eyebrow: Colofón · Ficha técnica
+subtitle: Método editorial, deontología del agente, créditos y licencia. Qué hace este sitio, qué nunca hará, y quién pone la mano para firmarlo.
+published: 2026-05
+reading: 5 min
+pathname: /colofon
+---
+
+## Ficha técnica
+
+Este sitio es **tresestados.design**, manifiesto editorial de Los Tres
+Estados del Design System, por Joan Arbó. Se escribe y se mantiene en
+Barcelona. Se publica por fases. Se reescribe deliberadamente despacio.
+
+- **Editor en jefe**: Joan Arbó.
+- **Stack**: Astro 5, TypeScript, MDX. Sin framework cliente pesado.
+- **Hosting**: Netlify. Build estático, sin servidor dinámico en Fase 0.
+- **Repo**: [github.com/joanarbo/tresestados](https://github.com/joanarbo/tresestados).
+- **Licencia del corpus**: CC BY-NC-SA 4.0. Texto reusable con atribución,
+  no comercial, comparte igual. Código bajo MIT.
+- **Tipografía**: Klim Type Foundry (Söhne Breit, Founders Grotesk,
+  Söhne Mono, Tiempos Text), con stack fallback de sistema mientras se
+  cargan las licencias.
+- **Paleta**: papel crema `#F4ECDC`, tinta `#1A1713`, rojo acento `#C8321C`,
+  más una escala intermedia de grises cálidos. Declarada en OKLCH con
+  fallback sRGB.
+
+## Método editorial
+
+Este sitio sigue un método inspirado en tres fuentes:
+
+1. **El Unigrid de Vignelli** (National Park Service, 1977). El sistema
+   vive más que la pieza; cualquier revisión trimestral futura se lee como
+   parte de la misma familia.
+2. **El Catálogo General de El Bulli** (2005–2011, fotografía de
+   Francesc Guillamet). La ficha como unidad editorial. La catalogación
+   incluye los descartes, no solo los éxitos.
+3. **El principio data-ink de Tufte**. Todo elemento que no informa es
+   ruido. El rojo se reserva a lo crítico. El crema es el protagonista.
+
+Cada pieza publicada pasa por cuatro filtros antes de aparecer:
+
+- **Rigor documental**: la afirmación tiene fuente o se marca como
+  hipótesis.
+- **Medida editorial**: la prosa cabe en una medida cómoda de lectura
+  (55–68 caracteres por línea).
+- **Accesibilidad**: contraste mínimo AA en cuerpo, AAA en cuerpo prolongado,
+  compatibilidad con lector de pantalla, foco visible.
+- **Bajo esfuerzo para el lector**: si requiere más de una lectura, algo
+  está mal en la escritura, no en el lector.
+
+<h2 id="deontologia">Deontología del agente</h2>
+
+A partir de Fase 3 —previsiblemente primavera de 2027— esta web integrará
+un agente Claude con acceso al corpus vía MCP. Antes de construirlo,
+publico lo que ese agente <em>nunca</em> hará. Estas seis reglas son
+constitucionales: solo cambian por revisión pública y anuncio explícito.
+
+<ol class="deontologia">
+  <li>
+    <strong>Nunca modifica la tesis central del manifiesto.</strong> Los
+    tres estados son fijos. El agente puede variar tono, densidad,
+    ejemplos, pero no doctrina.
+  </li>
+  <li>
+    <strong>Nunca inventa</strong> citas, fuentes, URLs, referencias a
+    advisory, datos de encuesta. Usa solo el corpus auditado.
+  </li>
+  <li>
+    <strong>Nunca personaliza identidad del lector más allá de señales
+    no-PII</strong>: hora, dispositivo, preferencias del navegador, scroll.
+    No lee tu email. No te perfila.
+  </li>
+  <li>
+    <strong>Nunca oculta que es el agente quien regenera.</strong> Cada
+    variante generada lleva un marcador visible con timestamp y un enlace
+    a esta sección.
+  </li>
+  <li>
+    <strong>Respeta `Do-Not-Track`</strong> desactivando toda telemetría
+    que no sea estrictamente necesaria para servir la página.
+  </li>
+  <li>
+    <strong>Rollback automático</strong> si la composición propuesta falla
+    policies OPA, contract test o auditoría de accesibilidad. Nunca publica
+    algo que rompa contraste, semántica o contrato.
+  </li>
+</ol>
+
+Cualquier incumplimiento detectado por un lector se considera un bug grave
+y se corrige públicamente en el changelog. El agente no es una figura
+autoritaria: es un colaborador restringido. La restricción es la garantía.
+
+<h2 id="estado">Estado del sitio</h2>
+
+<dl class="estado">
+  <div>
+    <dt>Fase actual</dt>
+    <dd>Fase 0 — Shell editorial.</dd>
+  </div>
+  <div>
+    <dt>Publicado</dt>
+    <dd>Mayo de 2026.</dd>
+  </div>
+  <div>
+    <dt>Próxima fase</dt>
+    <dd>Fase 1 (Q3 2026) — primera tanda de fichas de Bullipedia.</dd>
+  </div>
+  <div>
+    <dt>Agente activo</dt>
+    <dd><strong>No.</strong> Todo el texto está escrito por Joan Arbó.</dd>
+  </div>
+  <div>
+    <dt>Telemetría</dt>
+    <dd>No. Ningún script de analítica en Fase 0.</dd>
+  </div>
+  <div>
+    <dt>Cookies</dt>
+    <dd>Ninguna propia. Netlify puede establecer una de sesión interna.</dd>
+  </div>
+</dl>
+
+## Triangulación
+
+Este sitio es uno de tres. Los tres están conectados y cumplen funciones
+distintas.
+
+- **[joanarbo.com](https://joanarbo.com)** — la persona, la trayectoria,
+  las charlas, los contactos profesionales. Donde pienso en primera persona.
+- **[institutoagentico.com](https://institutoagentico.com)** — el programa
+  ejecutivo, las cohortes, las inscripciones, los precios. Donde se practica.
+- **tresestados.design** — el manifiesto y el corpus. Donde vive el método.
+
+Ningún sitio vende desde el otro. El footer de tresestados.design enlaza
+al Instituto como lectura recomendada, no como llamada comercial. El
+footer del Instituto enlaza al manifiesto como pre-lectura del programa.
+Es la estructura de elBullifoundation + elBulli1846 + Bullipedia, trasladada
+al diseño.
+
+## Advisory informal
+
+Durante 2026 y 2027 iré conversando con personas cuyo trabajo es la
+referencia de este corpus. Sus contribuciones aparecerán como citas
+puntuales, nunca como endorsement. El orden en que las he contactado o
+espero hacerlo:
+
+- Brad Frost — autor de <em>Agentic Design Systems</em>.
+- Lou Rosenfeld — editor de Rosenfeld Media, que publicará el libro en
+  inglés.
+- Robin Berjon — governance y policy en tecnología.
+- Nicole Sullivan — OOCSS, SMACSS, fundamentos del Estado 1.
+- Nathan Curtis — EightShapes.
+- Jina Anne — DTCG, Design Tokens.
+- Ben Callahan — sistemas como práctica.
+- Josh Clark — AI y diseño de producto.
+- Brian Mall — governance en sistemas corporativos grandes.
+
+Si eres una de estas personas y estás leyendo esto: hola. Cuenta con mi
+invitación. Si no apareces y crees que deberías: hola también, escríbeme.
+
+## Créditos
+
+- **Texto**: Joan Arbó. Todo. Sin agente, en Fase 0.
+- **Diseño y desarrollo**: Joan Arbó, con asistencia conversacional de
+  Claude (Anthropic) para aspectos de scaffolding técnico, declarada aquí
+  por coherencia deontológica.
+- **Fotografía** (próxima Fase 2): Dídac Alcoba, con referencia explícita
+  al lenguaje visual de Francesc Guillamet.
+- **Revisión editorial**: pendiente de asignación.
+
+## Contacto
+
+- **hola@joanarbo.com** — correspondencia editorial, entrevistas,
+  contribuciones al corpus.
+- **cohortes@institutoagentico.com** — inscripciones al Instituto.
+- **press@joanarbo.com** — prensa, reseñas, citas.
+
+<p class="mono" style="color: var(--text-muted); font-size: var(--step--1); margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--border-rule);">
+  Versión 0.1 · Mayo 2026 · Cambios significativos se registrarán aquí.
+</p>

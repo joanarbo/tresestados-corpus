@@ -1,0 +1,102 @@
+/*
+ * utilities.css — patrones Every Layout (Andy Bell / Heydon Pickering).
+ * Primitivas compositivas: stack, cluster, center, sidebar, measure.
+ */
+
+/* Stack — separación vertical entre hijos directos */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+.stack > * + * {
+  margin-top: var(--stack-space, var(--space-4));
+}
+.stack-5 > * + * { margin-top: var(--space-5); }
+.stack-6 > * + * { margin-top: var(--space-6); }
+.stack-7 > * + * { margin-top: var(--space-7); }
+
+/* Cluster — grupo horizontal que envuelve */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cluster-gap, var(--space-3));
+  align-items: var(--cluster-align, center);
+}
+
+/* Center — contenedor centrado con medida de lectura */
+.center {
+  box-sizing: content-box;
+  max-width: var(--measure-prose);
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+.center-wide {
+  max-width: var(--measure-wide);
+}
+
+/* Measure — limita longitud de línea sin centrar */
+.measure {
+  max-width: var(--measure-prose);
+}
+.measure-narrow {
+  max-width: var(--measure-marginalia);
+}
+
+/* Sidebar — columna lateral que colapsa */
+.with-sidebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+.with-sidebar > :first-child {
+  flex-basis: var(--sidebar-width, 16rem);
+  flex-grow: 1;
+}
+.with-sidebar > :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: 55%;
+}
+
+/* Visually hidden — accesible para SR, oculto visualmente */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tags editoriales */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-unigrid);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 3.5em;
+  float: left;
+  line-height: 0.85;
+  padding-right: 0.1em;
+  padding-top: 0.1em;
+  color: var(--text-accent);
+}
+
+.rule {
+  border: 0;
+  border-top: 1px solid var(--border-rule);
+  margin: var(--space-6) 0;
+}
+
+.rule-strong {
+  border-top: 2px solid var(--border-strong);
+}

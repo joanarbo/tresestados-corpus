@@ -1,0 +1,171 @@
+---
+layout: ../../layouts/EssayLayout.astro
+title: Estado 3 — Plástico
+description: El design system que se regenera bajo policies en runtime, y declara públicamente su mutación. No es chartjunk con IA. Es una obra que se autoexplica.
+eyebrow: Estados · 03 de 03
+subtitle: "El design system plástico. Capaz de adoptar formas distintas manteniendo materia. La regeneración en runtime bajo policies no es un truco; es una declaración pública de cómo responde al contexto."
+published: 2026-05
+reading: 8 min
+pathname: /estados/estado-3
+---
+
+import Marginalia from "../../components/Marginalia.astro";
+
+<p class="dropcap">
+Éste es el estado que más fácil es malinterpretar. El Estado 3 no es
+"web bonita con IA". No es generación aleatoria de layouts. No es
+personalización silenciosa al estilo Spotify Daylist. Es algo más
+modesto y, a la vez, más exigente: un sistema que <em>puede</em>
+regenerarse en runtime dentro de policies estrictas y publicadas,
+y que <em>declara</em> cuándo lo hace.
+</p>
+
+## La tesis
+
+Un componente plástico, como un material plástico, mantiene su materia
+—tokens, contratos, estructura semántica— y adopta formas distintas según
+el contexto. En un sistema agéntico con Estado 3 activado, el contexto
+puede ser: hora local del lector, preferencia de esquema de color, modo
+reducido de movimiento, tipo de dispositivo, velocidad de lectura, idioma,
+regiones geográficas del caso de estudio, bandwidth disponible, postura
+del dispositivo (foldables).
+
+Con toda esa información —y sólo <em>esa</em>, sin PII, sin perfilado, sin
+seguimiento entre sitios— un agente regenera <em>una variante</em> del
+componente que mejora la experiencia para ese lector concreto. Y lo
+declara.
+
+<Marginalia label="Contraste deliberado">
+Spotify Daylist muta el título de una playlist según la hora, pero lo hace
+en silencio. El Estado 3 hace lo opuesto: la mutación es la obra, y la
+obra se explica.
+</Marginalia>
+
+## La deontología
+
+Antes de describir qué puede hacer, hay que fijar qué <em>nunca</em> hace.
+Estas seis reglas son innegociables. Están también en <a href="/colofon#deontologia">/colofon</a>, como parte del método editorial.
+
+1. **Nunca modifica la tesis central** de este sitio. Los tres estados
+   son fijos; el agente puede variar tono, densidad, ejemplos, pero no la
+   doctrina.
+2. **Nunca inventa** citas, fuentes, URLs, nombres de advisory. Usa solo
+   el corpus auditado.
+3. **Nunca personaliza identidad del lector más allá de señales no-PII**.
+   Hora, dispositivo, preferencias, scroll. No email, no perfilado.
+4. **Nunca oculta que es el agente quien regenera**. Cada variante lleva
+   marcador visible y timestamp.
+5. **Respeta `Do-Not-Track`** desactivando toda telemetría no esencial.
+6. **Rollback automático** si la composición falla policies OPA, contract
+   test o accesibilidad. No publica algo roto.
+
+Estas seis reglas son las que separan un Estado 3 serio de un Estado 3
+<em>techno-solutionist</em>. El primero extiende el Estado 2. El segundo
+es Estado 1 con brillo.
+
+## Qué regenera, concretamente
+
+A lo largo de las Fases 2 y 3 de esta web, irán apareciendo mutaciones
+adaptativas. La lista inicial es larga —unas veinte señales— pero se
+resume en cinco ejes:
+
+- **Cromatismo temporal**. La paleta base (crema y tinta) no cambia; las
+  saturaciones sí. Al atardecer local, la saturación del rojo acento
+  baja un 12% y la warm-shift de la tinta sube ligeramente. Al amanecer,
+  al revés.
+- **Densidad editorial**. Si el lector escanea rápido (scroll velocity
+  alta, tiempo de permanencia bajo), aparecen TL;DR cada dos párrafos. Si
+  el lector lee despacio, aparecen citas expandidas y notas al margen más
+  ricas.
+- **Casos de estudio geográficos**. Si tu geo es España, el ejemplo default
+  cita Western Union, Glovo, Seat. Si es EE.UU., Amazon Alexa o
+  IBM Carbon. Si es Alemania, SAP Fiori.
+- **Microinteracciones**. Con `prefers-reduced-motion: reduce`, todas las
+  transiciones son instantáneas. Sin esa preferencia, hay spring physics
+  suaves en hover, focus y cambio de sección.
+- **Camino de lectura sugerido**. Si ya leíste `/estados/estado-1` pero no
+  `/estados/estado-2`, la invitación al footer cambia. Si leíste ambos,
+  el siguiente salto sugerido es `/manifiesto` o `/colofon`. Sin
+  tracking; con localStorage.
+
+Ninguno de estos cambios toca la <em>doctrina</em>. Todos hacen la
+experiencia más precisa para ti, sin pedirte nada.
+
+## Por qué "declarar la mutación" es esencial
+
+Hay un argumento filosófico que me importa: la regeneración silenciosa es
+una forma de manipulación incluso cuando es bienintencionada. El lector
+merece saber cuándo el texto que lee fue generado, reescrito o ajustado
+por un agente. Cuando una tienda online cambia precios dinámicamente sin
+decirlo, nos indignamos. Cuando un news site cambia titulares por A/B sin
+etiquetarlo, nos incomoda. El principio es el mismo: **la capacidad de
+mutar conlleva el deber de declarar**.
+
+Por eso cada sección regenerada del Estado 3 llevará, visible, un `<aside>`
+con texto como:
+
+> Regenerado hace 4 minutos · variante B17 · <a href="/colofon#deontologia">por qué</a>
+
+El texto "por qué" enlaza a la deontología publicada. No hay nada oculto.
+La regeneración se vuelve parte de la obra, como el <em>plating</em> se
+vuelve parte del plato.
+
+## La arquitectura técnica, en breve
+
+Para Fase 3 de esta web:
+
+- **Next.js route en /api/chat** o equivalente Astro, con Vercel AI SDK.
+- **Claude Sonnet 4.6** (1M contexto, 3 dólares por millón in / 15 out),
+  con prompts de restricción fuertes.
+- **MCP server propio** en `mcp.tresestados.design`. Expone
+  `list_tokens`, `get_component_contract`, `search_corpus`,
+  `validate_composition`, `render_preview`.
+- **pgvector en Supabase** para RAG sobre el corpus MDX.
+- **OPA en WASM** en el edge, evaluando cada composición propuesta.
+- **Vista previa en iframe sandboxed** con CSP estricta y Shadow DOM.
+
+Nada de esto está en Fase 0. Hoy esta web es Estado 1 bien ejecutado. El
+Estado 3 es la ambición declarada, no la realización presente. Anunciarlo
+sin tenerlo sería contradicción con la deontología que acabo de enunciar.
+
+## La correspondencia elBulli (final)
+
+- **Textura** (crujiente, cremoso, aéreo) → **comportamiento adaptativo**
+  (hover rico en desktop, táctil en mobile, voz en canal de audio).
+- **Estado físico** (sólido, gel, aire) → **ciclo de vida del componente**
+  (diseñado, tokenizado, governable, agéntico, plástico).
+- **Catalogación sin fin** → corpus vivo que sigue creciendo pase lo que
+  pase con la tecnología concreta del momento.
+
+El ejemplo de Adrià es revelador aquí también. El <em>aire de remolacha</em>
+es plástico: mantiene la materia —el sabor, la pigmentación— y adopta una
+forma distinta —gasa comestible— para crear una experiencia nueva. Pero
+el comensal <em>sabe</em> que está comiendo aire de remolacha. La carta lo
+nombra. El plato viene servido con explicación. La plasticidad se declara.
+
+Eso es el Estado 3.
+
+## Lo que el Estado 3 no justifica
+
+No justifica generación sin corpus. No justifica agentes con acceso
+ilimitado. No justifica personalización agresiva. No justifica ocultar
+qué es humano y qué es generado. No justifica, sobre todo, presumir de
+Estado 3 cuando lo que se tiene es Estado 1 con un wrapper de GPT encima.
+
+El Estado 3 honesto se gana. Viene después del Estado 1 sólido y del
+Estado 2 gobernable. Saltárselos es un atajo que el lector paga.
+
+## Qué viene
+
+Esta web crecerá por fases hacia su Estado 3. En abril de 2027, cuando la
+Bullipedia tenga 30–40 fichas y el MCP esté público, activaré la primera
+regeneración real en `/estados/estado-3` y `/manifiesto`. Será visible,
+etiquetada, reversible. Será la prueba de que el argumento funciona.
+
+Mientras tanto: esta página es texto escrito a mano por Joan Arbó, en
+mayo de 2026, sin intervención de agente. Cuando eso cambie, lo dirá
+claramente.
+
+<p class="mono" style="color: var(--text-muted); font-size: var(--step--1); margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--border-rule);">
+  Draft 1 · Mayo 2026 · Lectura siguiente: <a href="/colofon">Colofón</a>
+</p>

@@ -1,0 +1,43 @@
+---
+interface Props {
+  date: string;
+  iso?: string;
+}
+const { date, iso } = Astro.props;
+---
+
+<span class="hito">
+  <span class="hito__dot" aria-hidden="true"></span>
+  <time class="hito__date mono" datetime={iso ?? date}>{date}</time>
+  <span class="hito__label"><slot /></span>
+</span>
+
+<style>
+  .hito {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: inherit;
+  }
+
+  .hito__dot {
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: var(--text-accent);
+    display: inline-block;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .hito__date {
+    color: var(--text-accent);
+    font-feature-settings: "tnum";
+    font-size: 0.9em;
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .hito__label {
+    color: var(--text-primary);
+  }
+</style>

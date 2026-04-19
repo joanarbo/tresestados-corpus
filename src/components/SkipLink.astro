@@ -1,0 +1,28 @@
+---
+// SkipLink — primer foco tabulable de la página. Salta al <main>.
+---
+
+<a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--text-primary);
+    color: var(--surface-paper);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transform: translateY(-150%);
+    transition: transform var(--duration-fast) ease-out;
+    z-index: 999;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline-offset: 2px;
+  }
+</style>

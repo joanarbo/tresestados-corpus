@@ -1,0 +1,158 @@
+/*
+ * tokens.css — derivado a mano desde src/tokens/primitive.json y semantic.json.
+ * Regla editorial: OKLCH nativo cuando aporta (color), con fallback sRGB @supports.
+ * Cualquier cambio cromático o tipográfico vive aquí, no en componentes.
+ */
+
+:root {
+  /* Primitive · color (fallback sRGB) */
+  --p-papel: #f4ecdc;
+  --p-papel-sombra: #e8dfcf;
+  --p-tinta: #1a1713;
+  --p-tinta-suave: #5a544a;
+  --p-gris-medio: #9a9082;
+  --p-rojo: #c8321c;
+  --p-rojo-halo: #f2d4cc;
+
+  /* Primitive · spacing (8pt baseline) */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  /* Primitive · typography family */
+  --font-display:
+    "Söhne Breit", "Founders Grotesk", ui-sans-serif, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans:
+    "Founders Grotesk", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono:
+    "Söhne Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  --font-serif:
+    "Tiempos Text", ui-serif, Charter, "Iowan Old Style", "Apple Garamond",
+    Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* Primitive · type scale (Utopia-style fluid) */
+  --step--2: clamp(0.75rem, 0.73rem + 0.12vw, 0.8125rem);
+  --step--1: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.125rem, 1.06rem + 0.32vw, 1.3125rem);
+  --step-2: clamp(1.375rem, 1.27rem + 0.53vw, 1.6875rem);
+  --step-3: clamp(1.625rem, 1.43rem + 0.97vw, 2.1875rem);
+  --step-4: clamp(2rem, 1.72rem + 1.4vw, 2.8125rem);
+  --step-5: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  --step-6: clamp(3.25rem, 2.45rem + 4vw, 5.75rem);
+
+  /* Primitive · line heights and tracking */
+  --lh-tight: 1.12;
+  --lh-heading: 1.25;
+  --lh-body: 1.6;
+  --lh-editorial: 1.7;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-unigrid: 0.08em;
+
+  /* Primitive · measure (reading line length) */
+  --measure-prose: clamp(52ch, 55vw, 68ch);
+  --measure-marginalia: 36ch;
+  --measure-wide: clamp(60ch, 70vw, 80ch);
+
+  /* Primitive · radius, duration */
+  --radius-none: 0;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --duration-instant: 0ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 400ms;
+
+  /* Semantic · alias con intención */
+  --surface-paper: var(--p-papel);
+  --surface-paper-shadow: var(--p-papel-sombra);
+  --surface-danger: var(--p-rojo-halo);
+
+  --text-primary: var(--p-tinta);
+  --text-muted: var(--p-tinta-suave);
+  --text-rule: var(--p-gris-medio);
+  --text-accent: var(--p-rojo);
+
+  --action-primary: var(--p-rojo);
+  --action-primary-hover: var(--p-tinta);
+
+  --border-rule: var(--p-papel-sombra);
+  --border-strong: var(--p-tinta);
+  --border-accent: var(--p-rojo);
+
+  /* Focus ring */
+  --focus-ring: 2px solid var(--p-rojo);
+  --focus-ring-offset: 3px;
+}
+
+/* OKLCH upgrade — reemplaza sRGB cuando el navegador lo soporta. */
+@supports (color: oklch(0 0 0)) {
+  :root {
+    --p-papel: oklch(0.944 0.027 79);
+    --p-papel-sombra: oklch(0.9 0.028 78);
+    --p-tinta: oklch(0.173 0.013 52);
+    --p-tinta-suave: oklch(0.408 0.018 69);
+    --p-gris-medio: oklch(0.631 0.021 79);
+    --p-rojo: oklch(0.53 0.18 26);
+    --p-rojo-halo: oklch(0.884 0.04 24);
+  }
+}
+
+/* Dark mode automático — mantenemos la jerarquía editorial, invertimos superficie.
+ * Sigue siendo paleta cálida, no oscuro clínico.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --p-papel: #1a1713;
+    --p-papel-sombra: #2a2520;
+    --p-tinta: #f4ecdc;
+    --p-tinta-suave: #bcb3a3;
+    --p-gris-medio: #7a7168;
+    --p-rojo: #e8604a;
+    --p-rojo-halo: #4a241d;
+  }
+
+  @supports (color: oklch(0 0 0)) {
+    :root {
+      --p-papel: oklch(0.18 0.015 54);
+      --p-papel-sombra: oklch(0.24 0.016 54);
+      --p-tinta: oklch(0.944 0.027 79);
+      --p-tinta-suave: oklch(0.78 0.025 75);
+      --p-gris-medio: oklch(0.52 0.018 70);
+      --p-rojo: oklch(0.67 0.18 28);
+      --p-rojo-halo: oklch(0.32 0.08 25);
+    }
+  }
+}
+
+/* High contrast */
+@media (prefers-contrast: more) {
+  :root {
+    --border-rule: var(--p-tinta);
+    --text-muted: var(--p-tinta);
+  }
+}
+
+/* Windows forced colors — respetar la paleta del sistema */
+@media (forced-colors: active) {
+  :root {
+    --text-primary: CanvasText;
+    --text-muted: CanvasText;
+    --surface-paper: Canvas;
+    --action-primary: LinkText;
+    --border-rule: CanvasText;
+  }
+}

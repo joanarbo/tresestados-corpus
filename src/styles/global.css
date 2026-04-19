@@ -1,0 +1,265 @@
+/*
+ * global.css — reset mínimo, baseline editorial, tipografía por defecto.
+ * Filosofía: Kenya Hara. El papel crema es el protagonista; la tinta sirve al lector.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 100%;
+  line-height: var(--lh-body);
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  color-scheme: light dark;
+  scrollbar-gutter: stable;
+  hyphens: auto;
+  hanging-punctuation: first last;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--surface-paper);
+  color: var(--text-primary);
+  font-size: var(--step-0);
+  font-feature-settings: "kern", "liga", "calt", "ss01";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--step-5); line-height: var(--lh-tight); }
+h2 { font-size: var(--step-3); margin-top: var(--space-7); margin-bottom: var(--space-3); }
+h3 { font-size: var(--step-2); margin-top: var(--space-6); margin-bottom: var(--space-2); }
+h4 { font-size: var(--step-1); margin-top: var(--space-5); margin-bottom: var(--space-2); }
+
+p,
+ul,
+ol,
+blockquote,
+figure,
+pre,
+table {
+  margin: 0 0 var(--space-4);
+}
+
+p {
+  line-height: var(--lh-editorial);
+  text-wrap: pretty;
+  orphans: 2;
+  widows: 2;
+}
+
+a {
+  color: var(--text-accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklch, var(--text-accent) 40%, transparent);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color var(--duration-fast) ease-out,
+              color var(--duration-fast) ease-out;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-color: var(--text-accent);
+  color: var(--action-primary-hover);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--text-accent);
+  color: var(--surface-paper);
+}
+
+/* Cuerpo itálico serif, reservado a marginalia, citas y énfasis editorial */
+cite,
+em,
+blockquote,
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* Mono para fechas, metadata, figures tabulares, código */
+code,
+kbd,
+samp,
+pre,
+time,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-feature-settings: "tnum", "zero";
+}
+
+pre {
+  padding: var(--space-4);
+  background: var(--surface-paper-shadow);
+  border-left: 2px solid var(--border-accent);
+  overflow-x: auto;
+  font-size: var(--step--1);
+  line-height: var(--lh-body);
+}
+
+code:not(pre code) {
+  padding: 0 0.25em;
+  background: var(--surface-paper-shadow);
+  border-radius: var(--radius-sm);
+}
+
+blockquote {
+  padding-left: var(--space-5);
+  border-left: 2px solid var(--border-rule);
+  color: var(--text-muted);
+}
+
+hr {
+  margin: var(--space-7) 0;
+  border: 0;
+  border-top: 1px solid var(--border-rule);
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul,
+ol {
+  padding-left: var(--space-5);
+}
+
+li {
+  line-height: var(--lh-editorial);
+  margin-bottom: var(--space-2);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+th,
+td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--border-rule);
+  vertical-align: top;
+}
+
+th {
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  font-size: var(--step--2);
+  color: var(--text-muted);
+}
+
+/* Colofón · lista numerada de deontología y ficha de estado del sitio.
+ * Viven en global.css porque las MDX no soportan <style> con llaves. */
+.deontologia {
+  padding-left: 0;
+  list-style: none;
+  counter-reset: deontologia;
+  margin-block: var(--space-5);
+  border-top: 2px solid var(--border-accent);
+}
+
+.deontologia li {
+  counter-increment: deontologia;
+  padding: var(--space-4) 0 var(--space-4) var(--space-7);
+  border-bottom: 1px solid var(--border-rule);
+  position: relative;
+  margin-bottom: 0;
+}
+
+.deontologia li::before {
+  content: counter(deontologia, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-accent);
+}
+
+.estado {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-4);
+  margin-block: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--border-rule);
+  border-top: 2px solid var(--border-strong);
+}
+
+.estado > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.estado dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-unigrid);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.estado dd {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+/* Reduced motion — desactiva transiciones y view-transitions suaves */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

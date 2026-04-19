@@ -1,0 +1,125 @@
+---
+layout: ../../layouts/EssayLayout.astro
+title: Estado 1 — Clásico
+description: El design system clásico como inventario vivo para humanos. Tokens, componentes, documentación, governance por convención. El 90% del trabajo real en 2026.
+eyebrow: Estados · 01 de 03
+subtitle: El design system construido entre 2015 y 2025 para servir a equipos de producto humanos. Es la base sobre la que todo lo demás se apoya. Es también el inventario que un agente necesita antes de poder leerlo.
+published: 2026-05
+reading: 6 min
+pathname: /estados/estado-1
+---
+
+import Marginalia from "../../components/Marginalia.astro";
+
+<p class="dropcap">
+Hay algo tramposo en hablar del Estado 2 o del Estado 3 antes de reconocer
+qué hemos construido en el Estado 1. La última década de design systems
+—desde Material Design (2014) y Lightning (2015) hasta Primer, Polaris,
+Carbon, GOV.UK y los sistemas internos de casi todas las organizaciones
+medianas— ha producido un cuerpo de trabajo enorme. Lo primero es honrarlo.
+</p>
+
+## Qué es
+
+El Estado 1 es el design system que <em>inventa</em> la disciplina. Una
+colección estructurada de decisiones de diseño —tokens, componentes,
+patrones, guidelines, voz, accesibilidad— empaquetada de forma que varios
+equipos puedan usarla sin tener que redescubrirla. Lenguaje común. Economía
+cognitiva. Consistencia como valor de producto.
+
+Sus piezas canónicas son conocidas:
+
+- **Tokens**: variables de color, espacio, tipografía, radios, sombras,
+  duraciones. Primero como JSON, después como Style Dictionary, hoy como
+  Design Tokens Community Group (DTCG) format 2025.10.
+- **Componentes**: Button, Input, Card, Modal, Dialog, Toast, DataTable.
+  Implementados una vez, documentados con props estables, versionados.
+- **Documentación**: Storybook o similar. Prosa editorial para el diseñador
+  y el frontend. Ejemplos canónicos por componente.
+- **Contribución**: RFCs, design reviews, versioning semántico, changelog.
+- **Governance**: por convención humana. Pull requests, revisiones,
+  aprobación manual. Basada en confianza dentro del equipo.
+
+<Marginalia label="Observación">
+El Estado 1 no es un estado <em>inferior</em>. Es el estado <em>necesario</em>.
+Un Estado 2 montado sobre un Estado 1 frágil amplifica la fragilidad.
+</Marginalia>
+
+## Qué hace bien
+
+El Estado 1 resolvió problemas reales. Antes del design system, cada
+producto reinventaba el botón. Cada equipo discutía el mismo espaciado
+cuarenta veces al año. El rediseño de marca se convertía en un proyecto
+de dos años. El Estado 1 llevó esos costes a cerca de cero dentro de la
+organización que lo adopta bien.
+
+También introdujo un principio editorial que no existía: **el design
+system como producto interno con sus propios usuarios**. Los diseñadores
+y frontend devs son los <em>clientes</em> del design system. Eso cambia
+cómo se construye —con roadmap, con research, con métricas de adopción—
+y distingue a los sistemas que funcionan de los que se convierten en zombi
+tras seis meses.
+
+## Dónde se queda corto
+
+El Estado 1 asume un consumidor humano. Todo en él —los nombres, la
+documentación, los ejemplos, la resolución de ambigüedades— está pensado
+para que una persona con contexto complete lo no dicho. Un diseñador sabe
+que `button.primary` significa "acción principal de la vista" aunque no
+esté escrito. Un frontend sabe que `space.4` es "ni tan pequeño como un
+inset interno, ni tan grande como una separación de sección" aunque nadie
+lo haya codificado.
+
+Un agente LLM <em>no</em> sabe eso. O peor: lo infiere, y a veces infiere
+correctamente, y otras veces infiere un `variant="destructive-outline"`
+que no existe. La documentación implícita que hace viable el Estado 1 para
+humanos es lo que lo vuelve frágil frente a máquinas.
+
+## La trampa del dark mode
+
+Hay un síntoma reconocible. Muchos design systems pensaron que dark mode
+se resolvería duplicando paletas. Fue la primera gran señal de que las
+abstracciones no estaban suficientemente estratificadas: <em>primitive</em>,
+<em>semantic</em>, <em>component</em>. Quien tuvo esa jerarquía clara,
+añadió dark mode en semanas. Quien no, sigue peleando con ella en 2026.
+
+Ese mismo patrón se repite ahora con los agentes. Quien tenga tokens
+canónicos, schemas estrictos, contract tests y documentación estructurada
+pasará al Estado 2 en meses. Quien no, dedicará trimestres a desenredar el
+ovillo primero.
+
+## La correspondencia elBulli
+
+En la taxonomía Sapiens:
+
+- **Producto no elaborado** = primitive token (`color.red.500`).
+- **Producto elaborado** = semantic token (`color.action.primary`).
+- **Técnica** = convención humana (pull request, code review).
+- **Plato** = componente con props estables.
+- **Familia de platos** = familia de componentes (Inputs, Feedback...).
+
+Falta la técnica que hace de la cocina una disciplina <em>transmisible</em>:
+la catalogación exhaustiva. Adrià tenía el Catálogo General. Los Estados 1
+tienen Storybook. El parecido es real; la exhaustividad no siempre.
+
+## Qué hacer si estás en el Estado 1
+
+Lo mejor: **quedarte ahí bien**. No saltes al Estado 2 porque sí. Antes de
+exponer un sistema a agentes, verifica:
+
+1. **Estratificación real**: ¿tienes primitive / semantic / component
+   separados, o todo es una colección plana de variables CSS?
+2. **Cobertura de documentación**: ¿cada componente tiene ejemplos
+   canónicos, estados cubiertos, constraints de uso?
+3. **Contract testing**: ¿tus tests fallan cuando un prop cambia? ¿O solo
+   cuando el screenshot cambia?
+4. **Telemetría básica**: ¿sabes qué componentes se usan y cuáles no?
+5. **Nomenclatura consistente**: ¿un agente que lea tus nombres puede
+   inferir intención, o necesita leer docs?
+
+Si estos cinco puntos están sólidos, el Estado 2 es un salto de semanas.
+Si no, son años.
+
+<p class="mono" style="color: var(--text-muted); font-size: var(--step--1); margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--border-rule);">
+  Draft 1 · Mayo 2026 · Continúa en <a href="/estados/estado-2">Estado 2 — Agéntico</a>
+</p>

@@ -1,0 +1,77 @@
+---
+import "../styles/tokens.css";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import "../styles/utilities.css";
+import SkipLink from "../components/SkipLink.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  pathname?: string;
+  type?: "website" | "article";
+}
+
+const {
+  title,
+  description,
+  pathname = Astro.url.pathname,
+  type = "website",
+} = Astro.props;
+
+const canonical = new URL(pathname, Astro.site ?? "https://tresestados.design");
+const fullTitle =
+  pathname === "/" ? title : `${title} · Los Tres Estados del Design System`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.toString()} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.toString()} />
+    <meta property="og:image" content="/og/default.svg" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="tresestados.design" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og/default.svg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta name="author" content="Joan Arbó" />
+    <meta name="generator" content={Astro.generator} />
+
+    <slot name="head" />
+  </head>
+
+  <body>
+    <SkipLink />
+    <SiteHeader current={pathname} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
+
+<style>
+  main {
+    flex: 1;
+    outline: none;
+  }
+</style>

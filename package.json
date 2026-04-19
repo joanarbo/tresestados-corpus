@@ -1,0 +1,27 @@
+{
+  "name": "tresestados",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "tresestados.design — manifiesto editorial de Los Tres Estados del Design System",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.0.3",
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.1.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18.17.1"
+  }
+}

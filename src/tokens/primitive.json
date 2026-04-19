@@ -1,0 +1,117 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Primitive tokens — materia prima sin semántica. Equivalente al 'producto no elaborado' (tomate) en Sapiens.",
+  "color": {
+    "papel": {
+      "$value": { "colorSpace": "srgb", "components": [0.957, 0.925, 0.863], "hex": "#F4ECDC" },
+      "$type": "color",
+      "$description": "Papel crema fondo principal, LRV ~89"
+    },
+    "papelSombra": {
+      "$value": { "colorSpace": "srgb", "components": [0.91, 0.875, 0.812], "hex": "#E8DFCF" },
+      "$type": "color",
+      "$description": "Líneas de grid sutiles, baseline"
+    },
+    "tinta": {
+      "$value": { "colorSpace": "srgb", "components": [0.102, 0.09, 0.075], "hex": "#1A1713" },
+      "$type": "color",
+      "$description": "Tinta negra cálida, datos y cuerpo de texto"
+    },
+    "tintaSuave": {
+      "$value": { "colorSpace": "srgb", "components": [0.353, 0.329, 0.29], "hex": "#5A544A" },
+      "$type": "color",
+      "$description": "Metadata, captions, dependencias no críticas"
+    },
+    "grisMedio": {
+      "$value": { "colorSpace": "srgb", "components": [0.604, 0.565, 0.51], "hex": "#9A9082" },
+      "$type": "color",
+      "$description": "Separadores y rules secundarias"
+    },
+    "rojo": {
+      "$value": { "colorSpace": "oklch", "components": [0.53, 0.18, 26], "hex": "#C8321C" },
+      "$type": "color",
+      "$description": "Rojo de acento único. Tufteano: máximo 12–15 apariciones por vista."
+    },
+    "rojoHalo": {
+      "$value": { "colorSpace": "srgb", "components": [0.949, 0.831, 0.8], "hex": "#F2D4CC" },
+      "$type": "color",
+      "$description": "Único relleno permitido al rojo, reservado a ventana de riesgo"
+    }
+  },
+  "space": {
+    "0": { "$value": "0", "$type": "dimension" },
+    "1": { "$value": "0.25rem", "$type": "dimension", "$description": "4px · 0.5 baseline" },
+    "2": { "$value": "0.5rem", "$type": "dimension", "$description": "8px · 1 baseline" },
+    "3": { "$value": "0.75rem", "$type": "dimension", "$description": "12px" },
+    "4": { "$value": "1rem", "$type": "dimension", "$description": "16px · 2 baseline" },
+    "5": { "$value": "1.5rem", "$type": "dimension", "$description": "24px · 3 baseline" },
+    "6": { "$value": "2rem", "$type": "dimension", "$description": "32px · 4 baseline" },
+    "7": { "$value": "3rem", "$type": "dimension", "$description": "48px" },
+    "8": { "$value": "4rem", "$type": "dimension", "$description": "64px" },
+    "9": { "$value": "6rem", "$type": "dimension", "$description": "96px" },
+    "10": { "$value": "8rem", "$type": "dimension", "$description": "128px" }
+  },
+  "type": {
+    "family": {
+      "display": {
+        "$value": "\"Söhne Breit\", \"Founders Grotesk\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+        "$type": "fontFamily",
+        "$description": "Söhne Breit para el display tipo Unigrid"
+      },
+      "sans": {
+        "$value": "\"Founders Grotesk\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif",
+        "$type": "fontFamily",
+        "$description": "Founders Grotesk para títulos y cuerpo"
+      },
+      "mono": {
+        "$value": "\"Söhne Mono\", ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace",
+        "$type": "fontFamily",
+        "$description": "Söhne Mono para fechas, metadata, figuras tabulares"
+      },
+      "serif": {
+        "$value": "\"Tiempos Text\", ui-serif, Charter, \"Iowan Old Style\", \"Apple Garamond\", Georgia, Cambria, \"Times New Roman\", Times, serif",
+        "$type": "fontFamily",
+        "$description": "Tiempos Text italic para marginalia y citas"
+      }
+    },
+    "size": {
+      "step-2": { "$value": "clamp(0.75rem, 0.73rem + 0.12vw, 0.8125rem)", "$type": "dimension" },
+      "step-1": { "$value": "clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem)", "$type": "dimension" },
+      "step0": { "$value": "clamp(1rem, 0.95rem + 0.25vw, 1.125rem)", "$type": "dimension" },
+      "step1": { "$value": "clamp(1.125rem, 1.06rem + 0.32vw, 1.3125rem)", "$type": "dimension" },
+      "step2": { "$value": "clamp(1.375rem, 1.27rem + 0.53vw, 1.6875rem)", "$type": "dimension" },
+      "step3": { "$value": "clamp(1.625rem, 1.43rem + 0.97vw, 2.1875rem)", "$type": "dimension" },
+      "step4": { "$value": "clamp(2rem, 1.72rem + 1.4vw, 2.8125rem)", "$type": "dimension" },
+      "step5": { "$value": "clamp(2.5rem, 2rem + 2.5vw, 4rem)", "$type": "dimension" },
+      "step6": { "$value": "clamp(3.25rem, 2.45rem + 4vw, 5.75rem)", "$type": "dimension" }
+    },
+    "lineHeight": {
+      "tight": { "$value": "1.12", "$type": "number" },
+      "heading": { "$value": "1.25", "$type": "number" },
+      "body": { "$value": "1.6", "$type": "number" },
+      "editorial": { "$value": "1.7", "$type": "number" }
+    },
+    "tracking": {
+      "tight": { "$value": "-0.02em", "$type": "dimension" },
+      "normal": { "$value": "0", "$type": "dimension" },
+      "wide": { "$value": "0.04em", "$type": "dimension" },
+      "unigrid": { "$value": "0.08em", "$type": "dimension" }
+    }
+  },
+  "measure": {
+    "prose": { "$value": "clamp(52ch, 55vw, 68ch)", "$type": "dimension" },
+    "marginalia": { "$value": "36ch", "$type": "dimension" },
+    "wide": { "$value": "clamp(60ch, 70vw, 80ch)", "$type": "dimension" }
+  },
+  "radius": {
+    "none": { "$value": "0", "$type": "dimension" },
+    "sm": { "$value": "0.125rem", "$type": "dimension" },
+    "md": { "$value": "0.25rem", "$type": "dimension" }
+  },
+  "duration": {
+    "instant": { "$value": "0ms", "$type": "duration" },
+    "fast": { "$value": "160ms", "$type": "duration" },
+    "base": { "$value": "240ms", "$type": "duration" },
+    "slow": { "$value": "400ms", "$type": "duration" }
+  }
+}

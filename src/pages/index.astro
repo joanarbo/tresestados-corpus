@@ -1,0 +1,270 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hito from "../components/Hito.astro";
+
+const description =
+  "Manifiesto y corpus canónico sobre Los Tres Estados del Design System. Por Joan Arbó. Rigor documental como forma más alta de innovación.";
+---
+
+<BaseLayout title="Los Tres Estados del Design System" description={description}>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__grid">
+      <p class="hero__eyebrow mono">
+        Manifiesto editorial · Joan Arbó · 2026 —
+      </p>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__title-line hero__title-line--one">Los Tres</span>
+        <span class="hero__title-line hero__title-line--two">Estados</span>
+        <span class="hero__title-line hero__title-line--three">
+          <em>del Design System.</em>
+        </span>
+      </h1>
+
+      <p class="hero__lead serif">
+        Primero el inventario, después la imaginación. Una tesis editorial
+        —inspirada en Minard, Vignelli, Tufte y Ferran Adrià— sobre por qué el
+        rigor documental es la forma más alta de innovación, y por qué los
+        design systems entran ahora en un tercer estado en el que <em>se
+        regeneran bajo policies</em>.
+      </p>
+
+      <div class="hero__actions">
+        <a href="/manifiesto" class="hero__cta">Leer el manifiesto</a>
+        <span class="hero__cta-meta mono">~18 min de lectura</span>
+      </div>
+    </div>
+
+    <aside class="hero__states" aria-label="Los tres estados en una línea">
+      <ol>
+        <li>
+          <a href="/estados/estado-1" class="state-card">
+            <span class="state-card__num mono">01</span>
+            <span class="state-card__title">Clásico</span>
+            <span class="state-card__meta serif">
+              tokens, componentes, documentación para humanos
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="/estados/estado-2" class="state-card">
+            <span class="state-card__num mono">02</span>
+            <span class="state-card__title">Agéntico</span>
+            <span class="state-card__meta serif">
+              governable por máquina, contract tests, OPA, MCP
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href="/estados/estado-3" class="state-card state-card--plastico">
+            <span class="state-card__num mono">03</span>
+            <span class="state-card__title">Plástico</span>
+            <span class="state-card__meta serif">
+              se regenera bajo policies y declara su mutación
+            </span>
+          </a>
+        </li>
+      </ol>
+    </aside>
+
+    <footer class="hero__footnote">
+      <p class="mono">
+        <Hito date="15 jun 2026" iso="2026-06-15">
+          lanzamiento del libro digital ES
+        </Hito>
+      </p>
+      <p class="mono">
+        <Hito date="5 nov 2026" iso="2026-11-05">
+          White Paper “State of Agentic DS 2026”
+        </Hito>
+      </p>
+      <p class="mono">
+        <Hito date="15 sep 2027" iso="2027-09-15">
+          libro Rosenfeld EN
+        </Hito>
+      </p>
+    </footer>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: var(--space-7) var(--space-5) var(--space-8);
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .hero__grid {
+    max-width: var(--measure-wide);
+  }
+
+  .hero__eyebrow {
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .hero__title {
+    font-family: var(--font-display);
+    font-size: var(--step-6);
+    line-height: 0.95;
+    letter-spacing: var(--tracking-tight);
+    margin: 0 0 var(--space-5);
+    display: grid;
+  }
+
+  .hero__title-line {
+    display: block;
+  }
+
+  .hero__title-line--one {
+    font-weight: 500;
+  }
+
+  .hero__title-line--two {
+    color: var(--text-accent);
+    font-weight: 500;
+  }
+
+  .hero__title-line--three em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 0.72em;
+    letter-spacing: -0.01em;
+  }
+
+  .hero__lead {
+    font-size: var(--step-1);
+    line-height: var(--lh-body);
+    max-width: 50ch;
+    margin-bottom: var(--space-6);
+    color: var(--text-primary);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+
+  .hero__cta {
+    font-family: var(--font-mono);
+    font-size: var(--step-0);
+    letter-spacing: var(--tracking-wide);
+    padding: var(--space-3) var(--space-5);
+    background: var(--text-primary);
+    color: var(--surface-paper);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: background var(--duration-fast) ease-out;
+  }
+
+  .hero__cta:hover,
+  .hero__cta:focus-visible {
+    background: var(--text-accent);
+    color: var(--surface-paper);
+  }
+
+  .hero__cta-meta {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    letter-spacing: var(--tracking-wide);
+  }
+
+  .hero__states ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 0;
+    border-top: 2px solid var(--border-strong);
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .hero__states li + li {
+    border-left: 1px solid var(--border-rule);
+  }
+
+  .state-card {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: background var(--duration-fast) ease-out;
+    min-height: 12rem;
+  }
+
+  .state-card:hover,
+  .state-card:focus-visible {
+    background: var(--surface-paper-shadow);
+  }
+
+  .state-card__num {
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-unigrid);
+    color: var(--text-muted);
+  }
+
+  .state-card__title {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .state-card__meta {
+    color: var(--text-muted);
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+  }
+
+  .state-card--plastico .state-card__title {
+    color: var(--text-accent);
+  }
+
+  .hero__footnote {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-rule);
+  }
+
+  .hero__footnote p {
+    margin: 0;
+    font-size: var(--step--1);
+  }
+
+  @media (min-width: 960px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__title {
+      font-size: clamp(3.5rem, 8vw, 7rem);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-7);
+    }
+
+    .hero__title {
+      font-size: clamp(2.75rem, 14vw, 4.5rem);
+    }
+  }
+</style>

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Semantic tokens — primitive + intención. Equivalente a 'producto elaborado' (salsa base) en Sapiens.",
+  "surface": {
+    "paper": { "$value": "{color.papel}", "$type": "color" },
+    "paperShadow": { "$value": "{color.papelSombra}", "$type": "color" },
+    "danger": { "$value": "{color.rojoHalo}", "$type": "color" }
+  },
+  "text": {
+    "primary": { "$value": "{color.tinta}", "$type": "color" },
+    "muted": { "$value": "{color.tintaSuave}", "$type": "color" },
+    "rule": { "$value": "{color.grisMedio}", "$type": "color" },
+    "accent": { "$value": "{color.rojo}", "$type": "color" }
+  },
+  "action": {
+    "primary": { "$value": "{color.rojo}", "$type": "color" },
+    "primaryHover": { "$value": "{color.tinta}", "$type": "color" }
+  },
+  "border": {
+    "rule": { "$value": "{color.papelSombra}", "$type": "color" },
+    "strong": { "$value": "{color.tinta}", "$type": "color" },
+    "accent": { "$value": "{color.rojo}", "$type": "color" }
+  },
+  "$extensions": {
+    "policy": {
+      "mutableBy": "human:editor",
+      "notes": "En Fase 0 el agente aún no toca estos tokens. En Fase 3 se expondrán vía MCP con OPA restrictivo."
+    }
+  }
+}

@@ -1,0 +1,230 @@
+---
+layout: ../layouts/EssayLayout.astro
+title: Manifiesto
+description: Rigor documental como forma más alta de innovación. Por qué los design systems entran ahora en un tercer estado en el que se regeneran bajo policies, y por qué ese estado solo es posible si antes construimos una Bullipedia.
+eyebrow: Manifiesto · Editorial 01
+subtitle: Rigor documental como forma más alta de innovación. Y por qué un design system del que no tienes un inventario exhaustivo no puede volverse agéntico sin inventar fantasmas.
+published: 2026-05
+reading: 18 min
+---
+
+import RutaSelector from "../components/RutaSelector.astro";
+import Marginalia from "../components/Marginalia.astro";
+import Hito from "../components/Hito.astro";
+
+<p class="dropcap">
+Empiezo por donde el brief lo pide: por la voz, no por la taxonomía. Este
+manifiesto no es un inventario aún —la Bullipedia llega en una siguiente fase,
+y cuando llegue será consecuencia directa de lo que aquí sostengo—. Es la
+declaración editorial de por qué voy a escribir un libro, montar un
+instituto, abrir un corpus y dejar que un agente lea todo ello. No es una
+hoja de ruta. Es la hipótesis que justifica la hoja de ruta.
+</p>
+
+La tesis en una frase: **el rigor documental es la forma más alta de
+innovación**. La aprendí cuatro veces, en cuatro sitios distintos, y tardé en
+darme cuenta de que era siempre la misma lección.
+
+## Cuatro maestros y una sola lección
+
+Charles Joseph Minard, ingeniero civil jubilado, dibujó en 1869 la <em>Carte
+figurative des pertes successives en hommes de l'Armée Française dans la
+campagne de Russie 1812–1813</em>. Seis variables —número de soldados, dirección
+del avance, temperatura, latitud, longitud, tiempo— codificadas en un plano de
+dos tintas. Edward Tufte pondría esa lámina en la portada de <em>The Visual
+Display of Quantitative Information</em> un siglo más tarde con un argumento
+sencillo: la jerarquía la impone el dato, no la decoración. Minard no
+ilustraba la campaña; la <em>documentaba</em>, y esa documentación exhaustiva
+fue lo que permitió <em>ver</em>.
+
+<Marginalia label="Fuente">
+Edward Tufte, *The Visual Display of Quantitative Information*, 2ª ed., 2001.
+La portada es la misma Carte de Minard.
+</Marginalia>
+
+Massimo Vignelli y Bruce Blackburn entregaron en 1977 el Unigrid al National
+Park Service. Doscientos cuatro folletos distintos —uno por parque nacional
+americano— resueltos con un único sistema modular: una barra negra superior,
+grid tipográfico riguroso, paleta de tres valores. No diseñaron un folleto;
+diseñaron el sistema que permitiría diseñar doscientos cuatro sin que
+ninguno se sintiera huérfano. Cuarenta y nueve años después, el Unigrid
+sigue vivo. El sistema sobrevive al diseñador.
+
+Edward Tufte formalizó el principio en <em>data-ink ratio</em>: todo píxel que
+no comunica datos es ruido. Y lo hizo con las <em>sparklines</em>: gráficos
+tan densos que caben dentro de una frase, con una única marca roja en lo
+importante. Un solo rojo. Un solo punto. Todo lo demás, contenido en la
+jerarquía del gris.
+
+Ferran Adrià —y esto es lo que menos gente ve— hizo lo mismo en El Bulli.
+Entre 1987 y 2011 catalogó 1.846 platos en el <em>Catálogo General</em>, con
+un único fotógrafo (Francesc Guillamet), fondo negro uniforme, numeración
+unívoca, disección técnica por plato. El catálogo llegó <em>antes</em> del
+cierre del restaurante, no después. No era un epitafio: era el corpus que
+permitiría innovar sin copiarse. Cuando fundó la Bullifoundation y comenzó
+con el método Sapiens, lo dijo explícitamente: **sin contexto curado, la
+creatividad es imitación; con contexto curado, la creatividad es
+extensión**.
+
+<blockquote>
+Si no sabes lo que ya has hecho, todo lo que hagas es inevitablemente
+parecido a lo que otro ya hizo.
+<cite>Ferran Adrià, conversación sobre el método Sapiens</cite>
+</blockquote>
+
+Cuatro maestros, una sola lección. Antes de imaginar, <em>ordena</em>. Antes
+de clasificar, <em>contextualiza</em>. La innovación real no brota de la
+página en blanco; brota del inventario exhaustivo que te permite ver los
+huecos. Mendeléyev descubrió elementos que aún no existían porque primero
+ordenó los que sí.
+
+## El momento
+
+Escribo esto en abril de 2026. Hace dieciocho meses que los agentes basados
+en LLM empezaron a escribir, ejecutar y componer interfaces con autonomía
+creciente. Hace seis que el Model Context Protocol se estabilizó lo
+suficiente como para que una empresa razonable piense en exponer su design
+system como contexto legible por máquinas. Hace tres que Brad Frost publicó
+<em>Agentic Design Systems in 2026</em>. Hace dos que el Design Tokens
+Community Group ratificó la versión 2025.10 con el campo `$extensions.policy`.
+
+Estamos en un momento peculiar. Los design systems de las grandes
+organizaciones fueron construidos durante la década 2015–2025 para servir
+a **equipos de producto humanos**: Figma como fuente, Storybook como
+documentación, tokens JSON como referencia, contrato implícito entre
+diseñador y desarrollador. Ese sistema funciona. Ese sistema es el que yo
+llamo **Estado 1**.
+
+Pero cuando el consumidor del design system deja de ser un humano y pasa a
+ser un agente —un modelo de lenguaje con herramientas, memoria y acceso
+al repo—, las reglas cambian. Un humano tolera ambigüedad: "usa el botón
+primario" es una instrucción suficiente. Un agente sin contexto inventa.
+Inventa variants, inventa nombres de tokens, inventa librerías que no
+existen. Lo hemos visto todos. El problema no es el agente: es el contexto
+que le damos.
+
+<Marginalia label="Brad Frost">
+“Agentic design systems turn the library into something machines can
+reason about, not just look at.” Podcast, enero 2026.
+</Marginalia>
+
+El **Estado 2** nace cuando aceptamos esa asimetría y la resolvemos. El
+Estado 2 es el design system que se vuelve <em>governable por máquina</em>:
+tokens canónicos en OKLCH con metadatos de política, componentes con
+contract tests que fallan cuando el agente inventa un prop, validadores
+OPA que rechazan composiciones fuera de norma, telemetría que mide qué
+porción del sistema consumen los agentes y qué porción los humanos. El
+Estado 2 no sustituye al Estado 1; lo extiende. Un design system que no
+sirve bien a humanos no sirve bien a máquinas: la máquina aprende del
+patrón humano.
+
+El **Estado 3** —y aquí es donde la cosa se vuelve interesante, y donde
+corremos el riesgo de caer en la trampa <em>techno-solutionist</em>— es el
+design system <em>plástico</em>. Plástico en el sentido físico: capaz de
+adoptar formas distintas manteniendo materia. No se trata de generar
+interfaces aleatorias, ni de dar superpoderes al agente para que mute el
+diseño a su gusto. Se trata de que, dentro de policies estrictas y
+publicadas, el sistema <em>pueda</em> regenerarse en runtime para
+adaptarse al contexto: hora del día, dispositivo, accesibilidad, idioma,
+velocidad de lectura. Y —este punto es deontológico— que la regeneración
+<em>se declare</em>.
+
+Esta misma web —la que estás leyendo— es, cuando termine sus cuatro fases,
+el Estado 3 aplicado. Hoy, en Fase 0, solo es Estado 1 bien ejecutado. En
+Fase 2 habrá una Bullipedia. En Fase 3 habrá un agente Claude con acceso a
+esa Bullipedia vía MCP. En ese momento, cuando un párrafo se reescriba en
+tono ejecutivo porque has entrado por primera vez, un recuadro junto al
+párrafo lo dirá:
+
+> Regenerado hace 4 minutos · variante B17 · por qué.
+
+No es truco. Es obra.
+
+## Lo que hago y por qué, en orden
+
+Esta es la secuencia editorial que sostiene esta web:
+
+1. **Publicar el manifiesto** (esto que lees). Primero la voz. Si la voz no
+   funciona, la taxonomía no salva nada.
+2. **Publicar el libro digital en español** en junio de 2026. Prosa larga,
+   argumento cerrado, ejemplos de Western Union —mi empleador real, donde
+   esto no es teoría— y del ecosistema español.
+3. **Abrir el Instituto de Diseño Agéntico** con su primera cohorte en
+   octubre de 2026. Ocho semanas. Se practica lo que aquí se predica.
+4. **Publicar el White Paper "State of Agentic DS 2026"** en noviembre
+   con encuesta a 200+ organizaciones.
+5. **Crecer la Bullipedia del design system** en esta misma web entre
+   noviembre de 2026 y marzo de 2027: familias de tokens, fichas de
+   componentes estilo Guillamet, árboles genealógicos, técnicas de
+   governance, recetas agénticas.
+6. **Publicar el libro en Rosenfeld Media (inglés)** en septiembre de
+   2027. Tesis internacionalizada.
+
+<RutaSelector />
+
+Seis piezas, un mismo argumento. El libro es la versión portátil. El
+instituto es la versión practicada. La web es el corpus. El white paper es
+el diagnóstico. El libro inglés es la internacionalización. Y el agente, en
+Fase 3, es la demostración viva.
+
+## Por qué ahora (y por qué yo)
+
+Llevo nueve años construyendo design systems dentro de una organización con
+agentes humanos en 200 países y catorce lenguas. Western Union es un
+laboratorio peculiar: compliance financiera, regulaciones por jurisdicción,
+canales de voz activos desde 1851. Si algo es verdad en ese entorno, probablemente
+sea verdad en otros. Si no lo es, probablemente no sea verdad en ninguno.
+
+Lo que he aprendido es que el design system clásico —Estado 1— se
+<em>acerca</em> a la máquina solo cuando el ser humano que lo mantiene se
+obliga a <em>documentar</em> lo que antes dejaba implícito. No hay agente
+útil sin documentación exhaustiva previa. Esa es, otra vez, la lección de
+Adrià. La Bullipedia es la razón por la que El Bulli pudo cerrar en
+2011 y que su cocina siga extendiéndose en 2026. Sin el catálogo previo, el
+cierre habría sido un silencio.
+
+El design system del futuro cercano, el que los equipos estamos a punto de
+construir, es esa misma Bullipedia. El agente no es la novedad. La novedad
+es el corpus. El agente es solo el lector que el corpus merece.
+
+## Lo que no es este manifiesto
+
+No es profecía. Los LLM de 2028 harán cosas que no imaginamos en 2026, y
+también cometerán errores que ahora creemos resueltos. No es evangelio
+<em>vibe coding</em>. No celebro la generación sin contexto. Al contrario:
+celebro el rigor extremo —literalmente extremo— como condición <em>sine qua
+non</em> para que la generación tenga valor.
+
+Tampoco es una crítica al design system clásico. El Estado 1 sigue siendo
+el 90% del trabajo real, y lo seguirá siendo durante años. El Estado 2 no
+sustituye al Estado 1; lo <em>habilita</em> para una nueva clase de lectores.
+El Estado 3 no sustituye al Estado 2; demuestra qué es posible cuando las
+policies están escritas.
+
+Y no es una declaración solitaria. A lo largo del año invitaré a Brad
+Frost, Lou Rosenfeld, Robin Berjon, Nicole Sullivan, Nathan Curtis y otros
+a dialogar con este corpus. Los design systems los construimos entre
+muchos; el método, también.
+
+## Cómo leer esto
+
+Mejor en este orden:
+
+- **Leer los tres estados** (en <a href="/estados/estado-1">/estados/estado-1</a>,
+  <a href="/estados/estado-2">/estados/estado-2</a>,
+  <a href="/estados/estado-3">/estados/estado-3</a>). Veinte minutos.
+- **Leer el colofón** (<a href="/colofon">/colofon</a>): allí explico la
+  deontología del agente, los créditos, y qué NO hará esta web nunca,
+  aunque pueda.
+- **Volver dentro de unos meses**. La Bullipedia llegará por partes. El
+  agente llegará más tarde. Cada trimestre, esta web será un poco más ella
+  misma.
+
+Ferran Adrià dijo una vez que el <em>plating</em> de un plato cambia con
+el tiempo porque el mundo cambia, pero que la lógica del plato se queda.
+Este manifiesto es la lógica. Todo lo demás es <em>plating</em> que iré
+perfeccionando.
+
+<p class="mono" style="color: var(--text-muted); font-size: var(--step--1); margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--border-rule);">
+  Draft 1 · Mayo 2026 · Edición abierta · Comentarios a <a href="mailto:hola@joanarbo.com">hola@joanarbo.com</a>
+</p>

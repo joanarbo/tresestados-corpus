@@ -1,0 +1,142 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+
+interface Props {
+  current?: string;
+}
+
+const { current = "" } = Astro.props;
+
+const nav = [
+  { href: "/manifiesto", label: "Manifiesto" },
+  { href: "/estados/estado-1", label: "Estado 1" },
+  { href: "/estados/estado-2", label: "Estado 2" },
+  { href: "/estados/estado-3", label: "Estado 3" },
+  { href: "/colofon", label: "Colofón" },
+];
+---
+
+<header class="site-header" role="banner">
+  <div class="site-header__inner">
+    <a href="/" class="site-header__mark" aria-label="Tres Estados — inicio">
+      <span class="mark-line mark-line--1">Los Tres</span>
+      <span class="mark-line mark-line--2">Estados</span>
+      <span class="mark-line mark-line--3">del Design System</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Secciones del sitio">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={current === item.href ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border-rule);
+    background: var(--surface-paper);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: saturate(180%);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: var(--space-4) var(--space-5) var(--space-3);
+  }
+
+  .site-header__mark {
+    display: grid;
+    grid-template-columns: auto;
+    font-family: var(--font-display);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+    text-decoration: none;
+    color: var(--text-primary);
+  }
+
+  .mark-line {
+    display: block;
+  }
+
+  .mark-line--1 {
+    font-size: var(--step-0);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    font-size: var(--step--2);
+    margin-bottom: 0.3em;
+  }
+
+  .mark-line--2 {
+    font-size: var(--step-3);
+    font-weight: 500;
+  }
+
+  .mark-line--3 {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step-0);
+    color: var(--text-muted);
+    margin-top: 0.15em;
+  }
+
+  .site-header__nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .site-header__nav a {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-wide);
+    text-decoration: none;
+    padding-block: var(--space-1);
+    border-bottom: 1px solid transparent;
+  }
+
+  .site-header__nav a[aria-current="page"] {
+    color: var(--text-primary);
+    border-bottom-color: var(--border-accent);
+  }
+
+  .site-header__nav a:hover,
+  .site-header__nav a:focus-visible {
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 720px) {
+    .site-header__inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .site-header__nav ul {
+      gap: var(--space-3);
+    }
+  }
+</style>

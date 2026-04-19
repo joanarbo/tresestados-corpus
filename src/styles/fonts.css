@@ -1,0 +1,38 @@
+/*
+ * fonts.css — Klim Type Foundry self-hosted.
+ * Los archivos WOFF2 no están en el repo (licencia comercial de Joan).
+ * Mientras no aparezcan en public/fonts/, el stack fallback del sistema toma el relevo.
+ * font-display: swap garantiza que la página no se bloquea esperando.
+ */
+
+@font-face {
+  font-family: "Söhne Breit";
+  src: url("/fonts/soehne-breit-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Founders Grotesk";
+  src: url("/fonts/founders-grotesk-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Söhne Mono";
+  src: url("/fonts/soehne-mono-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tiempos Text";
+  src: url("/fonts/tiempos-text-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
