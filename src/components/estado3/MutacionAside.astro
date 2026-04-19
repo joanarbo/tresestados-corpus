@@ -1,0 +1,136 @@
+---
+/*
+ * MutacionAside · aside declarativo reutilizable.
+ * Se renderiza bajo cada demo explicando que regla se aplico, por que
+ * y como desactivarla. La honestidad es el contenido.
+ *
+ * Props:
+ *   tipo        — cromatismo | densidad | geo | camino | contador
+ *   titulo      — frase corta visible siempre
+ *   regla       — identificador hash (#reglas-...) al que apunta el enlace
+ *
+ * Children: descripcion concreta de la mutacion aplicada (puede leer
+ * state via script, por eso se renderiza con data- attrs en cliente).
+ */
+
+interface Props {
+  tipo: "cromatismo" | "densidad" | "geo" | "camino" | "contador";
+  titulo: string;
+  regla?: string;
+}
+
+const { tipo, titulo, regla = "reglas" } = Astro.props;
+---
+
+<aside
+  class="mutacion-declarada"
+  data-mutacion={tipo}
+  aria-live="polite"
+>
+  <p class="mutacion-declarada__head">
+    <span class="mutacion-declarada__dot" aria-hidden="true"></span>
+    <strong>{titulo}</strong>
+    <span class="mutacion-declarada__state" data-mutacion-state={tipo}></span>
+  </p>
+  <p class="mutacion-declarada__body">
+    <slot />
+  </p>
+  <p class="mutacion-declarada__links">
+    <a href={`#${regla}`}>ver regla</a>
+    <span aria-hidden="true">·</span>
+    <button
+      type="button"
+      class="mutacion-declarada__off"
+      data-disable-mutacion={tipo}
+    >
+      desactivar
+    </button>
+  </p>
+</aside>
+
+<style>
+  .mutacion-declarada {
+    margin: var(--space-4) 0 var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--accent-rule);
+    border-left-width: 2px;
+    background: color-mix(in oklch, var(--text-accent) 3%, transparent);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+    max-width: 44ch;
+  }
+
+  .mutacion-declarada__head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0 0 var(--space-2);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    flex-wrap: wrap;
+  }
+
+  .mutacion-declarada__head strong {
+    font-weight: 500;
+  }
+
+  .mutacion-declarada__dot {
+    width: 7px;
+    height: 7px;
+    background: var(--text-accent);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .mutacion-declarada__state {
+    font-family: var(--font-mono);
+    font-size: calc(var(--step--2) * 0.95);
+    color: var(--text-primary);
+    text-transform: none;
+    letter-spacing: 0.02em;
+    opacity: 0.85;
+  }
+
+  .mutacion-declarada__body {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--text-muted);
+    margin: 0 0 var(--space-2);
+  }
+
+  .mutacion-declarada__links {
+    display: flex;
+    gap: 0.5em;
+    align-items: center;
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-wide);
+    margin: 0;
+  }
+
+  .mutacion-declarada__links a,
+  .mutacion-declarada__off {
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .mutacion-declarada__links a:hover,
+  .mutacion-declarada__off:hover {
+    color: var(--text-accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mutacion-declarada {
+      transition: none;
+    }
+  }
+</style>

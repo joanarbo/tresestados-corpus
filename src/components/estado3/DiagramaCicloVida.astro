@@ -1,0 +1,165 @@
+---
+/*
+ * DiagramaCicloVida · axonometria del ciclo de vida de un componente
+ * en cinco estados. Composicion tipo Peter Eisenman: cubos traslucidos
+ * numerados, flechas finas de transicion, sin textura ni ornamento.
+ *
+ * Estados:
+ *   01 Diseñado        → Figma / prototipo
+ *   02 Tokenizado      → JSON / DTCG
+ *   03 Governable      → Contract tests + visual regression
+ *   04 Agentico        → MCP + OPA
+ *   05 Plastico        → auto-generativo bajo policy (planificado)
+ *
+ * El SVG es estatico, 720x260, escalable por CSS. Sin animacion.
+ */
+---
+
+<figure class="diagrama-cv" aria-labelledby="diagrama-cv-caption">
+  <svg
+    class="diagrama-cv__svg"
+    viewBox="0 0 720 260"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="Diagrama axonometrico: cinco estados del ciclo de vida de un componente, del disenado al plastico"
+  >
+    <defs>
+      <marker
+        id="flecha-cv"
+        viewBox="0 0 10 10"
+        refX="8"
+        refY="5"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto"
+      >
+        <path d="M 0 0 L 8 5 L 0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+
+    <g class="diagrama-cv__grupo" fill="none" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round">
+      {/* 01 Diseñado · cubo base, unico sin relleno de policy */}
+      <g class="cubo cubo--01">
+        <polygon points="48,150 108,120 168,150 108,180" stroke-width="1"></polygon>
+        <polygon points="48,150 48,200 108,230 108,180" stroke-width="1"></polygon>
+        <polygon points="168,150 168,200 108,230 108,180" stroke-width="1"></polygon>
+      </g>
+      <text x="66" y="96" class="num">01</text>
+      <text x="66" y="246" class="etapa">Diseñado</text>
+
+      {/* 02 Tokenizado */}
+      <g class="cubo cubo--02">
+        <polygon points="188,140 248,110 308,140 248,170" stroke-width="1"></polygon>
+        <polygon points="188,140 188,190 248,220 248,170" stroke-width="1"></polygon>
+        <polygon points="308,140 308,190 248,220 248,170" stroke-width="1"></polygon>
+      </g>
+      <text x="206" y="86" class="num">02</text>
+      <text x="196" y="236" class="etapa">Tokenizado</text>
+
+      {/* 03 Governable */}
+      <g class="cubo cubo--03">
+        <polygon points="328,130 388,100 448,130 388,160" stroke-width="1"></polygon>
+        <polygon points="328,130 328,180 388,210 388,160" stroke-width="1"></polygon>
+        <polygon points="448,130 448,180 388,210 388,160" stroke-width="1"></polygon>
+      </g>
+      <text x="346" y="76" class="num">03</text>
+      <text x="336" y="226" class="etapa">Governable</text>
+
+      {/* 04 Agentico */}
+      <g class="cubo cubo--04">
+        <polygon points="468,120 528,90 588,120 528,150" stroke-width="1"></polygon>
+        <polygon points="468,120 468,170 528,200 528,150" stroke-width="1"></polygon>
+        <polygon points="588,120 588,170 528,200 528,150" stroke-width="1"></polygon>
+      </g>
+      <text x="486" y="66" class="num">04</text>
+      <text x="486" y="216" class="etapa">Agéntico</text>
+
+      {/* 05 Plastico · aspecto dashed, planificado */}
+      <g class="cubo cubo--05 cubo--planificado">
+        <polygon points="608,110 668,80 720,110 668,140" stroke-width="1" stroke-dasharray="3 3"></polygon>
+        <polygon points="608,110 608,160 668,190 668,140" stroke-width="1" stroke-dasharray="3 3"></polygon>
+        <polygon points="720,110 720,160 668,190 668,140" stroke-width="1" stroke-dasharray="3 3"></polygon>
+      </g>
+      <text x="626" y="56" class="num num--plan">05</text>
+      <text x="624" y="206" class="etapa etapa--plan">Plástico</text>
+
+      {/* Flechas de transicion */}
+      <line x1="170" y1="170" x2="188" y2="160" marker-end="url(#flecha-cv)"></line>
+      <line x1="310" y1="160" x2="328" y2="150" marker-end="url(#flecha-cv)"></line>
+      <line x1="450" y1="150" x2="468" y2="140" marker-end="url(#flecha-cv)"></line>
+      <line x1="590" y1="140" x2="608" y2="130" stroke-dasharray="3 3" marker-end="url(#flecha-cv)"></line>
+    </g>
+  </svg>
+  <figcaption id="diagrama-cv-caption" class="diagrama-cv__caption">
+    Transformación del componente por estados (01–05). Diagrama
+    axonométrico. El quinto estado se muestra con trazo discontinuo:
+    está planificado, no ejecutado. Cf. Eisenman, <em>Diagram Diaries</em>, 1999.
+  </figcaption>
+</figure>
+
+<style>
+  .diagrama-cv {
+    margin: var(--space-7) 0;
+    padding: var(--space-5) var(--space-4);
+    border: 1px solid var(--border-rule);
+    color: var(--text-primary);
+  }
+
+  .diagrama-cv__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--text-primary);
+  }
+
+  .diagrama-cv__svg .num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-feature-settings: "tnum", "lnum";
+    fill: var(--text-accent);
+    letter-spacing: 0.04em;
+  }
+
+  .diagrama-cv__svg .num--plan {
+    fill: var(--text-muted);
+  }
+
+  .diagrama-cv__svg .etapa {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    fill: var(--text-primary);
+  }
+
+  .diagrama-cv__svg .etapa--plan {
+    fill: var(--text-muted);
+  }
+
+  .cubo {
+    opacity: 0.7;
+  }
+
+  .cubo--planificado {
+    opacity: 0.45;
+  }
+
+  .diagrama-cv__caption {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.02em;
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 44em;
+    margin: var(--space-4) auto 0;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-rule);
+    text-align: left;
+  }
+
+  .diagrama-cv__caption em {
+    font-style: italic;
+    font-family: var(--font-serif);
+    color: var(--text-primary);
+  }
+</style>

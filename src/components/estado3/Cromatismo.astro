@@ -1,0 +1,71 @@
+---
+/*
+ * Cromatismo · script determinista inyectado inline antes del primer
+ * paint. Ajusta el rojo de acento y el crema de fondo segun la hora
+ * local (amanecer / dia / atardecer / noche).
+ *
+ * Inputs: hora del cliente.
+ * Outputs: html[data-tiempo="..."], window.__mutaciones counter,
+ * window.__mutacion_cromatismo.
+ *
+ * Respeta prefers-contrast: more (desactiva la regla por defecto) y
+ * localStorage mutacion-cromatismo=off.
+ *
+ * El estilo se envuelve en :root[data-tiempo="..."] y no usa transiciones
+ * con prefers-reduced-motion.
+ */
+---
+
+<script is:inline>
+  (function () {
+    try {
+      const stored = localStorage.getItem("mutacion-cromatismo");
+      if (stored === "off") {
+        document.documentElement.dataset.mutacionCromatismo = "desactivada";
+        return;
+      }
+      // prefers-contrast: more -> no bajar saturacion
+      if (window.matchMedia && window.matchMedia("(prefers-contrast: more)").matches) {
+        document.documentElement.dataset.mutacionCromatismo = "omitida-contrast";
+        return;
+      }
+      var h = new Date().getHours();
+      var mode = "dia";
+      if (h >= 21 || h < 6) mode = "noche";
+      else if (h >= 17) mode = "atardecer";
+      else if (h < 11) mode = "amanecer";
+      document.documentElement.dataset.tiempo = mode;
+      window.__mutaciones = (window.__mutaciones || 0) + 1;
+      window.__mutacion_cromatismo = mode;
+    } catch (e) {
+      /* falla silenciosa: el sitio sigue siendo legible */
+    }
+  })();
+</script>
+
+<style is:global>
+  /*
+   * Cromatismo temporal. Ajusta --text-accent y --surface-paper
+   * segun la hora local. Valores deliberadamente cercanos al
+   * canonico para no romper el contraste del cuerpo.
+   */
+  html[data-tiempo="amanecer"] {
+    --text-accent: oklch(0.58 0.162 26);
+  }
+
+  html[data-tiempo="atardecer"] {
+    --text-accent: oklch(0.58 0.158 26);
+    --accent-rule: oklch(0.58 0.158 26 / 0.35);
+  }
+
+  html[data-tiempo="noche"] {
+    --text-accent: oklch(0.62 0.148 26);
+    --accent-rule: oklch(0.62 0.148 26 / 0.32);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-tiempo] {
+      transition: none;
+    }
+  }
+</style>

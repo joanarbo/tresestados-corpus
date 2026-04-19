@@ -1,0 +1,103 @@
+---
+/*
+ * CaminoLectura · memoriza visitas al corpus en localStorage y sugiere
+ * el siguiente paso logico. Inserta un bloque en #siguiente-paso al
+ * final de la pagina.
+ *
+ * Outputs: window.__mutacion_camino = slug_siguiente.
+ */
+---
+
+<div id="siguiente-paso" class="siguiente-paso" aria-live="polite"></div>
+
+<script is:inline>
+  (function () {
+    try {
+      var slug = window.location.pathname.replace(/\/$/, "") || "/";
+      var key = "camino-lectura";
+      var hist = JSON.parse(localStorage.getItem(key) || "[]");
+      if (!hist.includes(slug)) hist.push(slug);
+      localStorage.setItem(key, JSON.stringify(hist));
+      window.__historial_lectura = hist;
+    } catch (e) {}
+  })();
+</script>
+
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem("mutacion-camino") === "off") return;
+      const orden = [
+        "/manifiesto",
+        "/estados/estado-1",
+        "/estados/estado-2",
+        "/estados/estado-3",
+        "/colofon",
+      ];
+      const hist = JSON.parse(localStorage.getItem("camino-lectura") || "[]");
+      const faltan = orden.filter((s) => !hist.includes(s));
+      const destino = document.getElementById("siguiente-paso");
+      if (!destino) return;
+      const nombrePara: Record<string, string> = {
+        "/manifiesto": "el manifiesto",
+        "/estados/estado-1": "Estado 1 · Clásico",
+        "/estados/estado-2": "Estado 2 · Agéntico",
+        "/estados/estado-3": "Estado 3 · Plástico",
+        "/colofon": "el colofón",
+      };
+      if (faltan.length) {
+        destino.innerHTML =
+          '<p class="siguiente"><span class="siguiente__label">Siguiente paso sugerido</span><a href="' +
+          faltan[0] +
+          '" class="siguiente__link">' +
+          (nombrePara[faltan[0]] || faltan[0]) +
+          "</a></p>";
+        (window as any).__mutacion_camino = faltan[0];
+        (window as any).__mutaciones =
+          ((window as any).__mutaciones || 0) + 1;
+      } else {
+        destino.innerHTML =
+          '<p class="siguiente siguiente--done">Has leído el corpus completo. Gracias.</p>';
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+  .siguiente-paso {
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-rule);
+  }
+
+  .siguiente-paso :global(.siguiente) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .siguiente-paso :global(.siguiente__label) {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .siguiente-paso :global(.siguiente__link) {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .siguiente-paso :global(.siguiente--done) {
+    color: var(--text-muted);
+  }
+</style>

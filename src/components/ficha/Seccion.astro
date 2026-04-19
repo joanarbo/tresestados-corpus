@@ -1,0 +1,57 @@
+---
+/*
+ * FichaSeccion · bloque con titulo y modo de renderizado.
+ * Modos soportados: "tokens" | "tecnicas" | "genealogia" | "descartes" | "generico".
+ * El modo define el layout interno de los children.
+ */
+
+interface Props {
+  titulo: string;
+  modo?: "tokens" | "tecnicas" | "genealogia" | "descartes" | "generico";
+}
+
+const { titulo, modo = "generico" } = Astro.props;
+---
+
+<section class:list={["ficha-seccion", `ficha-seccion--${modo}`]}>
+  <h3 class="ficha-seccion__titulo">{titulo}</h3>
+  <div class="ficha-seccion__cuerpo">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .ficha-seccion {
+    margin: var(--space-5) 0;
+  }
+
+  .ficha-seccion__titulo {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    font-weight: 500;
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin: 0 0 var(--space-3);
+  }
+
+  .ficha-seccion--tokens .ficha-seccion__cuerpo,
+  .ficha-seccion--tecnicas .ficha-seccion__cuerpo {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .ficha-seccion--genealogia .ficha-seccion__cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-left: 1px solid var(--accent-rule);
+    padding-left: var(--space-4);
+    position: relative;
+  }
+
+  .ficha-seccion--descartes .ficha-seccion__cuerpo {
+    display: grid;
+    gap: var(--space-3);
+  }
+</style>

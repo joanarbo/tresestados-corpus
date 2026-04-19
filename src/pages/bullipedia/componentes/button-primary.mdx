@@ -1,0 +1,271 @@
+---
+layout: ../../../layouts/FichaLayout.astro
+titulo: "Button · variant=primary"
+numero: "0247"
+familia: "Inputs / Action"
+estado_fisico: "Agentic-consumable"
+creacion: "2019"
+ultima_revision: "2026-05"
+publicado: "2026-05"
+lectura: "6 min"
+tipo: ficha-componente
+descripcion: "Disección Guillamet del componente de acción primaria. Tokens consumidos, técnicas de governance aplicadas, estado físico actual, comportamientos soportados, genealogía desde HTML puro hasta slot agéntico, y variants propuestas que nunca entraron en el sistema."
+canonical: /bullipedia/componentes/button-primary
+---
+
+import Fotografia from "../../../components/ficha/Fotografia.astro";
+import Seccion from "../../../components/ficha/Seccion.astro";
+import TokenConsumido from "../../../components/ficha/TokenConsumido.astro";
+import Tecnica from "../../../components/ficha/Tecnica.astro";
+import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
+import Descarte from "../../../components/ficha/Descarte.astro";
+import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
+import ButtonPreview from "../../../components/preview/ButtonPreview.astro";
+
+<p class="ficha-entradilla">
+  El componente con más tráfico del sistema. Único encargado de comunicar
+  la acción principal de una pantalla. Existe desde 2019 como `<button>`
+  HTML estilizado, y desde noviembre de 2025 está expuesto vía MCP a
+  agentes externos bajo policy restrictiva. Esta ficha documenta su
+  estado en mayo de 2026, sus tokens canónicos, sus contratos, y las
+  cinco variants que el sistema descartó por el camino.
+</p>
+
+<Fotografia>
+  <ButtonPreview
+    variant="primary"
+    label="Continuar"
+    size="md"
+    fondo="crema-profundo"
+    encuadre="guillamet"
+  />
+  <figcaption class="ficha-pie-foto">
+    Nº 0247 · Button · variant=primary · size=md · Estado al 2026-05 ·
+    Render canónico sobre crema profundo #E8DFCF, sin sombra, sin hover.
+    El estado visible es siempre el de reposo, como el Guillamet pedía
+    para los platos de El Bulli: la pieza en su forma platónica, antes
+    de que la interacción la modifique.
+  </figcaption>
+</Fotografia>
+
+## Tokens consumidos
+
+El Button primary depende de nueve tokens. Seis son referencias semánticas; tres son tokens de componente derivados. Ningún valor literal vive dentro del componente: todo está aliasado. Esta es la condición mínima para que un agente pueda mutar el componente sin tocar su código.
+
+<Seccion titulo="Semánticos" modo="tokens">
+  <TokenConsumido
+    ref="color.action.primary.bg"
+    valor="oklch(0.53 0.18 26)"
+    rol="Fondo en reposo"
+  />
+  <TokenConsumido
+    ref="color.action.primary.fg"
+    valor="oklch(0.97 0 0)"
+    rol="Texto sobre fondo primario, contraste AAA verificado"
+  />
+  <TokenConsumido
+    ref="color.action.primary.border"
+    valor="transparent"
+    rol="Sin borde visible por diseño. Existe como token para modo high-contrast"
+  />
+  <TokenConsumido
+    ref="space.action.x"
+    valor="1rem"
+    rol="Padding horizontal, escala tipográfica Utopia"
+  />
+  <TokenConsumido
+    ref="space.action.y"
+    valor="0.625rem"
+    rol="Padding vertical"
+  />
+  <TokenConsumido
+    ref="radius.md"
+    valor="0.5rem"
+    rol="Curvatura, token primitivo único para toda la familia Inputs"
+  />
+</Seccion>
+
+<Seccion titulo="Componente" modo="tokens">
+  <TokenConsumido
+    ref="button.primary.bg.hover"
+    valor="derive(color.action.primary.bg, lightness-5%)"
+    rol="Derivado en runtime vía función oklch()"
+  />
+  <TokenConsumido
+    ref="button.primary.focus.ring"
+    valor="oklch(0.72 0.15 26 / 0.4)"
+    rol="Halo de focus, 4px, visible en todos los modos"
+  />
+  <TokenConsumido
+    ref="button.primary.motion.press"
+    valor="{ scale: 0.98, duration: 120ms, easing: cubic-bezier(0.2, 0, 0.38, 1) }"
+    rol="Única animación permitida. Se desactiva con prefers-reduced-motion"
+  />
+</Seccion>
+
+## Técnicas de governance aplicadas
+
+Cuatro técnicas activas sobre este componente en mayo de 2026. Todas viven en CI y en el repo público `operario-ui`. Su salida (éxitos y fallos) es material didáctico: cada rechazo del sistema explica por qué rechaza.
+
+<Seccion titulo="Técnicas activas" modo="tecnicas">
+  <Tecnica
+    nombre="Contract test"
+    herramienta="Storybook Interactions + Zod"
+    cobertura="14 estados"
+    detalle="Cubre reposo, hover, focus-visible, focus-within, active, disabled, loading (con spinner), loading-done, error, success, rtl, long-label, short-label, icon-only. Rechaza combinaciones imposibles: disabled+loading, icon-only sin aria-label."
+  />
+  <Tecnica
+    nombre="Visual regression"
+    herramienta="Chromatic TurboSnap"
+    cobertura="Light + dark · 3 viewports"
+    detalle="Baseline revisado cada release. TurboSnap evita re-snapshots de archivos no tocados. Fallos bloquean el merge."
+  />
+  <Tecnica
+    nombre="Policy as code"
+    herramienta="OPA + Rego (WASM)"
+    cobertura="4 policies activas"
+    detalle="(1) Agente tier-2 puede cambiar variant y size, no tokens. (2) Dos Button primary en el mismo ViewportSegment generan warning. (3) variant=destructive requiere ConfirmModal adyacente en el árbol. (4) Botón en formulario exige type explícito."
+  />
+  <Tecnica
+    nombre="Telemetría OTLP"
+    herramienta="OpenTelemetry → Grafana"
+    cobertura="847.000 renders/mes"
+    detalle="De esos renders, el 12% proviene de composiciones generadas por agente (tier-1 y tier-2). Dato desde 2026-02, cuando el MCP se abrió parcialmente. La telemetría distingue human_render vs agent_render vía atributo explícito en el componente."
+  />
+</Seccion>
+
+## Estado físico
+
+**Agentic-consumable** desde noviembre de 2025.
+
+Es el cuarto de los cinco estados del ciclo de vida documentados en la Bullipedia. El Button primary atravesó los anteriores en este orden: diseñado en Figma (2019), tokenizado en JSON (2021), implementado en React (2022), governable (contract tests y visual regression, 2024), agentic-consumable (expuesto vía MCP con schema estricto, 2025-11).
+
+Para pasar al estado plástico o auto-generativo (la pieza del [Estado 3](/estados/estado-3)) el componente necesitaría además derivación de variants en runtime bajo policies, declaración visible de mutación, rollback automático si la variante generada falla auditoría de accesibilidad. Ese salto está planificado para 2026-Q4.
+
+## Texturas soportadas
+
+`hover`, `focus-visible`, `active`, `disabled`, `loading`, `reactive-to-context`, `reactive-to-modality`, `agent-aware`.
+
+La última, `agent-aware`, es la que distingue al [Estado 2](/estados/estado-2). Cuando el componente detecta que su render proviene de una composición generada por agente, emite un atributo `data-origin="agent"` consumido por la telemetría. No cambia el aspecto visual: la detección es para medición, no para marcar al lector.
+
+## Genealogía
+
+<Seccion titulo="Árbol de evolución" modo="genealogia">
+  <GenealogiaNodo
+    año="2019"
+    etapa="HTML estilizado"
+    descripcion="Clase CSS .btn-primary sobre <button>. Sin componente. Valores en LESS."
+    consumidor="Humano diseñador en Figma + humano desarrollador"
+  />
+  <GenealogiaNodo
+    año="2021"
+    etapa="Componente React + tokens JSON"
+    descripcion="Primera versión como <Button variant='primary'>. Tokens extraídos a JSON. Sin DTCG; convención interna."
+    consumidor="Equipo de producto, cuatro productos distintos"
+  />
+  <GenealogiaNodo
+    año="2022"
+    etapa="Button v2 · variantes y ripple"
+    descripcion="Se añaden variants: primary, secondary, destructive, ghost, outline. Se añade una animación de ripple que será retirada en 2024 por accesibilidad."
+    consumidor="Doce productos. Primera documentación pública"
+  />
+  <GenealogiaNodo
+    año="2024"
+    etapa="Button governable"
+    descripcion="Contract tests con Zod. Visual regression con Chromatic. Ripple retirado por incompatibilidad con prefers-reduced-motion. Tokens migrados a DTCG 2024.05."
+    consumidor="Veintinueve productos. Primera auditoría WCAG AAA"
+  />
+  <GenealogiaNodo
+    año="2025-11"
+    etapa="Button.AI · slot agéntico"
+    descripcion="DTCG 2025.10 con $extensions.policy. Expuesto vía MCP con schema estricto. Primera policy OPA: tier-2 no puede mutar primitivos."
+    consumidor="Humano + agente tier-1 + agente tier-2"
+  />
+  <GenealogiaNodo
+    año="2026-Q4"
+    etapa="Button plástico"
+    descripcion="Derivación de size y density en runtime bajo context (viewport × pointer × reducedMotion × saveData). Declaración visible de mutación. Fallback a estado canónico si OPA rechaza."
+    consumidor="Estado 3 · cualquier cliente MCP · agente lector del sitio"
+    estado="planificado"
+  />
+</Seccion>
+
+## Notas del editor
+
+<NotaMarginal>
+  Primer componente que pasamos por OPA en noviembre de 2025. El mes
+  siguiente detectamos que Claude Sonnet 4.5 inventaba
+  `variant="destructive"` cuando le pedíamos botones de eliminar, aunque
+  nuestro sistema solo tenía `primary`, `secondary` y `ghost`. El agente
+  había aprendido el patrón de otros sistemas públicos. Forzamos schema
+  strict: variants enumeradas, cerradas, validadas en cliente y en
+  servidor. La alucinación desapareció. No fue culpa del modelo; fue
+  culpa de un contrato demasiado abierto.
+</NotaMarginal>
+
+<NotaMarginal>
+  El padding y el radius se decidieron en 2022 por votación del equipo.
+  En 2024, revisando la ficha para este corpus, descubrimos que los
+  valores originales no tenían justificación documentada. Los
+  re-justificamos a posteriori con medición de hit-target mínimo
+  (44×44 WCAG) y escala Utopia. Es el tipo de reconstrucción forense
+  que el método SAPIENS vuelve rutinaria: si no sabes por qué algo está
+  así, documenta la reconstrucción como si fuera el descubrimiento.
+</NotaMarginal>
+
+<NotaMarginal>
+  La desaparición del ripple en 2024 fue impopular durante dos meses.
+  Hubo un issue interno con treinta y un comentarios pidiendo su vuelta.
+  La decisión se sostuvo porque la telemetría mostró que el 4,2% del
+  tráfico venía con `prefers-reduced-motion: reduce` y el ripple no
+  respetaba esa preferencia. Dato frío contra costumbre caliente.
+</NotaMarginal>
+
+## Descartes catalogados
+
+Tres variants fueron propuestas, prototipadas y finalmente rechazadas. Siguiendo el principio de Adrià de que el catálogo incluye también los platos que no llegaron a carta, aquí están documentadas.
+
+<Seccion titulo="Variants rechazadas" modo="descartes">
+  <Descarte
+    nombre="variant='ghost-pressed'"
+    año="2022"
+    motivo="Solapamiento semántico con variant='ghost' más pseudo-clase :active. El agente no podía distinguir el estado del componente del propio componente. Se retiró antes de producción."
+  />
+  <Descarte
+    nombre="variant='dual-action'"
+    año="2023"
+    motivo="Botón con acción primaria y secundaria simultáneas (un split button). Rompía el principio rector de la familia: un Button comunica una acción, no dos. Se movió a un componente aparte: <ButtonGroup variant='split'>."
+  />
+  <Descarte
+    nombre="variant='destructive-outline'"
+    año="2024"
+    motivo="La combinación de alerta (destructive) con ligereza visual (outline) generaba falsos negativos en contraste: los usuarios no percibían la gravedad de la acción. A11y audit lo rechazó. Se mantuvo variant='destructive' sólida."
+  />
+  <Descarte
+    nombre="size='xl'"
+    año="2025"
+    motivo="Un size extra-grande para pantallas de coche y visionOS. Terminó convertido en un componente distinto, <ActionTarget size='reachable'>, con lógica propia de hit-target adaptativo según pointer type. Un Button no debe intentar ser todos los botones."
+  />
+  <Descarte
+    nombre="variant='agentic-only'"
+    año="2026"
+    motivo="Propuesta de una variant visible únicamente cuando la telemetría detectara que el render venía de un agente. Rechazada por el principio deontológico: el componente no cambia su presencia según quién lo lea. La detección agent-aware es para medición, no para distinción visual."
+  />
+</Seccion>
+
+## Referencias cruzadas
+
+Este Button consume y es consumido por otros puntos del corpus:
+
+- Técnica aplicada: [Nº 007 · RAG con chunking coherente](/bullipedia/tecnicas/rag-chunking-coherente). Uno de los contratos documentados.
+- Caso análogo: [Nº 030 · Rescate de un negocio de contenido](/casos/rescate-leader-summaries). Mismo patrón en otro dominio.
+- Glosario: [Nº 032 · Soberanía del dato y memoria externa](/glosario/soberania-dato-memoria-externa).
+- Estado al que pertenece principalmente: [Estado 2 · Agéntico](/estados/estado-2).
+
+## Ficha metadata
+
+- **Editor**. Joan Arbó.
+- **Revisión editorial**. Pendiente.
+- **Licencia**. CC BY-NC-SA 4.0 para el texto y los diagramas. MIT para el código del repo enlazado.
+- **Próxima revisión prevista**. 2026-09, al cerrar la transición a estado plástico planificada para Q4.
+- **Cambios desde última revisión**. Primera publicación de la ficha. Antes de esta, el componente estaba documentado solo en Storybook interno.

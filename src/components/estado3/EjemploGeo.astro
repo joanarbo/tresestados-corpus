@@ -1,0 +1,88 @@
+---
+/*
+ * EjemploGeo · substituye el texto del span segun la zona horaria local
+ * resuelta via Intl.DateTimeFormat. Sin cookies, sin tracking externo.
+ *
+ * Props: regiones nombradas (ES, UK, DE, US, LATAM) + fallback.
+ * El fallback se renderiza server-side y se queda intacto si localStorage
+ * mutacion-geo = off.
+ */
+
+interface Props {
+  ES?: string[];
+  UK?: string[];
+  DE?: string[];
+  US?: string[];
+  LATAM?: string[];
+  fallback: string[];
+}
+
+const { ES = [], UK = [], DE = [], US = [], LATAM = [], fallback } = Astro.props;
+---
+
+<span
+  class="ejemplo-geo"
+  data-es={JSON.stringify(ES)}
+  data-uk={JSON.stringify(UK)}
+  data-de={JSON.stringify(DE)}
+  data-us={JSON.stringify(US)}
+  data-latam={JSON.stringify(LATAM)}
+  data-fallback={JSON.stringify(fallback)}
+>
+  {fallback.join(", ")}
+</span>
+
+<script>
+  try {
+    if (localStorage.getItem("mutacion-geo") !== "off") {
+      const tz =
+        (Intl.DateTimeFormat().resolvedOptions() as any).timeZone || "";
+      let region: string = "fallback";
+      if (tz.includes("Madrid")) region = "es";
+      else if (tz.includes("London")) region = "uk";
+      else if (tz.includes("Berlin")) region = "de";
+      else if (tz.includes("America/")) {
+        if (
+          tz.includes("Mexico") ||
+          tz.includes("Bogota") ||
+          tz.includes("Lima") ||
+          tz.includes("Buenos_Aires") ||
+          tz.includes("Caracas") ||
+          tz.includes("Santiago")
+        ) {
+          region = "latam";
+        } else {
+          region = "us";
+        }
+      }
+      document.querySelectorAll<HTMLElement>(".ejemplo-geo").forEach((el) => {
+        const key = region === "fallback" ? "fallback" : region;
+        const raw = el.dataset[key as any];
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) {
+              el.textContent = parsed.join(", ");
+              el.dataset.geoActive = region;
+            }
+          } catch (e) {}
+        }
+      });
+      if (region !== "fallback") {
+        (window as any).__mutacion_geo = region;
+        (window as any).__mutaciones =
+          ((window as any).__mutaciones || 0) + 1;
+      }
+    }
+  } catch (e) {
+    /* fallback siempre visible */
+  }
+</script>
+
+<style>
+  .ejemplo-geo {
+    font-family: var(--font-serif);
+    color: var(--text-primary);
+    font-style: italic;
+  }
+</style>

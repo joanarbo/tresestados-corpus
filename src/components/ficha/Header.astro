@@ -1,0 +1,96 @@
+---
+/*
+ * FichaHeader · barra superior de una ficha Bullipedia.
+ * Muestra el numero de catalogo 4-digit, la familia, creacion y
+ * ultima revision. Presentacion tipografica: sans-caps tracked.
+ */
+
+import Icon from "../Icon.astro";
+
+interface Props {
+  numero: string;
+  familia: string;
+  creacion?: string;
+  ultimaRevision?: string;
+}
+
+const { numero, familia, creacion, ultimaRevision } = Astro.props;
+---
+
+<header class="ficha-header" aria-label="Ficha de catalogo">
+  <div class="ficha-header__num">
+    <Icon name="ficha" size={12} />
+    <span class="ficha-header__rune" aria-hidden="true">№</span>
+    <span class="ficha-header__catnum">{numero}</span>
+  </div>
+  <span class="ficha-header__sep" aria-hidden="true">·</span>
+  <span class="ficha-header__familia">{familia}</span>
+  {
+    creacion && (
+      <>
+        <span class="ficha-header__sep" aria-hidden="true">·</span>
+        <span class="ficha-header__meta">Creacion <time>{creacion}</time></span>
+      </>
+    )
+  }
+  {
+    ultimaRevision && (
+      <>
+        <span class="ficha-header__sep" aria-hidden="true">·</span>
+        <span class="ficha-header__meta">Revision <time>{ultimaRevision}</time></span>
+      </>
+    )
+  }
+</header>
+
+<style>
+  .ficha-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-5);
+    border-top: 1px solid var(--border-rule);
+    border-bottom: 1px solid var(--border-rule);
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1;
+  }
+
+  .ficha-header__num {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    color: var(--text-accent);
+  }
+
+  .ficha-header__rune {
+    color: var(--text-accent);
+  }
+
+  .ficha-header__catnum {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
+  }
+
+  .ficha-header__sep {
+    color: var(--text-muted);
+    opacity: 0.55;
+  }
+
+  .ficha-header__familia {
+    color: var(--text-primary);
+  }
+
+  .ficha-header__meta time {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    color: var(--text-primary);
+  }
+</style>

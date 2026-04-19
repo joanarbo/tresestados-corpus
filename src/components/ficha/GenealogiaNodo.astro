@@ -1,0 +1,145 @@
+---
+/*
+ * GenealogiaNodo · nodo del arbol de evolucion de una pieza.
+ * Campos: año, etapa, descripcion, consumidor. Prop estado="planificado"
+ * atenua la presentacion.
+ */
+
+interface Props {
+  año?: string;
+  year?: string;
+  etapa: string;
+  descripcion: string;
+  consumidor?: string;
+  estado?: "publicado" | "planificado";
+}
+
+const {
+  año,
+  year,
+  etapa,
+  descripcion,
+  consumidor,
+  estado = "publicado",
+} = Astro.props;
+const when = año ?? year;
+---
+
+<article class:list={["genealogia-nodo", `genealogia-nodo--${estado}`]}>
+  <div class="genealogia-nodo__dot" aria-hidden="true"></div>
+  <div class="genealogia-nodo__cuerpo">
+    <header class="genealogia-nodo__head">
+      <time class="genealogia-nodo__year">{when}</time>
+      <h4 class="genealogia-nodo__etapa">{etapa}</h4>
+      {
+        estado === "planificado" && (
+          <span class="genealogia-nodo__badge">planificado</span>
+        )
+      }
+    </header>
+    <p class="genealogia-nodo__desc">{descripcion}</p>
+    {
+      consumidor && (
+        <p class="genealogia-nodo__consumidor">
+          <span class="genealogia-nodo__label">Consumidor</span>
+          {consumidor}
+        </p>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .genealogia-nodo {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+  }
+
+  .genealogia-nodo:not(:last-child) {
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .genealogia-nodo__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-accent);
+    margin-top: 0.5em;
+    margin-left: calc(var(--space-4) * -1 - 4px);
+    flex-shrink: 0;
+  }
+
+  .genealogia-nodo--planificado .genealogia-nodo__dot {
+    background: transparent;
+    border: 1px solid var(--accent-rule);
+  }
+
+  .genealogia-nodo__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-2);
+  }
+
+  .genealogia-nodo__year {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    font-size: var(--step--2);
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    min-width: 6em;
+  }
+
+  .genealogia-nodo__etapa {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    font-weight: 500;
+    margin: 0;
+    color: var(--text-primary);
+    line-height: var(--lh-tight);
+  }
+
+  .genealogia-nodo--planificado .genealogia-nodo__etapa {
+    color: var(--text-muted);
+  }
+
+  .genealogia-nodo__badge {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    border: 1px solid var(--accent-rule);
+    padding: 0.15em 0.5em;
+  }
+
+  .genealogia-nodo__desc {
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-2);
+  }
+
+  .genealogia-nodo--planificado .genealogia-nodo__desc {
+    color: var(--text-muted);
+  }
+
+  .genealogia-nodo__consumidor {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .genealogia-nodo__label {
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    margin-right: 0.5em;
+    color: var(--text-accent);
+  }
+</style>

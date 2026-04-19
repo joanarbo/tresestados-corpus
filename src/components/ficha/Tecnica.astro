@@ -1,0 +1,101 @@
+---
+/*
+ * Tecnica · card compacta de una tecnica de governance aplicada a una
+ * pieza del sistema. Campos: nombre, herramienta, cobertura, detalle.
+ */
+
+interface Props {
+  nombre: string;
+  herramienta: string;
+  cobertura: string;
+  detalle: string;
+}
+
+const { nombre, herramienta, cobertura, detalle } = Astro.props;
+---
+
+<article class="tecnica">
+  <header class="tecnica__head">
+    <h4 class="tecnica__nombre">{nombre}</h4>
+    <dl class="tecnica__meta">
+      <div>
+        <dt>Herramienta</dt>
+        <dd>{herramienta}</dd>
+      </div>
+      <div>
+        <dt>Cobertura</dt>
+        <dd>{cobertura}</dd>
+      </div>
+    </dl>
+  </header>
+  <p class="tecnica__detalle">{detalle}</p>
+</article>
+
+<style>
+  .tecnica {
+    padding: var(--space-4);
+    border: 1px solid var(--border-rule);
+    background: color-mix(in oklch, var(--surface-paper) 35%, transparent);
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .tecnica__head {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  @media (min-width: 45rem) {
+    .tecnica__head {
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+    }
+  }
+
+  .tecnica__nombre {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    margin: 0;
+    line-height: var(--lh-tight);
+  }
+
+  .tecnica__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    line-height: 1.3;
+  }
+
+  .tecnica__meta > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1em;
+  }
+
+  .tecnica__meta dt {
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .tecnica__meta dd {
+    margin: 0;
+    color: var(--text-primary);
+    font-feature-settings: "tnum", "lnum";
+  }
+
+  .tecnica__detalle {
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+    margin: 0;
+  }
+</style>

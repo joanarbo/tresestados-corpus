@@ -184,6 +184,64 @@ export const corpus: CorpusEntry[] = [
     date: "2026-Q3",
   },
 
+  // Bullipedia · Componentes (primera ficha)
+  {
+    cat: "0247",
+    title: "Button · variant=primary",
+    kind: "ficha",
+    status: "published",
+    phase: 2,
+    path: "/bullipedia/componentes/button-primary",
+    date: "2026-05",
+  },
+
+  // Estado 3 · demos deterministas (Fase 0 parcial)
+  {
+    cat: "016",
+    title: "Demo · Cromatismo temporal",
+    kind: "ficha",
+    status: "published",
+    phase: 0.6,
+    path: "/estados/estado-3#demo-cromatismo",
+    date: "2026-05",
+  },
+  {
+    cat: "017",
+    title: "Demo · Densidad editorial adaptativa",
+    kind: "ficha",
+    status: "published",
+    phase: 0.6,
+    path: "/estados/estado-3#demo-densidad",
+    date: "2026-05",
+  },
+  {
+    cat: "018",
+    title: "Demo · Ejemplo geográfico según zona horaria",
+    kind: "ficha",
+    status: "published",
+    phase: 0.6,
+    path: "/estados/estado-3#demo-geo",
+    date: "2026-05",
+  },
+  {
+    cat: "019",
+    title: "Demo · Camino de lectura con memoria local",
+    kind: "ficha",
+    status: "published",
+    phase: 0.6,
+    path: "/estados/estado-3#demo-camino",
+    date: "2026-05",
+  },
+  {
+    cat: "020",
+    title: "Demo · Contador de mutaciones declaradas",
+    kind: "ficha",
+    status: "published",
+    phase: 0.6,
+    path: "/estados/estado-3#demo-contador",
+    date: "2026-05",
+  },
+
   // Figures publicadas (dentro de ensayos)
   {
     cat: "047",

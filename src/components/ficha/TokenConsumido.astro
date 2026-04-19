@@ -1,0 +1,70 @@
+---
+/*
+ * TokenConsumido · row canonica de un token consumido por un componente.
+ * Tres campos: ref (alias DTCG), valor (literal o expresion derivada),
+ * rol (una linea de justificacion editorial).
+ */
+
+interface Props {
+  ref: string;
+  valor: string;
+  rol: string;
+}
+
+const { ref, valor, rol } = Astro.props;
+---
+
+<div class="tokc">
+  <code class="tokc__ref">{ref}</code>
+  <code class="tokc__valor">{valor}</code>
+  <p class="tokc__rol">{rol}</p>
+</div>
+
+<style>
+  .tokc {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border: 1px solid var(--border-rule);
+    background: color-mix(in oklch, var(--surface-paper) 35%, transparent);
+  }
+
+  @media (min-width: 50rem) {
+    .tokc {
+      grid-template-columns: minmax(14rem, 22rem) 1fr;
+      grid-template-rows: auto auto;
+      column-gap: var(--space-4);
+    }
+    .tokc__ref { grid-column: 1; grid-row: 1; }
+    .tokc__valor { grid-column: 1; grid-row: 2; color: var(--text-muted); }
+    .tokc__rol { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0; }
+  }
+
+  .tokc__ref {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--text-accent);
+    background: transparent;
+    padding: 0;
+    letter-spacing: 0;
+    word-break: break-all;
+  }
+
+  .tokc__valor {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    color: var(--text-muted);
+    background: transparent;
+    padding: 0;
+    word-break: break-word;
+  }
+
+  .tokc__rol {
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    color: var(--text-primary);
+    line-height: var(--lh-body);
+    margin: var(--space-1) 0 0;
+  }
+</style>

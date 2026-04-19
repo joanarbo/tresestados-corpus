@@ -1,0 +1,110 @@
+---
+/*
+ * Densidad · detecta velocidad de lectura via scroll + tiempo en pantalla.
+ * Si el lector es reposado (>20s sin scroll), muestra citas marginales
+ * pre-escritas. Si es rapido (>2000px en 10s), muestra TL;DR.
+ *
+ * Las citas y los TL;DR estan escritos a mano en el MDX. La mutacion
+ * es que se muestra, no que se genera.
+ *
+ * Inputs: scroll events, time on page.
+ * Outputs: body.reader-slow | body.reader-fast,
+ * window.__mutacion_densidad.
+ */
+---
+
+<script>
+  (function () {
+    try {
+      if (localStorage.getItem("mutacion-densidad") === "off") {
+        document.documentElement.dataset.mutacionDensidad = "desactivada";
+        return;
+      }
+    } catch (e) {}
+
+    let scrolled = 0;
+    let last = window.scrollY;
+    const start = Date.now();
+    let decided = false;
+
+    function decidir() {
+      if (decided) return;
+      const elapsed = (Date.now() - start) / 1000;
+      if (elapsed > 10 && scrolled > 2000) {
+        document.body.classList.add("reader-fast");
+        (window as any).__mutacion_densidad = "rapida";
+        (window as any).__mutaciones = ((window as any).__mutaciones || 0) + 1;
+        decided = true;
+      } else if (elapsed > 20 && scrolled < 400) {
+        document.body.classList.add("reader-slow");
+        (window as any).__mutacion_densidad = "reposada";
+        (window as any).__mutaciones = ((window as any).__mutaciones || 0) + 1;
+        decided = true;
+      }
+      if (decided) {
+        window.removeEventListener("scroll", onScroll);
+      }
+    }
+
+    function onScroll() {
+      scrolled += Math.abs(window.scrollY - last);
+      last = window.scrollY;
+      decidir();
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const tick = setInterval(() => {
+      decidir();
+      if (decided) clearInterval(tick);
+    }, 1000);
+  })();
+</script>
+
+<style is:global>
+  .notas-al-margen,
+  .tldr {
+    display: none;
+  }
+
+  body.reader-slow .notas-al-margen {
+    display: block;
+  }
+
+  body.reader-fast .tldr {
+    display: block;
+  }
+
+  .notas-al-margen {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    padding: var(--space-2) 0 var(--space-2) var(--space-3);
+    border-left: 1px solid var(--accent-rule);
+    margin: var(--space-3) 0;
+    max-width: 46ch;
+  }
+
+  .tldr {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    color: var(--text-primary);
+    background: color-mix(in oklch, var(--text-accent) 4%, transparent);
+    padding: var(--space-2) var(--space-3);
+    border-left: 2px solid var(--text-accent);
+    margin: var(--space-3) 0;
+    max-width: 46ch;
+    letter-spacing: 0.01em;
+  }
+
+  .tldr::before {
+    content: "TL;DR";
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin-right: 0.6em;
+  }
+</style>

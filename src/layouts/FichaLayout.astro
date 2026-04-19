@@ -1,0 +1,247 @@
+---
+/*
+ * FichaLayout · layout especifico para fichas de Bullipedia (componentes,
+ * tokens, tecnicas, genealogia). Reutiliza BaseLayout y aplica:
+ * - FichaHeader automatico desde frontmatter.
+ * - H1 display serif + entradilla italic especifica (.ficha-entradilla).
+ * - Cuerpo sin medida estrecha (las fichas se benefician de un ancho
+ *   intermedio porque llevan tablas, cards y codigo).
+ */
+
+import BaseLayout from "./BaseLayout.astro";
+import FichaHeader from "../components/ficha/Header.astro";
+
+interface FichaFrontmatter {
+  titulo: string;
+  title?: string;
+  description?: string;
+  numero: string;
+  familia: string;
+  estado_fisico?: string;
+  creacion?: string;
+  ultima_revision?: string;
+  publicado: string;
+  lectura: string;
+  tipo: string;
+  descripcion: string;
+  canonical?: string;
+}
+
+interface Props extends Partial<FichaFrontmatter> {
+  frontmatter?: FichaFrontmatter;
+}
+
+const fm = (Astro.props.frontmatter ?? {}) as Partial<FichaFrontmatter>;
+const titulo = Astro.props.titulo ?? fm.titulo ?? "";
+const numero = Astro.props.numero ?? fm.numero ?? "";
+const familia = Astro.props.familia ?? fm.familia ?? "";
+const creacion = Astro.props.creacion ?? fm.creacion;
+const ultimaRevision = Astro.props.ultima_revision ?? fm.ultima_revision;
+const descripcion = Astro.props.descripcion ?? fm.descripcion ?? "";
+const publicado = Astro.props.publicado ?? fm.publicado;
+const lectura = Astro.props.lectura ?? fm.lectura;
+const canonical = Astro.props.canonical ?? fm.canonical;
+---
+
+<BaseLayout
+  title={titulo}
+  description={descripcion}
+  pathname={canonical}
+  type="article"
+>
+  <article class="ficha">
+    <div class="ficha__scroll">
+      <FichaHeader
+        numero={numero}
+        familia={familia}
+        creacion={creacion}
+        ultimaRevision={ultimaRevision}
+      />
+
+      <h1 class="ficha__titulo">{titulo}</h1>
+
+      <dl class="ficha__meta mono">
+        {
+          publicado && (
+            <div>
+              <dt>Publicado</dt>
+              <dd><time>{publicado}</time></dd>
+            </div>
+          )
+        }
+        {
+          lectura && (
+            <div>
+              <dt>Lectura</dt>
+              <dd>{lectura}</dd>
+            </div>
+          )
+        }
+      </dl>
+
+      <div class="ficha__body">
+        <slot />
+      </div>
+
+      <div class="essay__coda" aria-hidden="true">
+        <span class="essay__fleuron">⁕</span>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .ficha {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .ficha__scroll {
+    max-width: var(--measure-wide);
+    margin-inline: auto;
+    padding-inline: var(--space-5);
+  }
+
+  .ficha__titulo {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--step-5);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    margin: var(--space-4) 0 var(--space-3);
+    text-wrap: balance;
+  }
+
+  .ficha__meta {
+    display: flex;
+    gap: var(--space-5);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    color: var(--text-muted);
+    margin: 0 0 var(--space-6);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .ficha__meta dt {
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    font-size: calc(var(--step--2) * 0.95);
+    margin-bottom: 0.15em;
+  }
+
+  .ficha__meta dd {
+    margin: 0;
+    color: var(--text-primary);
+    font-feature-settings: "tnum", "lnum";
+  }
+
+  .ficha-entradilla {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.05rem, 1.3vw, 1.375rem);
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 36em;
+    margin: var(--space-5) 0 var(--space-7);
+    border-left: 2px solid var(--text-accent);
+    padding-left: var(--space-4);
+  }
+
+  .ficha-pie-foto {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.02em;
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 32em;
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-rule);
+    text-align: left;
+  }
+
+  .ficha__body {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    line-height: var(--lh-editorial);
+    color: var(--text-primary);
+  }
+
+  .ficha__body h2 {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    margin: var(--space-7) 0 var(--space-3);
+    line-height: var(--lh-heading);
+  }
+
+  .ficha__body h3 {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    margin: var(--space-5) 0 var(--space-2);
+  }
+
+  .ficha__body p {
+    margin: 0 0 var(--space-4);
+    max-width: 58ch;
+  }
+
+  .ficha__body ul,
+  .ficha__body ol {
+    max-width: 58ch;
+    padding-left: var(--space-5);
+    margin: 0 0 var(--space-4);
+  }
+
+  .ficha__body li {
+    margin-bottom: var(--space-2);
+  }
+
+  .ficha__body table {
+    width: 100%;
+    max-width: var(--measure-prose);
+    border-collapse: collapse;
+    margin: var(--space-4) 0 var(--space-5);
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+  }
+
+  .ficha__body th,
+  .ficha__body td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border-rule);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .ficha__body th {
+    font-weight: 500;
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    font-size: var(--step--2);
+    color: var(--text-accent);
+  }
+
+  .ficha__body pre {
+    background: color-mix(in oklch, var(--surface-paper) 35%, transparent);
+    border: 1px solid var(--border-rule);
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    font-size: var(--step--2);
+    line-height: 1.55;
+    margin: var(--space-4) 0;
+  }
+
+  .ficha__body code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    color: var(--text-accent);
+  }
+</style>

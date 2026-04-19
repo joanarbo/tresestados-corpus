@@ -1,0 +1,299 @@
+---
+/*
+ * ContadorMutaciones · widget sticky bajo el header que lee
+ * window.__mutaciones despues del primer paint y muestra el count
+ * con panel plegable que enumera cada mutacion activa y permite
+ * desactivarla persistente.
+ *
+ * Depende de las 4 demos que escriben window.__mutacion_<tipo>.
+ */
+
+import Icon from "../Icon.astro";
+---
+
+<div class="contador" data-collapsed="true">
+  <button
+    type="button"
+    class="contador__chip"
+    aria-expanded="false"
+    aria-controls="contador-panel"
+  >
+    <Icon name="pendiente" size={12} />
+    <span class="contador__num" data-count>—</span>
+    <span class="contador__label">mutaciones activas</span>
+  </button>
+  <section id="contador-panel" class="contador__panel" hidden>
+    <p class="contador__intro">
+      Cada mutación de esta página es una regla determinista publicada.
+      Ninguna consulta servidores externos; ninguna depende de un modelo.
+    </p>
+    <ul class="contador__list">
+      <li data-row="cromatismo" hidden>
+        <span class="contador__piece">Cromatismo temporal</span>
+        <em data-readout="cromatismo"></em>
+        <button type="button" data-disable-mutacion="cromatismo">desactivar</button>
+      </li>
+      <li data-row="densidad" hidden>
+        <span class="contador__piece">Densidad editorial</span>
+        <em data-readout="densidad"></em>
+        <button type="button" data-disable-mutacion="densidad">volver a base</button>
+      </li>
+      <li data-row="geo" hidden>
+        <span class="contador__piece">Ejemplos geográficos</span>
+        <em data-readout="geo"></em>
+        <button type="button" data-disable-mutacion="geo">ejemplos globales</button>
+      </li>
+      <li data-row="camino" hidden>
+        <span class="contador__piece">Camino de lectura</span>
+        <em data-readout="camino"></em>
+        <button type="button" data-disable-mutacion="camino">limpiar memoria</button>
+      </li>
+    </ul>
+    <p class="contador__nota">
+      Todas las mutaciones viven en tu navegador (localStorage). Este botón
+      las desactiva todas de una vez.
+    </p>
+    <button type="button" class="contador__off-all" data-disable-all>
+      Desactivar todas las mutaciones
+    </button>
+  </section>
+</div>
+
+<script>
+  (function () {
+    function readMutations() {
+      const w = window as any;
+      return {
+        cromatismo: w.__mutacion_cromatismo as string | undefined,
+        densidad: w.__mutacion_densidad as string | undefined,
+        geo: w.__mutacion_geo as string | undefined,
+        camino: w.__mutacion_camino as string | undefined,
+      };
+    }
+
+    function label(tipo: string, val: string | undefined): string {
+      if (!val) return "";
+      if (tipo === "cromatismo") {
+        const map: Record<string, string> = {
+          amanecer: "amanecer",
+          dia: "día",
+          atardecer: "atardecer",
+          noche: "noche",
+        };
+        return map[val] || val;
+      }
+      if (tipo === "densidad") return val === "rapida" ? "escaneo" : "reposada";
+      if (tipo === "geo") {
+        const map: Record<string, string> = {
+          es: "España",
+          uk: "Reino Unido",
+          de: "Alemania",
+          us: "Estados Unidos",
+          latam: "Latam",
+        };
+        return map[val] || val;
+      }
+      if (tipo === "camino") return "sugerencia activa";
+      return val;
+    }
+
+    function render() {
+      const state = readMutations();
+      let count = 0;
+      Object.keys(state).forEach((k) => {
+        const row = document.querySelector<HTMLElement>(`[data-row="${k}"]`);
+        const readout = document.querySelector<HTMLElement>(
+          `[data-readout="${k}"]`,
+        );
+        const val = (state as any)[k];
+        if (val && row && readout) {
+          row.hidden = false;
+          readout.textContent = label(k, val);
+          count += 1;
+        } else if (row) {
+          row.hidden = true;
+        }
+      });
+      const num = document.querySelector<HTMLElement>("[data-count]");
+      if (num) num.textContent = String(count);
+      const contador = document.querySelector<HTMLElement>(".contador");
+      if (contador) contador.dataset.empty = count === 0 ? "true" : "false";
+    }
+
+    const container = document.querySelector<HTMLElement>(".contador");
+    if (!container) return;
+    const chip = container.querySelector<HTMLButtonElement>(".contador__chip");
+    const panel = container.querySelector<HTMLElement>(".contador__panel");
+    if (!chip || !panel) return;
+
+    chip.addEventListener("click", () => {
+      const collapsed = container.dataset.collapsed !== "false";
+      container.dataset.collapsed = collapsed ? "false" : "true";
+      chip.setAttribute("aria-expanded", String(collapsed));
+      panel.hidden = !collapsed;
+    });
+
+    container.addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      const tipo = t.dataset?.disableMutacion;
+      if (tipo) {
+        try {
+          localStorage.setItem("mutacion-" + tipo, "off");
+        } catch (err) {}
+        location.reload();
+      }
+      if (t.dataset?.disableAll !== undefined) {
+        try {
+          ["cromatismo", "densidad", "geo", "camino"].forEach((k) =>
+            localStorage.setItem("mutacion-" + k, "off"),
+          );
+          localStorage.removeItem("camino-lectura");
+        } catch (err) {}
+        location.reload();
+      }
+    });
+
+    // Render after all inline scripts have run
+    setTimeout(render, 120);
+    setTimeout(render, 800);
+    setTimeout(render, 2500);
+    setTimeout(render, 12000);
+  })();
+</script>
+
+<style>
+  .contador {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in oklch, var(--surface-paper) 92%, transparent);
+    backdrop-filter: saturate(160%) blur(6px);
+    -webkit-backdrop-filter: saturate(160%) blur(6px);
+    border-bottom: 1px solid var(--border-rule);
+    font-family: var(--font-sans);
+  }
+
+  .contador__chip {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.6rem var(--space-5);
+    background: transparent;
+    border: 0;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .contador__num {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    color: var(--text-accent);
+    font-size: var(--step-0);
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .contador__label {
+    color: var(--text-muted);
+  }
+
+  .contador__panel {
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    border-top: 1px solid var(--border-rule);
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+  }
+
+  .contador__intro,
+  .contador__nota {
+    font-style: italic;
+    color: var(--text-muted);
+    margin: 0 0 var(--space-3);
+    max-width: 52ch;
+  }
+
+  .contador__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-width: 52ch;
+  }
+
+  .contador__list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5em;
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .contador__piece {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .contador__list em {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum";
+    font-size: var(--step--2);
+    font-style: normal;
+    color: var(--text-primary);
+  }
+
+  .contador__list button {
+    margin-left: auto;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .contador__off-all {
+    background: transparent;
+    border: 1px solid var(--border-rule);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    padding: var(--space-2) var(--space-3);
+    cursor: pointer;
+  }
+
+  .contador__off-all:hover,
+  .contador__off-all:focus-visible {
+    border-color: var(--text-accent);
+    color: var(--text-accent);
+  }
+
+  .contador[data-empty="true"] .contador__num {
+    color: var(--text-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contador {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      transition: none;
+    }
+  }
+</style>

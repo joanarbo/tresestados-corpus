@@ -1,0 +1,43 @@
+---
+/*
+ * FichaFotografia · contenedor de la fotografia Guillamet-style.
+ * Encuadre centrado sobre crema profundo, proporcion 4:3, caption
+ * en mono compacto debajo con hairline superior.
+ *
+ * Children: el preview del componente + opcional <figcaption>.
+ */
+---
+
+<figure class="ficha-foto">
+  <div class="ficha-foto__encuadre">
+    <slot />
+  </div>
+</figure>
+
+<style>
+  .ficha-foto {
+    margin: var(--space-7) 0;
+  }
+
+  .ficha-foto__encuadre {
+    background: #e8dfcf;
+    padding: clamp(2rem, 6vw, 4rem);
+    border: 1px solid color-mix(in oklch, #1a1713 10%, transparent);
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    color: #1a1713;
+  }
+
+  .ficha-foto :global(figcaption.ficha-pie-foto) {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.02em;
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 32em;
+    margin: var(--space-3) 0 0;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-rule);
+  }
+</style>
