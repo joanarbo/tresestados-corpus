@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Hito from "../components/Hito.astro";
 
 const description =
   "Manifiesto y corpus canónico sobre Los Tres Estados del Design System. Por Joan Arbó. Rigor documental como forma más alta de innovación.";
@@ -32,8 +31,8 @@ const description =
       <div class="hero__actions">
         <a href="/manifiesto" class="hero__cta">Leer el manifiesto</a>
         <span class="hero__cta-meta">dieciocho minutos de lectura</span>
-        <a href="/compendio/componentes/button-primary" class="hero__cta-alt"
-          >Ver una ficha del Compendio</a
+        <a href="/compendio" class="hero__cta-alt"
+          >Explorar el Compendio</a
         >
       </div>
     </div>
@@ -70,22 +69,44 @@ const description =
       </ol>
     </aside>
 
-    <footer class="hero__footnote">
-      <p class="mono">
-        <Hito date="May 2026" iso="2026-05-22">
-          lanzamiento del corpus en tresestados.design
-        </Hito>
+    <footer class="hero__triangulacion" aria-label="Triangulación editorial">
+      <p class="hero__triangulacion-label mono">
+        Tres sitios, tres funciones
       </p>
-      <p class="mono">
-        <Hito date="Otoño 2026" iso="2026-10-01">
-          primera cohorte del Instituto de Diseño Agéntico
-        </Hito>
-      </p>
-      <p class="mono">
-        <Hito date="2026 a 2027" iso="2026-11-01">
-          Compendio · fichas, tokens, técnicas, recetas
-        </Hito>
-      </p>
+      <ul class="hero__triangulacion-list">
+        <li>
+          <span class="hero__triangulacion-dominio mono">
+            tresestados<span aria-hidden="true">.design</span>
+          </span>
+          <span class="hero__triangulacion-rol serif">
+            el manifiesto y el <a href="/compendio">Compendio</a>.
+            Donde vive el método. <em>Estás aquí.</em>
+          </span>
+        </li>
+        <li>
+          <a
+            class="hero__triangulacion-dominio mono"
+            href="https://institutoagentico.com"
+            rel="external"
+          >institutoagentico<span aria-hidden="true">.com</span></a>
+          <span class="hero__triangulacion-rol serif">
+            el Instituto de Diseño Agéntico. Donde el método se practica
+            con otras manos en cohortes de ocho semanas, a partir del
+            otoño de 2026. Sitio separado.
+          </span>
+        </li>
+        <li>
+          <a
+            class="hero__triangulacion-dominio mono"
+            href="https://joanarbo.com"
+            rel="external"
+          >joanarbo<span aria-hidden="true">.com</span></a>
+          <span class="hero__triangulacion-rol serif">
+            la persona. Donde Joan Arbó firma sus charlas, sus
+            colaboraciones y su trayectoria. Primera persona.
+          </span>
+        </li>
+      </ul>
     </footer>
   </section>
 </BaseLayout>
@@ -293,17 +314,85 @@ const description =
     font-weight: 400;
   }
 
-  .hero__footnote {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-6);
-    padding-top: var(--space-5);
+  /* Triangulación · bloque que disambigua qué es cada sitio. Sustituye
+   * al antiguo footnote de hitos que mezclaba Compendio (aquí) con
+   * Instituto (otro dominio) sin marcar la diferencia. */
+  .hero__triangulacion {
+    padding-top: var(--space-6);
     border-top: 1px solid var(--border-rule);
   }
 
-  .hero__footnote p {
+  .hero__triangulacion-label {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin: 0 0 var(--space-4);
+  }
+
+  .hero__triangulacion-list {
+    list-style: none;
+    padding: 0;
     margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 60rem) {
+    .hero__triangulacion-list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+  }
+
+  .hero__triangulacion-list li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: var(--space-3);
+    border-left: 1px solid var(--accent-rule);
+  }
+
+  .hero__triangulacion-dominio {
+    font-family: var(--font-mono);
     font-size: var(--step--1);
+    letter-spacing: 0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
+    align-self: start;
+  }
+
+  a.hero__triangulacion-dominio {
+    border-bottom: 1px solid var(--border-rule);
+    padding-bottom: 0.1em;
+    transition: border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
+  }
+
+  a.hero__triangulacion-dominio:hover,
+  a.hero__triangulacion-dominio:focus-visible {
+    color: var(--text-accent);
+    border-color: var(--text-accent);
+  }
+
+  .hero__triangulacion-rol {
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    color: var(--text-muted);
+    max-width: 32ch;
+  }
+
+  .hero__triangulacion-rol a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--accent-rule);
+  }
+
+  .hero__triangulacion-rol em {
+    font-style: italic;
+    color: var(--text-accent);
   }
 
   @media (min-width: 960px) {
