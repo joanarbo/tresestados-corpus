@@ -28,6 +28,17 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   basta. Esta ficha documenta el contrato del Select en mayo de 2026.
 </p>
 
+## Decomposición Mendeléyev
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · color.neutral.200 · space.10 · space.8 · radius.sm · duration.140" rol="Primitivos compartidos con el resto de inputs. El Select no inventa." />
+  <TokenConsumido ref="02 · Producto elaborado" valor="color.surface.input.bg · color.surface.menu.bg · color.surface.menu.option-hover · space.menu.option.y · motion.menu.expand" rol="Semánticos: fondo del control, fondo del menú desplegado, hover de opción, padding de cada item, animación del expand." />
+  <TokenConsumido ref="03 · Técnica" valor="native-first policy · combobox WAI-ARIA 1.2 · Zod enum · Floating UI para posicionamiento" rol="Governance: si el listado ≤12 opciones usa <select> nativo; si supera, combobox custom con pattern completo (aria-expanded, aria-controls, aria-activedescendant)." />
+  <TokenConsumido ref="04 · Plato" valor="<Select options={enum} value={x} />" rol="Schema cerrado sobre enum. Un agente que proponga un value fuera del enum recibe rechazo OPA." />
+  <TokenConsumido ref="05 · Familia" valor="Inputs / Form fields · emparentado con Combobox editable y MultiSelect" rol="El Select single-value es el canon. Los parientes (Combobox editable, MultiSelect) se bifurcan con schema y governance propios." />
+  <TokenConsumido ref="06 · Textura" valor="reposo · hover · focus-visible · open · searchable · multi · loading · disabled · agent-aware" rol="open y searchable son las texturas que más varían; multi se activa solo en la variant MultiSelect." />
+</Seccion>
+
 ## Tokens consumidos
 
 <Seccion titulo="Semánticos" modo="tokens">
@@ -93,6 +104,39 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 ## Texturas soportadas
 
 `hover`, `focus-visible`, `disabled`, `loading` (durante carga asíncrona de opciones), `multi-select` (variant), `searchable` (variant), `agent-aware`. La textura `searchable` se activa automáticamente cuando el rango supera 12 opciones.
+
+## Composiciones prohibidas
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica nombre="value fuera del enum" herramienta="OPA · block level" cobertura="Schema del rango" detalle="Un agente no puede componer <Select value='beta-custom'> si beta-custom no está en options. La alternativa: ampliar el enum vía change request governance-firmado." />
+  <Tecnica nombre="Más de 12 opciones en <select> nativo" herramienta="OPA · warning" cobertura="Umbral de promoción" detalle="Se promueve a combobox custom con búsqueda. Warning en CI si la composición ignora la regla." />
+  <Tecnica nombre="Select con opciones vacías" herramienta="OPA · block level" cobertura="Schema mínimo" detalle="Un Select con 0 o 1 opción no tiene sentido semántico. Alternativa: texto estático, o Input readonly si el valor es informativo." />
+</Seccion>
+
+## Interoperabilidad
+
+- **Consumido por**: `FormRow`, `InlineFilters`, `Toolbar` (como selector de vista), `SettingsPanel`.
+- **Consume**: `Label`, `HelperText`, internamente `Option` (no exportable; es la unidad del enum).
+- **Con qué compone mal**: dentro de `Tooltip` (el menú del Select se abre dentro del tooltip, colisiona con el dismiss), y como hijo directo de `Modal` si el menú excede el viewport del modal.
+- **Sustituibles por**: `Radio` si hay ≤5 opciones y el usuario debe verlas todas; `Combobox editable` si el valor puede estar fuera del enum; `MultiSelect` si se aceptan varios.
+
+## Medición propuesta
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica nombre="select.open" herramienta="OTLP · Events" cobertura="Cada apertura del menú" detalle="Atributos: options count, searchable, origin. Detecta Selects con menú abierto varias veces sin selección (fricción)." />
+  <Tecnica nombre="select.search_used" herramienta="OTLP · Metrics" cobertura="Ratio de búsqueda dentro del combobox" detalle="Si el ratio supera 60%, el umbral de promoción a searchable podría bajarse de 12 a 8 opciones." />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido ref="Reordenación contextual" valor="options-order = derive(historial-local)" rol="Las opciones más usadas por el lector suben al principio, sin ocultar ninguna. El orden del enum canónico se mantiene como fuente; la presentación se reordena localmente." />
+  <TokenConsumido ref="Apertura del menú" valor="direction = derive(posición-viewport)" rol="Floating UI decide si abre hacia arriba o hacia abajo según espacio disponible. Agnóstico al lector." />
+  <TokenConsumido ref="Búsqueda activable" valor="searchable = derive(options.length × locale)" rol="El umbral 12 opciones baja en idiomas donde cada opción es más larga (alemán)." />
+  <TokenConsumido ref="Fijo por contract" valor="schema enum · aria-expanded · aria-activedescendant · Escape para cerrar" rol="Nunca mutan. El patrón WAI-ARIA combobox es inviolable." />
+</Seccion>
+
+Rollback automático si la reordenación propone ocultar una opción o si el searchable se desactiva cuando debería estar activo (más de 12 opciones visibles). El lector nunca pierde visibilidad del rango completo.
 
 ## Genealogía
 

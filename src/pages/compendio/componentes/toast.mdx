@@ -28,6 +28,17 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   documenta.
 </p>
 
+## Decomposición Mendeléyev
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido ref="01 · Producto no elaborado" valor="color.accent.green · color.red.500 · space.3 · space.4 · radius.md · duration.5000" rol="Primitivos. La duración 5000ms es el valor único del sistema para efímeros auto-cerrables." />
+  <TokenConsumido ref="02 · Producto elaborado" valor="color.toast.bg.success · color.toast.bg.danger · space.toast.padding · motion.toast.life · motion.toast.enter" rol="Semánticos. life y enter separados: la vida del Toast no se confunde con su entrada animada." />
+  <TokenConsumido ref="03 · Técnica" valor="aria-live polite/assertive · pause on hover y on focus · no acción crítica · limit 3 simultáneos" rol="Governance. La diferencia polite vs assertive depende de si es error crítico; el resto polite." />
+  <TokenConsumido ref="04 · Plato" valor="<Toast variant='success' message='...' duration={x} />" rol="Schema cerrado. Sin message, rechazo. duration solo override para Toasts con acción reversible." />
+  <TokenConsumido ref="05 · Familia" valor="Overlays · sibling de Modal, Banner, Tooltip" rol="Toast confirma sin interrumpir. Modal interrumpe. Banner persiste." />
+  <TokenConsumido ref="06 · Textura" valor="entering · visible · paused (hover/focus) · dismissing · agent-aware" rol="paused es la textura que cumple WCAG SC 2.2.1 Timing Adjustable." />
+</Seccion>
+
 ## Tokens consumidos
 
 <Seccion titulo="Semánticos" modo="tokens">
@@ -88,6 +99,41 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 ## Texturas soportadas
 
 `entering` (animación slide-up), `visible` (cuenta regresiva), `paused` (hover/focus activo), `dismissing` (animación slide-down). El cierre manual es opcional y nunca obligatorio para que el Toast desaparezca.
+
+## Composiciones prohibidas
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica nombre="Toast con acción crítica" herramienta="OPA · block level" cobertura="Separación Toast vs Modal" detalle="Si el CTA del Toast requiere respuesta para que el flujo siga, es Modal. El Toast admite solo acciones reversibles (Deshacer, Ver detalle)." />
+  <Tecnica nombre="Toast apilado > 3 simultáneos" herramienta="OPA · warning" cobertura="Límite cognitivo" detalle="La cuarta notificación se encola hasta que una de las tres visibles se cierre." />
+  <Tecnica nombre="Toast sin aria-live" herramienta="OPA · block level" cobertura="SC 4.1.3 Status Messages" detalle="Obligatorio. polite para éxito e info; assertive para error crítico." />
+  <Tecnica nombre="Toast con duration < 5s y CTA presente" herramienta="OPA · block level" cobertura="Tiempo de lectura" detalle="Si hay CTA reversible, duration mínimo 15s. Si no, el usuario no llega a decidir." />
+</Seccion>
+
+## Interoperabilidad
+
+- **Consumido por**: `ToastRegion` (singleton en la esquina bottom-right por defecto).
+- **Consume**: `Icon` (12×12, opcional), `Button` variant=link para el CTA reversible.
+- **Con qué compone mal**: simultáneo con Modal (el Modal dim oculta Toasts; se pausa la región hasta cerrar Modal), con Banner persistente del mismo tipo (redundante).
+- **Sustituibles por**: `Banner` si la información debe permanecer visible; `Modal` si requiere acción crítica; `Badge` si es solo estado pasivo.
+
+## Medición propuesta
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica nombre="toast.auto_dismiss" herramienta="OTLP · Events" cobertura="Cerrado por timeout" detalle="Atributos: variant, duration configurado, duration real (contando pauses). Ayuda a ajustar duration canónico." />
+  <Tecnica nombre="toast.action_taken" herramienta="OTLP · Metrics" cobertura="Click en CTA reversible" detalle="Ratio de CTAs accionadas vs ignoradas. CTAs con ratio <10% sugieren que el Toast no era la forma correcta." />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido ref="Duration" valor="duration = derive(cta-presente × user-pref)" rol="Toast con CTA reversible extiende a 15s. Sin CTA, 5s default. Si el usuario declara prefers-reduced-motion también implica tempo más pausado, se extiende a 8s sin CTA." />
+  <TokenConsumido ref="Animación de entrada" valor="motion = derive(prefers-reduced-motion)" rol="Con reduced-motion, aparición sin slide: solo fade-in opcional o aparición directa." />
+  <TokenConsumido ref="Posición" valor="region = derive(viewport × orientation)" rol="Mobile bottom-center; desktop bottom-right. En landscape mobile, top-center para no tapar hit-targets del teclado virtual." />
+  <TokenConsumido ref="Pause on hover/focus" valor="pause = siempre activa" rol="Fijo. El sistema nunca desactiva pause on hover, ni siquiera en touch (el long-press cuenta como hover)." />
+  <TokenConsumido ref="Fijo por contract" valor="aria-live semántica · límite 3 simultáneos · no acción crítica" rol="Contract inviolable." />
+</Seccion>
+
+Rollback si la mutación propone ocultar un CTA reversible por compacidad (el usuario perdería la oportunidad de deshacer) o si quita la pause on hover.
 
 ## Genealogía
 

@@ -28,6 +28,17 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   esa frontera y los tres descartes que la han probado.
 </p>
 
+## Decomposición Mendeléyev
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.300 · color.red.500 · space.6 · radius.full · duration.160" rol="Primitivos. radius.full para el track y el thumb; duration.160 para el slide." />
+  <TokenConsumido ref="02 · Producto elaborado" valor="color.toggle.track.off · color.toggle.track.on · color.toggle.thumb · motion.toggle.slide" rol="Semánticos del switch." />
+  <TokenConsumido ref="03 · Técnica" valor="OPA rechazo en acciones destructivas · aria-label dual · persistencia asíncrona con loading" rol="Governance: un Toggle nunca controla una acción irreversible. El schema cruza con el OpenAPI del producto." />
+  <TokenConsumido ref="04 · Plato" valor="<Toggle checked={x} onChange={fn} />" rol="Estado binario con aplicación inmediata. Sin submit implicado." />
+  <TokenConsumido ref="05 · Familia" valor="Inputs / Form fields · emparentado con Checkbox" rol="La frontera Toggle vs Checkbox es semántica, no visual: inmediato vs confirmado." />
+  <TokenConsumido ref="06 · Textura" valor="reposo · hover · focus-visible · disabled · loading · checked/unchecked · agent-aware" rol="loading durante la persistencia asíncrona del cambio." />
+</Seccion>
+
 ## Tokens consumidos
 
 <Seccion titulo="Semánticos" modo="tokens">
@@ -77,6 +88,38 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 ## Texturas soportadas
 
 `hover`, `focus-visible`, `disabled`, `loading` (durante la persistencia asíncrona del cambio), `agent-aware`.
+
+## Composiciones prohibidas
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica nombre="Toggle sobre endpoint destructive" herramienta="OPA · block level" cobertura="Cruce con OpenAPI del producto" detalle="Si el endpoint tiene metadato destructive=true, la policy rechaza el Toggle y exige ConfirmModal." />
+  <Tecnica nombre="Toggle sin aria-label on/off" herramienta="OPA · block level" cobertura="SC 4.1.2" detalle="El SR debe anunciar 'activado' y 'desactivado' explícitamente. Sin aria-label dual, se rechaza." />
+  <Tecnica nombre="Toggle anidado en form con submit" herramienta="OPA · warning" cobertura="Semántica confundida" detalle="Un Toggle dentro de form con submit button implica que el cambio no se aplica hasta submit. Rompe la esencia del Toggle. Alternativa: Checkbox." />
+</Seccion>
+
+## Interoperabilidad
+
+- **Consumido por**: `SettingsPanel`, `Toolbar`, `FormRow` (solo para preferencias, no para acciones).
+- **Consume**: `Label` obligatorio, opcionalmente `HelperText`.
+- **Con qué compone mal**: en checkout flows o formularios de confirmación (contradice la semántica inmediata).
+- **Sustituibles por**: `Checkbox` si necesita confirmación; `Radio` si el rango es on/off/auto (tres estados).
+
+## Medición propuesta
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica nombre="toggle.change" herramienta="OTLP · Events" cobertura="Cada cambio persistido" detalle="from, to, latencia de persistencia, ruta. Detecta Toggles con latencia alta (>600ms) candidatos a loading state explícito." />
+  <Tecnica nombre="toggle.regret" herramienta="OTLP · Metrics" cobertura="Doble cambio en <5s" detalle="Ratio de toggles que el usuario cambia y revierte rápido. Indica error de lectura de label." />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido ref="Animación del slide" valor="duration = derive(prefers-reduced-motion)" rol="Con reduced-motion, cambio instantáneo sin slide." />
+  <TokenConsumido ref="Tamaño" valor="size = derive(pointer × viewport)" rol="Touch amplía track a 28×52; desktop fine a 24×44." />
+  <TokenConsumido ref="Fijo por contract" valor="aria-label dual · exclusión destructive · schema binario" rol="Contract inviolable." />
+</Seccion>
+
+Rollback si la mutación propone aplicar Toggle a endpoint destructive por contexto: la policy no cede.
 
 ## Genealogía
 

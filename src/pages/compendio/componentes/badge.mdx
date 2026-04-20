@@ -28,6 +28,17 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   separan visualmente.
 </p>
 
+## Decomposición Mendeléyev
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.200 · color.accent.green · color.accent.amber · color.red.500 · space.2 · space.4 · radius.xs" rol="Primitivos. Los tres colores semánticos de severidad son los únicos accent adicionales al rojo que el sistema admite, solo dentro de Badge." />
+  <TokenConsumido ref="02 · Producto elaborado" valor="color.badge.bg.neutral · color.badge.bg.success · color.badge.bg.warning · color.badge.bg.danger · color.badge.bg.brand · space.badge.padding" rol="Enum cerrado sobre seis variants: neutral, info, success, warning, danger, brand." />
+  <TokenConsumido ref="03 · Técnica" valor="restricción semántica enum · regla texto+color (nunca solo color) · schema con label obligatorio" rol="Governance. La WCAG SC 1.4.1 Use of Color se enforcca por policy: sin label, Badge rechazado." />
+  <TokenConsumido ref="04 · Plato" valor="<Badge variant='success' label='Activo' />" rol="Schema con enum cerrado. Sin prop label, rechazo OPA." />
+  <TokenConsumido ref="05 · Familia" valor="Indicators · sibling de Tag (Chip interactivo), Tooltip, Toast" rol="Badge es pasivo; Tag es interactivo (dismissible); Tooltip y Toast son overlays efímeros." />
+  <TokenConsumido ref="06 · Textura" valor="default · with-icon · with-count · agent-aware" rol="Sin estados interactivos. Badge no se hover, no se focuse, no se pulsa." />
+</Seccion>
+
 ## Tokens consumidos
 
 <Seccion titulo="Semánticos" modo="tokens">
@@ -82,6 +93,37 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 ## Texturas soportadas
 
 `default`, `with-icon` (icono semántico al lado del texto), `with-count` (numérico, sin texto). Sin estados interactivos: el Badge no se hover, no se focuse, no se pulsa.
+
+## Composiciones prohibidas
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica nombre="Variant fuera del enum" herramienta="OPA · block level" cobertura="Seis valores válidos" detalle="neutral, info, success, warning, danger, brand. Cualquier otro (warning-soft, pro, trial) se rechaza. El agente aprende a reutilizar." />
+  <Tecnica nombre="Badge sin label textual" herramienta="OPA · block level" cobertura="SC 1.4.1 Use of Color" detalle="Emoji o icono solo no cuentan como label. Un Badge sin texto descriptivo accesible se rechaza." />
+  <Tecnica nombre="Badge con click handler" herramienta="OPA · block level" cobertura="Separación Badge vs Tag" detalle="Si necesita ser clickable, promoverlo a Tag. El Badge es indicador pasivo." />
+</Seccion>
+
+## Interoperabilidad
+
+- **Consumido por**: `Card`, `TableRow`, `NavItem` (indicador de nuevo/actualizado), `UserMenu`.
+- **Consume**: `Icon` (opcional, 12×12).
+- **Con qué compone mal**: como hijo directo de Button (confunde el hit-target), dentro de Modal title (se lee como ruido).
+- **Sustituibles por**: `Tag` si es dismissible; `Pill` es sinónimo no canónico y se rechaza.
+
+## Medición propuesta
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica nombre="badge.render_by_variant" herramienta="OTLP · Metrics" cobertura="Distribución del uso" detalle="Ratio de cada variant. Si brand o neutral concentran >70% del uso, el enum podría revisarse." />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido ref="Tamaño" valor="size = derive(contexto-padre)" rol="Dentro de TableRow se compacta; dentro de Card se mantiene default; dentro de NavItem se reduce a mini." />
+  <TokenConsumido ref="Contraste" valor="opacity = derive(prefers-contrast)" rol="Con high-contrast los fondos suaves de success/warning suben saturación para mantener AA." />
+  <TokenConsumido ref="Fijo por contract" valor="enum de seis variants · label obligatorio · no interactive" rol="Contract duro." />
+</Seccion>
+
+Rollback si la mutación sugiere una séptima variant o si el label se propone omitir por compacidad.
 
 ## Genealogía
 

@@ -48,6 +48,43 @@ import ButtonPreview from "../../../components/preview/ButtonPreview.astro";
   </figcaption>
 </Fotografia>
 
+## Decomposición Mendeléyev
+
+La disciplina del Compendio mapea cada componente en las seis capas que el Método Mendeléyev hereda del catálogo razonado de elBulli. El Button primary las atraviesa de esta forma.
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido
+    ref="01 · Producto no elaborado"
+    valor="color.red.500 · space.12 · radius.md · duration.120"
+    rol="Tokens primitivos. Valores atómicos sin intención. Si cambian, rompen todo lo que los consume sin excepción. Nunca mutables por agente."
+  />
+  <TokenConsumido
+    ref="02 · Producto elaborado"
+    valor="color.action.primary.* · space.action.* · button.primary.*"
+    rol="Tokens semánticos. Primitivo más intención editorial. El agente los consume, no los declara. Mutables por agente tier-2 bajo policy."
+  />
+  <TokenConsumido
+    ref="03 · Técnica"
+    valor="contract test Zod · visual regression Chromatic · OPA policy · OTLP telemetry"
+    rol="Governance ejecutable. Cada técnica tiene salida auditable (pass o fail con razón). Forma el colchón sobre el que el componente puede ser mutado sin accidentes."
+  />
+  <TokenConsumido
+    ref="04 · Plato"
+    valor="<Button variant='primary' size='md' loading=false>"
+    rol="El componente con props estables y schema cerrado. Unidad mínima con la que un agente o un humano construye interfaces. Catorce estados catalogados, cinco descartes documentados."
+  />
+  <TokenConsumido
+    ref="05 · Familia"
+    valor="Inputs / Action (17 componentes hermanos)"
+    rol="Button es el caso canónico de la familia Inputs / Action. Las variants (secondary, ghost) y los parientes (ButtonGroup, IconButton, LinkButton) comparten tokens, patrones de a11y y policies OPA. La familia crece por consenso editorial, no por acumulación."
+  />
+  <TokenConsumido
+    ref="06 · Textura"
+    valor="reposo · hover · focus-visible · active · disabled · loading · error · success · agent-aware"
+    rol="Los comportamientos temporales y contextuales del componente. La textura es lo que el agente puede variar en runtime bajo el Estado 3; lo demás es contract."
+  />
+</Seccion>
+
 ## Tokens consumidos
 
 El Button primary depende de nueve tokens. Seis son referencias semánticas; tres son tokens de componente derivados. Ningún valor literal vive dentro del componente: todo está aliasado. Esta es la condición mínima para que un agente pueda mutar el componente sin tocar su código.
@@ -147,6 +184,117 @@ Para pasar al estado plástico o auto-generativo (la pieza del [Estado 3](/estad
 `hover`, `focus-visible`, `active`, `disabled`, `loading`, `reactive-to-context`, `reactive-to-modality`, `agent-aware`.
 
 La última, `agent-aware`, es la que distingue al [Estado 2](/estados/estado-2). Cuando el componente detecta que su render proviene de una composición generada por agente, emite un atributo `data-origin="agent"` consumido por la telemetría. No cambia el aspecto visual: la detección es para medición, no para marcar al lector.
+
+## Composiciones prohibidas
+
+El schema del Button incluye cinco reglas OPA que rechazan composiciones antes de que lleguen a render. Cada rechazo devuelve un mensaje editorial explicando la razón y, cuando procede, la alternativa canónica.
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica
+    nombre="Dos Button primary en el mismo ViewportSegment"
+    herramienta="OPA · warning level"
+    cobertura="Cualquier composición de página"
+    detalle="Dos acciones primarias simultáneas confunden al usuario y rompen el principio Tufte de una sola marca roja. El sistema permite el render pero emite warning en CI. Alternativa: usar una primary y una secondary o ghost."
+  />
+  <Tecnica
+    nombre="variant=destructive sin ConfirmModal adyacente"
+    herramienta="OPA · block level"
+    cobertura="Árbol de composición"
+    detalle="Un Button destructive debe estar ligado a un ConfirmModal en el mismo árbol o a un flujo explícito de confirmación. La policy rechaza la composición si no encuentra el modal. Previene que un agente componga 'borrar cuenta' sin confirmación."
+  />
+  <Tecnica
+    nombre="Botón dentro de <form> sin type explícito"
+    herramienta="OPA · block level"
+    cobertura="Formularios"
+    detalle="El default de un <button> dentro de <form> es type='submit'. Un agente que componga un Button como 'cancelar' sin type='button' dispara el submit. La policy exige type explícito en todo Button hijo de form."
+  />
+  <Tecnica
+    nombre="Mutación de tokens primitivos por agente tier-2"
+    herramienta="OPA · block level"
+    cobertura="Schema $extensions.policy"
+    detalle="Agente tier-2 puede cambiar variant y size del Button, nunca los tokens primitivos (color.red.500). El intento de mutación primitiva se rechaza con 'tier-2 no está autorizado a mutar primitivos; proponer mutación a semantic'."
+  />
+  <Tecnica
+    nombre="icon-only sin aria-label"
+    herramienta="OPA · block level + axe-core"
+    cobertura="WCAG SC 4.1.2"
+    detalle="Un Button con solo icono y sin aria-label es invisible para SR. La policy rechaza la composición y sugiere el label accesible basado en la intención semántica del icono."
+  />
+</Seccion>
+
+## Interoperabilidad
+
+El Button no vive solo. Su posición en el grafo de composición del sistema define qué puede y no puede hacer.
+
+- **Consumido por** (componentes padres que lo integran): `Toolbar`, `CardFooter`, `ModalFooter`, `FormRow`, `EmptyState`, `ButtonGroup`. En cada padre el Button hereda spacing específico pero su comportamiento no cambia.
+- **Consume** (componentes hijos): `Icon` (opcional, 16×16, alineado al baseline), `Spinner` (solo en estado loading, 14×14, hereda color del Button). No consume nada más; el Button es hoja en la mayoría de composiciones.
+- **Con qué compone mal** (exclusiones documentadas): dentro de `Tooltip` (el Tooltip implica información opcional, un Button implica acción; la combinación es ambigua) y dentro de `Toast` (el Toast es efímero, una acción que desaparece en cinco segundos es hostil). Para ambos casos el sistema sugiere `ConfirmModal` o `Banner`.
+- **Sustituibles por**: `IconButton` si la acción es accesoria y cabe en un icono con aria-label; `LinkButton` si la intención semántica es navegación, no acción.
+
+## Medición propuesta
+
+Cuando el sistema entre en Estado 2 activo con MCP público (Fase 3 del roadmap), este Button emitirá los siguientes eventos OTLP hacia Grafana. Hoy están pendientes de activación: el colofón declara "agente activo: no", así que ninguna cifra se reporta.
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica
+    nombre="button.render"
+    herramienta="OTLP · OpenTelemetry Metrics"
+    cobertura="Cada render del componente en producción"
+    detalle="Atributos: variant, size, loading, disabled, route, origin (humano | agente tier-1 | agente tier-2). Sin PII. Agregación por ruta y por hora. Permite poda informada de variants poco usadas."
+  />
+  <Tecnica
+    nombre="button.click"
+    herramienta="OTLP · OpenTelemetry Events"
+    cobertura="Cada interacción confirmada"
+    detalle="Atributos: variant, ruta origen, destino si es navegación, latencia percibida si es acción asíncrona. Sin user ID. Permite detectar rutas donde el botón primario se usa menos del 10% de los renders (candidato a revisar jerarquía)."
+  />
+  <Tecnica
+    nombre="button.error"
+    herramienta="OTLP · OpenTelemetry Logs"
+    cobertura="Acción que devuelve error"
+    detalle="Log del tipo de error (400, 500, timeout) sin cuerpo. Correlaciona tasas de error con variantes (destructive vs primary) para ajustar confirmaciones."
+  />
+  <Tecnica
+    nombre="button.agent_origin"
+    herramienta="OTLP · OpenTelemetry Attributes"
+    cobertura="Detección agent-aware"
+    detalle="data-origin='agent' se lee de la composición entrante y se propaga al span. La distinción humano vs agente no cambia el render, solo el etiquetado. Permite calcular ratio de renders por tipo de consumidor."
+  />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+En el Estado 3 plástico, el Button muta en runtime para adaptarse al contexto del lector sin perder su contract. Las reglas de mutación son deterministas y publicadas; el agente solo compone variantes dentro del espacio permitido.
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido
+    ref="Densidad"
+    valor="size = derive(viewport × pointer × reducedMotion)"
+    rol="Si el pointer es coarse (táctil) o el viewport es pequeño, size sube a lg para garantizar hit-target 44×44. En desktop con pointer fine, size queda md. Con prefers-reduced-motion activo, no se anima el cambio de tamaño."
+  />
+  <TokenConsumido
+    ref="Motion"
+    valor="motion.press = derive(prefers-reduced-motion)"
+    rol="Con reduced-motion, la animación de press (scale 0.98, 120ms) se desactiva por completo. El feedback de click se da por cambio de fondo instantáneo, no por transform."
+  />
+  <TokenConsumido
+    ref="Tipografía del label"
+    valor="label-density = derive(locale × saveData)"
+    rol="Idiomas con palabras largas (alemán, holandés) aceptan label más ancho; idiomas compactos (japonés) comprimen. Con saveData activo, el Button no carga variantes tipográficas extra; se queda con el fallback del sistema."
+  />
+  <TokenConsumido
+    ref="Color"
+    valor="tint = derive(hora-local × prefers-contrast)"
+    rol="Cromatismo temporal aplica oscilaciones de saturación al rojo accent. Con prefers-contrast more, se bloquea la mutación cromática y se queda en el valor canónico con contraste AAA."
+  />
+  <TokenConsumido
+    ref="Fijo por contract"
+    valor="schema de props · tokens primitivos · aria-label · role"
+    rol="Nunca mutan en runtime. El agente no puede cambiar variant=primary a variant=secondary por contexto; no puede eliminar el aria-label por compacidad; no puede mutar el role='button'. Contract es contract."
+  />
+</Seccion>
+
+Si una mutación propuesta rompe policy OPA (por ejemplo, derivar un color fuera del espacio semántico permitido, o reducir hit-target por debajo de 44×44 aunque el contexto lo sugiera), el sistema aplica rollback automático a la variante canónica, emite log auditable con la razón del rechazo y, en desarrollo, muestra un aviso editorial al lector: "el Button 0247 propuso una mutación que no cumplía AA; se sirve la variante canónica". El lector puede ver qué se rechazó en `/estados/estado-3` como demostración de la séptima regla deontológica.
 
 ## Genealogía
 

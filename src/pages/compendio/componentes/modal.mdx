@@ -29,6 +29,17 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   problema.
 </p>
 
+## Decomposición Mendeléyev
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · opacity.55 · space.16 · radius.md · duration.200" rol="Primitivos. La opacity 55% del backdrop es el único valor de transparencia que el sistema permite en overlays bloqueantes." />
+  <TokenConsumido ref="02 · Producto elaborado" valor="color.surface.modal.bg · color.surface.backdrop · space.modal.padding · size.modal.maxwidth · motion.modal.enter" rol="Semánticos. maxwidth 32rem es el único ancho canónico; ampliar indica que el contenido pertenece a una route dedicada." />
+  <TokenConsumido ref="03 · Técnica" valor="focus trap + inert · policy restrictiva de uso · restauración del foco previo · WAI-ARIA dialog" rol="Governance crítica. Sin focus trap, el Modal no es Modal." />
+  <TokenConsumido ref="04 · Plato" valor="<Modal open={x} onClose={fn} labelledby={id}>" rol="Schema que impone labelledby obligatorio y onClose idempotente. Tres casos permitidos: confirmación destructiva, autenticación, error bloqueante." />
+  <TokenConsumido ref="05 · Familia" valor="Overlays · sibling de Drawer, Popover, Toast, Tooltip, Banner" rol="El Modal es el overlay más restrictivo. Drawer para flujos extensos laterales; Popover para contenido contextual; Toast para feedback efímero." />
+  <TokenConsumido ref="06 · Textura" valor="opening · open · confirming · closing · agent-aware" rol="confirming es el estado intermedio cuando el usuario ha actuado pero la operación aún no se resuelve." />
+</Seccion>
+
 ## Tokens consumidos
 
 <Seccion titulo="Semánticos" modo="tokens">
@@ -89,6 +100,40 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 ## Texturas soportadas
 
 `open`, `closing` (durante animación de salida), `confirming` (intermedio mientras espera respuesta del usuario), `agent-aware`. Sin texturas hover/focus en el contenedor (el contenido interno tiene las suyas).
+
+## Composiciones prohibidas
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica nombre="Modal sin focus trap" herramienta="OPA · block level" cobertura="WAI-ARIA dialog" detalle="Obligatorio. Sin focus trap el Modal degrada a caja flotante. Rechazado en CI." />
+  <Tecnica nombre="Modal anidado dentro de Modal" herramienta="OPA · block level" cobertura="Un único dialog abierto" detalle="Sin excepciones. El segundo cierra el primero automáticamente." />
+  <Tecnica nombre="Modal con contenido informativo no accionable" herramienta="OPA · block level" cobertura="Casos permitidos: destructive, auth, error bloqueante" detalle="Un Modal que solo muestra información sin requerir acción se rechaza. Alternativa: Drawer, Popover o route dedicada." />
+  <Tecnica nombre="Modal sin labelledby o describedby" herramienta="OPA · block level" cobertura="SC 4.1.2" detalle="El SR anuncia el dialog por su label. Sin label accesible se rechaza." />
+</Seccion>
+
+## Interoperabilidad
+
+- **Consumido por**: `ConfirmFlow`, `AuthGuard`, `ErrorBoundary` (nivel crítico).
+- **Consume**: `Heading` como title (obligatorio), `Button` primary + secondary en footer, `FormRow` opcional para inputs de confirmación.
+- **Con qué compone mal**: con otro Modal simultáneo, con Tooltip anidado (colisión de overlay), con Toast (el Toast se cierra si aparece Modal).
+- **Sustituibles por**: `Drawer` si el flujo es extenso; `Popover` si el contenido es contextual; `Banner` si la información persiste pero no bloquea.
+
+## Medición propuesta
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica nombre="modal.open" herramienta="OTLP · Events" cobertura="Cada apertura" detalle="Atributos: causa (destructive, auth, error), ruta origen, origin (humano | agente). Detecta rutas con apertura frecuente (candidato a flujo mejorado)." />
+  <Tecnica nombre="modal.dismiss_without_action" herramienta="OTLP · Metrics" cobertura="Cerrado sin elegir" detalle="Ratio de modales cerrados con Escape o backdrop sin acción. Alto ratio indica que el Modal no aportaba." />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido ref="Tamaño" valor="width = derive(viewport × content)" rol="Mobile full-width con 16px de margen; desktop fijo en maxwidth 32rem; tablet escala entre ambos." />
+  <TokenConsumido ref="Animación de entrada" valor="motion = derive(prefers-reduced-motion)" rol="Con reduced-motion, sin scale ni fade: aparece instantáneo." />
+  <TokenConsumido ref="Botón primario por defecto" valor="focus-default = derive(intent)" rol="Si el intent es destructive, el foco inicial cae en Cancelar (no en Confirmar). Para auth, cae en el input de autenticación." />
+  <TokenConsumido ref="Fijo por contract" valor="focus trap · inert resto del DOM · labelledby · Escape cierra · restauración del foco al origen" rol="Inviolables." />
+</Seccion>
+
+Rollback si la mutación propone desactivar focus trap, abrir dos Modal simultáneos, o servir un Modal informativo que podría ser Drawer. La policy nunca cede en casos bloqueantes.
 
 ## Genealogía
 

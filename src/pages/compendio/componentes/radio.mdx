@@ -28,6 +28,17 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   policy de cuándo promover a Select.
 </p>
 
+## Decomposición Mendeléyev
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · color.red.500 · space.4 · radius.full" rol="radius.full distingue visualmente el Radio del Checkbox." />
+  <TokenConsumido ref="02 · Producto elaborado" valor="color.radio.dot.checked · color.radio.border · space.radio.size · space.radio.gap" rol="Semánticos. El gap garantiza hit-target sin solape entre opciones." />
+  <TokenConsumido ref="03 · Técnica" valor="roving tabindex · WAI-ARIA radiogroup · umbral 7 → promoción a Select" rol="Governance. Solo el radio activo recibe tabindex=0; flechas mueven foco y seleccionan." />
+  <TokenConsumido ref="04 · Plato" valor="<RadioGroup options={enum} value={x} />" rol="Grupo como unidad. Radio aislado no es canónico." />
+  <TokenConsumido ref="05 · Familia" valor="Inputs / Form fields · sibling de Checkbox, Select" rol="Excluyente y visible; diferencia con Checkbox (binario) y Select (oculto)." />
+  <TokenConsumido ref="06 · Textura" valor="reposo · hover · focus-visible (en radio activo) · checked · disabled · agent-aware" rol="focus-visible solo en el radio con foco (roving tabindex)." />
+</Seccion>
+
 ## Tokens consumidos
 
 <Seccion titulo="Semánticos" modo="tokens">
@@ -77,6 +88,38 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 ## Texturas soportadas
 
 `hover`, `focus-visible` (en el radio enfocado, no en el grupo), `disabled`, `checked`, `invalid`, `agent-aware`.
+
+## Composiciones prohibidas
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica nombre="Más de 7 opciones" herramienta="OPA · suggest" cobertura="Regla Miller (1956)" detalle="Agente que proponga 12 opciones recibe sugerencia de promoción a Select searchable. No se bloquea pero se warning en CI." />
+  <Tecnica nombre="Radio sin grupo" herramienta="OPA · block level" cobertura="Patrón WAI-ARIA radiogroup" detalle="Un Radio aislado no aporta semántica. Se rechaza si no está dentro de RadioGroup con aria-labelledby al legend." />
+  <Tecnica nombre="Default fuera del enum" herramienta="OPA · block level" cobertura="Schema del rango" detalle="El value por defecto debe ser una de las opciones válidas o null." />
+</Seccion>
+
+## Interoperabilidad
+
+- **Consumido por**: `RadioGroup` (obligatorio), `FormRow`, `SettingsPanel`.
+- **Consume**: `Label` por radio, opcionalmente `HelperText` por opción.
+- **Con qué compone mal**: junto a Select con el mismo rango (redundancia), dentro de tablas (la densidad rompe el WAI-ARIA radiogroup).
+- **Sustituibles por**: `Select` si rango supera 7; `Toggle` si el rango es binario on/off; `Segmented` para selección visual 2-4 opciones.
+
+## Medición propuesta
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica nombre="radio.select" herramienta="OTLP · Events" cobertura="Cada selección" detalle="from, to, group id, ruta. Detecta grupos donde el usuario cambia varias veces antes de confirmar (fricción de lectura de opciones)." />
+  <Tecnica nombre="radio.promotion_to_select" herramienta="OTLP · Metrics" cobertura="Warnings disparados" detalle="Grupos que disparan el warning de umbral 7 en CI, para priorizar poda o promoción." />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido ref="Disposición vertical vs horizontal" valor="layout = derive(viewport × label-length)" rol="En mobile con labels largos, el grupo apila vertical. En desktop con labels cortos, horizontal. Siempre respetando gap." />
+  <TokenConsumido ref="Tamaño del dot interior" valor="dot-size = derive(pointer)" rol="Touch amplía el dot a 8px; desktop fine lo mantiene a 6px." />
+  <TokenConsumido ref="Fijo por contract" valor="roving tabindex · aria-checked · legend del fieldset" rol="Contrato WAI-ARIA inviolable." />
+</Seccion>
+
+Rollback si la disposición propone ocultar opciones por compacidad (contradice la esencia del Radio de mostrar todas) o si el roving tabindex se rompe.
 
 ## Genealogía
 

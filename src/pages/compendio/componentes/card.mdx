@@ -28,6 +28,17 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   sin perder sentido.
 </p>
 
+## Decomposición Mendeléyev
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.50 · color.neutral.200 · space.12 · radius.md" rol="Primitivos compartidos con todas las superficies secundarias del sistema." />
+  <TokenConsumido ref="02 · Producto elaborado" valor="color.surface.card.bg · color.border.card · space.card.padding · radius.card" rol="Semánticos de Card. El borde es opcional; si la Card vive sobre superficie distinta puede prescindir de él." />
+  <TokenConsumido ref="03 · Técnica" valor="test de portabilidad · variant interactive explícita · schema estructural mínimo" rol="Governance. Si el contenido no es comprensible fuera del padre, no es Card: es Section. La variant interactive debe declararse (no se asume)." />
+  <TokenConsumido ref="04 · Plato" valor="<Card interactive={bool}>...</Card>" rol="Schema con regla: debe contener al menos Heading + cuerpo. Cards vacías o solo-imagen se rechazan." />
+  <TokenConsumido ref="05 · Familia" valor="Containers · sibling de Section, Drawer, Modal" rol="Card es la unidad atómica portable; Section es la división editorial in-context." />
+  <TokenConsumido ref="06 · Textura" valor="default · hover (si interactive) · focus-visible (si interactive) · selected · loading · disabled" rol="hover y focus-visible solo aparecen si interactive=true. Card informativa no se 'hoverea'." />
+</Seccion>
+
 ## Tokens consumidos
 
 <Seccion titulo="Semánticos" modo="tokens">
@@ -77,6 +88,39 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 ## Texturas soportadas
 
 `hover` (solo si interactive=true), `focus-visible` (idem), `selected`, `loading` (skeleton mientras carga), `disabled`. Sin `agent-aware` distinto: la Card es contenedor, los componentes internos heredan la marca.
+
+## Composiciones prohibidas
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica nombre="Card sin Heading ni cuerpo" herramienta="OPA · block level" cobertura="Schema estructural" detalle="Card vacía o solo con imagen se rechaza. Alternativa: <ImageTile /> separado." />
+  <Tecnica nombre="Card clickable más link interno clickable" herramienta="OPA · block level" cobertura="Conflicto de activación" detalle="El link interno no se puede activar sin disparar el click de la Card. Rechazo con sugerencia: card-clickable o link-clickable, nunca ambos." />
+  <Tecnica nombre="Card usada como sección de página" herramienta="OPA · suggest" cobertura="Test de portabilidad" detalle="Si el contenido pertenece al contexto de la página y no tiene sentido como unidad portable, no es Card." />
+</Seccion>
+
+## Interoperabilidad
+
+- **Consumido por**: `Grid`, `Stack`, `Carousel`, `ListView`, `Dashboard`.
+- **Consume**: `Heading`, `Paragraph`, `Image` (opcional), `Badge`, `Button` (en footer).
+- **Con qué compone mal**: como hija directa de Modal (doble superficie); dentro de Tooltip (incompatible con el tamaño del Tooltip).
+- **Sustituibles por**: `Section` si no es portable; `ArticleTeaser` si el contenido es editorial.
+
+## Medición propuesta
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica nombre="card.impression" herramienta="OTLP · Events" cobertura="Cada render visible" detalle="Atributos: ruta, posición en el grid, interactive, origin. Detecta cards que aparecen pero nunca reciben interacción (candidatas a Section)." />
+  <Tecnica nombre="card.click_ratio" herramienta="OTLP · Metrics" cobertura="Interactive cards" detalle="Ratio clicks/impresiones. Cards interactivas con ratio <2% indican que la apariencia clickable confunde." />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido ref="Densidad interna" valor="padding = derive(viewport × content-density)" rol="Mobile reduce padding a 12; desktop lo sube a 24 cuando la Card vive en grid." />
+  <TokenConsumido ref="Borde visible" valor="border-visibility = derive(superficie-padre)" rol="Si la superficie padre es crema sólido, el borde se muestra. Si es gradiente o imagen, el borde se omite para no competir visualmente." />
+  <TokenConsumido ref="Elevación" valor="shadow = omitida" rol="El sistema no usa sombras. La elevación se comunica por borde y color de fondo. Esta regla es inviolable también en Estado 3." />
+  <TokenConsumido ref="Fijo por contract" valor="schema mínimo (heading + body) · interactive explícito · role apropiado" rol="Nunca mutan." />
+</Seccion>
+
+Rollback si la mutación propone añadir sombra (la disciplina Tufte lo prohíbe en todo el sitio) o si la densidad reduce el padding por debajo de 12 (hit-target de Button interno lo requiere).
 
 ## Genealogía
 

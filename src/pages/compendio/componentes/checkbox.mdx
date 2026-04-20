@@ -29,6 +29,17 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   reportados.
 </p>
 
+## Decomposición Mendeléyev
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · color.red.500 · space.4 · radius.xs" rol="Primitivos. Sin verdes ni ámbares como decoración: el checkbox usa el rojo accent solo para estado marcado." />
+  <TokenConsumido ref="02 · Producto elaborado" valor="color.checkbox.bg.unchecked · color.checkbox.bg.checked · color.checkbox.icon.checked · color.checkbox.border · space.checkbox.size" rol="Semánticos. El size 18px corresponde a la altura de x del cuerpo tipográfico." />
+  <TokenConsumido ref="03 · Técnica" valor="contract test tres estados · hit-target ampliado 44×44 · grupo padre con estado mixed" rol="Governance específica del estado indeterminate: propagable solo vía JS. La técnica exige validación de grupo completo, no del item aislado." />
+  <TokenConsumido ref="04 · Plato" valor="<Checkbox checked|indeterminate|unchecked label='...'>" rol="Tres estados semánticos. indeterminate solo se deriva de grupo (select-all), nunca se declara aisladamente." />
+  <TokenConsumido ref="05 · Familia" valor="Inputs / Form fields · emparentado con Radio y Toggle" rol="Checkbox es binario con confirmación posterior. Radio es excluyente. Toggle es binario con aplicación inmediata." />
+  <TokenConsumido ref="06 · Textura" valor="reposo · hover · focus-visible · checked · indeterminate · disabled · invalid · agent-aware" rol="indeterminate existe solo via JS, no como atributo HTML." />
+</Seccion>
+
 ## Tokens consumidos
 
 <Seccion titulo="Semánticos" modo="tokens">
@@ -83,6 +94,39 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 ## Texturas soportadas
 
 `hover`, `focus-visible`, `disabled`, `checked`, `indeterminate`, `invalid`, `agent-aware`. La textura `indeterminate` es la única que requiere JavaScript para aplicarse (no existe atributo HTML).
+
+## Composiciones prohibidas
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica nombre="indeterminate declarativo aislado" herramienta="OPA · block level" cobertura="Patrón correcto solo vía grupo" detalle="Agente que proponga checked='mixed' como atributo declarativo en un Checkbox aislado recibe rechazo. Solo grupo padre + hijos puede producir indeterminate." />
+  <Tecnica nombre="Label inexistente o menor de 24 caracteres sin wrapper" herramienta="OPA · block level" cobertura="Hit-target WCAG 2.5.5" detalle="La suma del cuadro (18px) más el label debe alcanzar hit-target 44×44. Labels muy cortos requieren wrapper clickeable ampliado." />
+  <Tecnica nombre="Grupo sin fieldset/legend" herramienta="OPA · warning" cobertura="SC 1.3.1 Info and Relationships" detalle="Un grupo de checkboxes relacionados debe vivir dentro de fieldset con legend. Sin legend, el SR lee items inconexos." />
+</Seccion>
+
+## Interoperabilidad
+
+- **Consumido por**: `CheckboxGroup`, `FormRow`, `SettingsPanel`, `TableRowSelect`.
+- **Consume**: `Label` asociado por for/id, opcionalmente `HelperText` y `ErrorMessage`.
+- **Con qué compone mal**: junto a un Toggle con semántica parecida (decisión sin confirmar), dentro de Toast (efímero).
+- **Sustituibles por**: `Toggle` si el cambio es inmediato sin submit; `Switch` es sinónimo no canónico (se rechaza).
+
+## Medición propuesta
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica nombre="checkbox.toggle" herramienta="OTLP · Events" cobertura="Cada cambio de estado" detalle="Atributos: from, to, group (si aplica), ruta. Permite detectar patrones donde el usuario marca y desmarca en secuencia rápida (indicador de error de interpretación)." />
+  <Tecnica nombre="checkbox.group_mixed_resolution" herramienta="OTLP · Metrics" cobertura="Cómo se resuelve el estado mixed" detalle="Si el grupo padre llega a all vs none desde mixed, qué acción lo disparó. Informa si el 'select all' se usa o si los usuarios resuelven item-a-item." />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido ref="Hit-target" valor="size-clickeable = derive(pointer × viewport)" rol="Touch amplía área clickeable del label a 48×48; desktop fine mantiene 44×44 por el wrapper ampliado." />
+  <TokenConsumido ref="Focus ring" valor="ring-intensity = derive(prefers-contrast)" rol="Con high-contrast el focus ring sube un tono de contraste y dobla grosor a 3px." />
+  <TokenConsumido ref="Animación del check" valor="duration = derive(prefers-reduced-motion)" rol="Con reduced-motion, el tick aparece instantáneo. Sin preferencia, fade-in 120ms." />
+  <TokenConsumido ref="Fijo por contract" valor="three-state enum · aria-checked mixed · label obligatorio" rol="Contract que el agente no muta." />
+</Seccion>
+
+Rollback automático si se propone ocultar el check visual en estado checked (el lector debe ver el estado siempre) o si el hit-target se compacta por debajo de 44×44 bajo cualquier pretexto contextual.
 
 ## Genealogía
 

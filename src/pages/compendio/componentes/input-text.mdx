@@ -28,6 +28,17 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   el estado del Input texto en mayo de 2026.
 </p>
 
+## Decomposición Mendeléyev
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · color.red.500 · space.10 · space.14 · radius.sm · duration.120" rol="Primitivos: colores de texto y borde, anchuras de padding, radio suave para inputs, duración base de transición. Ningún input del sistema inventa valores propios." />
+  <TokenConsumido ref="02 · Producto elaborado" valor="color.surface.input.bg · color.text.input.fg · color.border.input.default · color.border.input.focus · space.input.x · space.input.y" rol="Semánticos con intención. El Input los consume como alias, nunca como hexadecimales. Agente tier-2 puede mutarlos dentro del espacio declarado; nunca salta a primitivos." />
+  <TokenConsumido ref="03 · Técnica" valor="Zod schema dual cliente/servidor · contrato de autocompletado · aria-invalid dosificado · auditoría cross-SR" rol="Governance ejecutable. La validación vive en una única fuente y se compila a JSON Schema para el backend; la semántica de autocomplete se cierra sobre el enum de valores estándar WHATWG." />
+  <TokenConsumido ref="04 · Plato" valor="<Input type='text' schema={...} autocomplete='given-name' />" rol="Componente con props estables y schema cerrado sobre valores semánticos HTML5 válidos. Cualquier autocomplete fuera del enum se rechaza en CI." />
+  <TokenConsumido ref="05 · Familia" valor="Inputs / Form fields (9 componentes hermanos)" rol="Comparte tokens de borde, focus y padding con Select, Checkbox, Radio, Toggle, Textarea, DatePicker, NumberInput, FileInput. Diferencia: el Input texto admite el espectro más amplio de valores semánticos del formulario." />
+  <TokenConsumido ref="06 · Textura" valor="reposo · hover · focus-visible · readonly · invalid · loading · disabled · agent-aware" rol="Comportamientos temporales. invalid es la textura más catalogada del sistema: nueve variantes de error con mensaje accesible específico." />
+</Seccion>
+
 ## Tokens consumidos
 
 <Seccion titulo="Semánticos" modo="tokens">
@@ -93,6 +104,42 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 ## Texturas soportadas
 
 `hover`, `focus-visible`, `disabled`, `readonly`, `invalid`, `loading` (estado intermedio durante validación asíncrona), `agent-aware`. La textura `loading` es deliberadamente sutil: un borde tenue animado que no compite con el contenido.
+
+## Composiciones prohibidas
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica nombre="type HTML5 inventado" herramienta="OPA · block level" cobertura="Enum cerrado WHATWG" detalle="Un agente puede proponer type='phonenumber' o type='creditcard'. Ninguno existe en HTML5. La policy rechaza con mensaje: 'usar type=tel o type=text con pattern; el input canónico no amplía el enum'." />
+  <Tecnica nombre="Validación en keystroke" herramienta="OPA · warning" cobertura="SC 3.3.1" detalle="Validar en cada tecla genera ruido cognitivo y bloquea el flujo. La policy solo permite validación on-blur y on-submit. Propuestas on-keystroke devuelven warning con la alternativa." />
+  <Tecnica nombre="Label ausente o vacío" herramienta="OPA · block level" cobertura="WCAG SC 3.3.2" detalle="Input sin label asociado o con label vacío se rechaza. Placeholder no cuenta como label. Alternativa: aria-label si la composición visual no permite label explícito." />
+  <Tecnica nombre="Autocomplete fuera del enum estándar" herramienta="OPA · block level" cobertura="22 valores WHATWG" detalle="autocomplete='my-custom-field' se rechaza. El agente recibe el listado válido y se le pide que asigne el más próximo o marque autocomplete='off' si no hay match." />
+</Seccion>
+
+## Interoperabilidad
+
+- **Consumido por**: `FormRow`, `FieldGroup`, `InlineSearch`, `ModalForm`, `SettingsPanel`. Cada padre define el spacing vertical y la política de error (inline vs tooltip).
+- **Consume**: `Label` (obligatorio, asociado por for/id), `HelperText` (opcional, aria-describedby), `ErrorMessage` (condicional, aria-invalid).
+- **Con qué compone mal**: dentro de `Tooltip` (un input que vive en tooltip pierde foco al cerrarse), dentro de `Toast` (efímero incompatible con escritura). Alternativa: `Popover` con Input dentro, o `Drawer` para edición extendida.
+- **Sustituibles por**: `Textarea` si el contenido esperado supera 80 caracteres, `NumberInput` si es numérico, `DatePicker` si es fecha, `Combobox` si hay sugerencias.
+
+## Medición propuesta
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica nombre="input.focus" herramienta="OTLP · Events" cobertura="Cada foco del input en producción" detalle="Atributos: type, ruta, position en formulario, origin (humano | agente). Permite detectar inputs que reciben foco pero no input event (fricción de entrada)." />
+  <Tecnica nombre="input.validation_error" herramienta="OTLP · Logs" cobertura="Cada error de validación on-blur" detalle="Atributos: tipo de error (pattern, longitud, requerido, formato), count por sesión. Detecta patrones de mensaje de error que el usuario no entiende." />
+  <Tecnica nombre="input.autocomplete_hit" herramienta="OTLP · Metrics" cobertura="Ratio de autofill usado" detalle="Agregado por valor semántico (email, given-name, postal-code). Los campos con tasa de autofill baja suelen tener semántica mal declarada." />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido ref="Teclado virtual" valor="inputmode = derive(locale × device)" rol="En mobile el inputmode ajusta el teclado (numeric, tel, email, search). Se deriva de type semántico y locale del navegador; nunca se hardcodea en la composición." />
+  <TokenConsumido ref="Autocapitalización" valor="autocapitalize = derive(type × locale)" rol="Idiomas sin casos (japonés) desactivan autocapitalize; idiomas con mayúscula al inicio (español) la activan según el tipo semántico." />
+  <TokenConsumido ref="Mensajes de error" valor="tono = derive(severidad × prefers-reduced-motion)" rol="Con reduced-motion, el mensaje aparece sin slide-in. La severidad ajusta el phrasing: validación ligera usa infinitivo (corregir); bloqueante usa imperativo (complete el campo)." />
+  <TokenConsumido ref="Density del padding" valor="space.input.y = derive(viewport × pointer × density-pref)" rol="Touch amplía padding vertical; desktop lo compacta. Si hay user-pref de densidad, se respeta por encima del default." />
+  <TokenConsumido ref="Fijo por contract" valor="schema Zod · autocomplete enum · label asociado · aria-invalid" rol="Nunca mutan. El agente no puede aflojar el schema, inventar autocompletes, quitar label asociado, ni omitir aria-invalid al haber error." />
+</Seccion>
+
+Si una mutación propuesta rompe contrato (por ejemplo, derivar autocapitalize='none' en un tipo email, o derivar inputmode='text' cuando el type es numérico), la policy revierte al valor canónico y el sistema registra la razón en la telemetría agent-aware. La regla de oro del Input plástico: el contexto puede ajustar cómo se introduce el dato; no puede cambiar qué dato se espera.
 
 ## Genealogía
 

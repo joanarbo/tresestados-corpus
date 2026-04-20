@@ -28,6 +28,17 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   visto en producción.
 </p>
 
+## Decomposición Mendeléyev
+
+<Seccion titulo="Las seis capas del plato" modo="tokens">
+  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · color.neutral.50 · space.2 · space.3 · duration.500" rol="Primitivos. El delay 500ms es el único que el sistema impone a overlays." />
+  <TokenConsumido ref="02 · Producto elaborado" valor="color.tooltip.bg · color.tooltip.fg · size.tooltip.maxwidth · motion.tooltip.delay" rol="Semánticos. maxwidth 16rem; si el contenido excede, no es Tooltip." />
+  <TokenConsumido ref="03 · Técnica" valor="activable por hover y focus · no información crítica · policy anti-nesting con Modal" rol="Governance. La regla 'no información crítica' se verifica cualitativamente por lint editorial." />
+  <TokenConsumido ref="04 · Plato" valor="<Tooltip content='...' placement='auto'>...</Tooltip>" rol="Wrapper sobre un trigger. El contenido es texto plano; no admite elementos interactivos." />
+  <TokenConsumido ref="05 · Familia" valor="Overlays · sibling de Popover, Modal, Toast" rol="Tooltip es pasivo y efímero; Popover es pasivo pero persistente hasta dismiss; Modal bloquea; Toast aparece sin trigger." />
+  <TokenConsumido ref="06 · Textura" valor="appearing · visible · dismissing · agent-aware" rol="Sin estado clickable: rompería la propia naturaleza del Tooltip." />
+</Seccion>
+
 ## Tokens consumidos
 
 <Seccion titulo="Semánticos" modo="tokens">
@@ -83,6 +94,40 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 ## Texturas soportadas
 
 `appearing` (delay 500ms), `visible`, `dismissing`, `agent-aware`. Sin estado `clickable`: el tooltip no se interactúa.
+
+## Composiciones prohibidas
+
+<Seccion titulo="Reglas activas" modo="tecnicas">
+  <Tecnica nombre="Información crítica dentro del Tooltip" herramienta="Lint editorial + OPA" cobertura="Regla 'no crítico'" detalle="Si el contenido contiene acción, link o dato sin el cual el flujo se rompe, se rechaza. Alternativa: Popover, Drawer o Modal." />
+  <Tecnica nombre="Tooltip anidado en Modal" herramienta="OPA · block level" cobertura="Multicapa" detalle="Rompe focus management del Modal y colisiona overlays. Alternativa: texto descriptivo inline o aria-describedby." />
+  <Tecnica nombre="Tooltip solo activable por hover" herramienta="OPA · block level" cobertura="SC 2.1.1 Keyboard" detalle="Sin focus listener, usuarios de teclado y SR pierden la ayuda. La policy exige focus + hover." />
+  <Tecnica nombre="Tooltip con longitud >280 caracteres" herramienta="OPA · warning" cobertura="Soft limit por maxwidth" detalle="Si el contenido supera la maxwidth canónica de forma persistente, el componente no es Tooltip: es Popover con header + body." />
+</Seccion>
+
+## Interoperabilidad
+
+- **Consumido por**: cualquier componente con trigger (IconButton, Badge icon-only, FormField helper). Se adjunta al trigger, no al contenido.
+- **Consume**: texto plano. No Heading, no Button, no Link.
+- **Con qué compone mal**: con Button (si el botón necesita ayuda, replantear el label), dentro de Modal (anti-pattern documentado), con Toast simultáneo.
+- **Sustituibles por**: `Popover` si el contenido es interactivo; `aria-describedby` + texto inline si basta con ayuda textual estática para SR.
+
+## Medición propuesta
+
+<Seccion titulo="Eventos planificados" modo="tecnicas">
+  <Tecnica nombre="tooltip.shown" herramienta="OTLP · Events" cobertura="Cada aparición >100ms" detalle="Trigger, ruta, duración visible. Detecta tooltips con duración breve (hover accidental) para ajustar el delay canónico." />
+  <Tecnica nombre="tooltip.truncation_detected" herramienta="OTLP · Metrics" cobertura="Content > maxwidth" detalle="Casos donde el contenido fue truncado visualmente por exceder el ancho. Candidatos a promoción a Popover." />
+</Seccion>
+
+## Mutación plástica (Estado 3)
+
+<Seccion titulo="Qué muta y qué permanece" modo="tokens">
+  <TokenConsumido ref="Placement" valor="position = derive(espacio-disponible × pointer)" rol="Floating UI decide arriba/abajo/izquierda/derecha. Agnóstico al lector." />
+  <TokenConsumido ref="Delay" valor="delay = derive(touch)" rol="En touch no hay hover: el tooltip solo aparece por long-press (500ms). En desktop hover, delay 500ms también." />
+  <TokenConsumido ref="Dismiss" valor="dismiss = Escape + blur del trigger · forzado por click fuera" rol="Siempre disponible. Agnóstico." />
+  <TokenConsumido ref="Fijo por contract" valor="no info crítica · activable por focus · maxwidth 16rem · no interactivo" rol="Contract inviolable." />
+</Seccion>
+
+Rollback si la mutación propone activar el Tooltip sin delay (genera parpadeo en hover accidental) o si el contenido pretende albergar un link o botón.
 
 ## Genealogía
 
