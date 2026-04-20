@@ -1,6 +1,6 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
-  "$description": "Semantic tokens — primitive + intención. Equivalente a 'producto elaborado' (salsa base) en Sapiens.",
+  "$description": "Semantic tokens — primitive + intención. Equivalente a 'producto elaborado' (salsa base) siguiendo la analogía culinaria (materia prima → producto elaborado).",
   "surface": {
     "paper": { "$value": "{color.papel}", "$type": "color" },
     "paperShadow": { "$value": "{color.papelSombra}", "$type": "color" },

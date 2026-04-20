@@ -27,7 +27,7 @@ const groups: NavGroup[] = [
   {
     label: "Catálogo",
     items: [
-      { href: "/bullipedia", label: "Bullipedia" },
+      { href: "/compendio", label: "Compendio" },
       { href: "/cambios", label: "Cambios" },
     ],
   },
@@ -39,12 +39,12 @@ const currentLabel = (() => {
     if (match) return match.label;
   }
   if (current === "/") return "Portada";
-  if (current.startsWith("/bullipedia/componentes/")) return "Bullipedia · Componente";
-  if (current.startsWith("/bullipedia/tecnicas/")) return "Bullipedia · Técnica";
-  if (current.startsWith("/bullipedia")) return "Bullipedia";
-  if (current.startsWith("/casos/")) return "Bullipedia · Caso";
-  if (current.startsWith("/glosario/")) return "Bullipedia · Glosario";
-  if (current.startsWith("/recetas-agenticas/")) return "Bullipedia · Receta";
+  if (current.startsWith("/compendio/componentes/")) return "Compendio · Componente";
+  if (current.startsWith("/compendio/tecnicas/")) return "Compendio · Técnica";
+  if (current.startsWith("/compendio")) return "Compendio";
+  if (current.startsWith("/casos/")) return "Compendio · Caso";
+  if (current.startsWith("/glosario/")) return "Compendio · Glosario";
+  if (current.startsWith("/recetas-agenticas/")) return "Compendio · Receta";
   if (current === "/privacidad") return "Privacidad";
   if (current === "/cambios") return "Cambios";
   return null;

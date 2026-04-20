@@ -5,7 +5,7 @@
  *
  * Reglas de numeración:
  *   000–099  ensayos y secciones editoriales
- *   100–199  fichas de Bullipedia (Fase 2+)
+ *   100–199  fichas de Compendio (Fase 2+)
  *   Ø01–Øxx  vídeos y referencias audiovisuales
  *   Figures usan números dentro de 000–099 como metadato.
  */
@@ -73,7 +73,7 @@ export const corpus: CorpusEntry[] = [
   // Fase 1
   {
     cat: "005",
-    title: "Bullipedia · Tokens",
+    title: "Compendio · Tokens",
     kind: "ficha",
     status: "planned",
     phase: 2,
@@ -81,7 +81,7 @@ export const corpus: CorpusEntry[] = [
   },
   {
     cat: "006",
-    title: "Bullipedia · Componentes",
+    title: "Compendio · Componentes",
     kind: "ficha",
     status: "planned",
     phase: 2,
@@ -89,16 +89,16 @@ export const corpus: CorpusEntry[] = [
   },
   {
     cat: "007",
-    title: "Bullipedia · Técnicas · RAG con chunking coherente",
+    title: "Compendio · Técnicas · RAG con chunking coherente",
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/tecnicas/rag-chunking-coherente",
+    path: "/compendio/tecnicas/rag-chunking-coherente",
     date: "2026-Q4",
   },
   {
     cat: "008",
-    title: "Método · Seis pasos SAPIENS",
+    title: "Método · Seis pasos del método Mendeléyev",
     kind: "seccion",
     status: "planned",
     phase: 2,
@@ -184,14 +184,14 @@ export const corpus: CorpusEntry[] = [
     date: "2026-Q3",
   },
 
-  // Bullipedia · Componentes (primera tanda de 11)
+  // Compendio · Componentes (primera tanda de 11)
   {
     cat: "0247",
     title: "Button · variant=primary",
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/button-primary",
+    path: "/compendio/componentes/button-primary",
     date: "2026-05",
   },
   {
@@ -200,7 +200,7 @@ export const corpus: CorpusEntry[] = [
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/input-text",
+    path: "/compendio/componentes/input-text",
     date: "2026-05",
   },
   {
@@ -209,7 +209,7 @@ export const corpus: CorpusEntry[] = [
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/select",
+    path: "/compendio/componentes/select",
     date: "2026-05",
   },
   {
@@ -218,7 +218,7 @@ export const corpus: CorpusEntry[] = [
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/checkbox",
+    path: "/compendio/componentes/checkbox",
     date: "2026-05",
   },
   {
@@ -227,7 +227,7 @@ export const corpus: CorpusEntry[] = [
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/radio",
+    path: "/compendio/componentes/radio",
     date: "2026-05",
   },
   {
@@ -236,7 +236,7 @@ export const corpus: CorpusEntry[] = [
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/toggle",
+    path: "/compendio/componentes/toggle",
     date: "2026-05",
   },
   {
@@ -245,7 +245,7 @@ export const corpus: CorpusEntry[] = [
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/modal",
+    path: "/compendio/componentes/modal",
     date: "2026-05",
   },
   {
@@ -254,7 +254,7 @@ export const corpus: CorpusEntry[] = [
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/card",
+    path: "/compendio/componentes/card",
     date: "2026-05",
   },
   {
@@ -263,7 +263,7 @@ export const corpus: CorpusEntry[] = [
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/badge",
+    path: "/compendio/componentes/badge",
     date: "2026-05",
   },
   {
@@ -272,7 +272,7 @@ export const corpus: CorpusEntry[] = [
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/tooltip",
+    path: "/compendio/componentes/tooltip",
     date: "2026-05",
   },
   {
@@ -281,7 +281,7 @@ export const corpus: CorpusEntry[] = [
     kind: "ficha",
     status: "published",
     phase: 2,
-    path: "/bullipedia/componentes/toast",
+    path: "/compendio/componentes/toast",
     date: "2026-05",
   },
 

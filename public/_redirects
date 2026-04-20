@@ -1,0 +1,10 @@
+# Old Bullipedia slug → new Compendio slug
+# Someone who had the old URL saved gets redirected permanently.
+/bullipedia                         /compendio                        301
+/bullipedia/                        /compendio                        301
+/bullipedia/componentes/*           /compendio/componentes/:splat     301
+/bullipedia/tecnicas/*              /compendio/tecnicas/:splat        301
+/bullipedia/*                       /compendio/:splat                 301
+
+# Old caso slug → composite generic case
+/casos/rescate-leader-summaries     /casos/rescate-negocio-contenido  301

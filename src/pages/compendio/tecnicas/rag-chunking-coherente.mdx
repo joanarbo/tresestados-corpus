@@ -7,7 +7,7 @@ kind: técnica
 subtitle: Memoria externa consultable por similitud semántica. El error generalizado en 2024 y 2025 fue tratar el chunking como problema de longitud. La técnica madura lo entiende como problema editorial. Cada fragmento debe ser legible fuera de su contexto original.
 published: 2026-Q4
 reading: 7 min
-pathname: /bullipedia/tecnicas/rag-chunking-coherente
+pathname: /compendio/tecnicas/rag-chunking-coherente
 ---
 
 import Marginalia from "../../../components/Marginalia.astro";
@@ -105,4 +105,4 @@ El [Estado 2](/estados/estado-2) expone el design system vía MCP a agentes exte
 
 ## Caso de aplicación en este sitio
 
-A partir de Fase 2 (Q4 2026), tresestados.design indexará todo su corpus MDX en pgvector con esta misma técnica. Cada ficha de Bullipedia se chunk-eará por sección (`## tokens consumidos`, `## técnicas`, `## genealogía`, etcétera), con metadato de número de ficha y familia. El agente integrado en `/dialogo` consultará vía MCP. La demostración del Estado 3 será literalmente esta técnica funcionando sobre este sitio.
+A partir de Fase 2 (Q4 2026), tresestados.design indexará todo su corpus MDX en pgvector con esta misma técnica. Cada ficha de Compendio se chunk-eará por sección (`## tokens consumidos`, `## técnicas`, `## genealogía`, etcétera), con metadato de número de ficha y familia. El agente integrado en `/dialogo` consultará vía MCP. La demostración del Estado 3 será literalmente esta técnica funcionando sobre este sitio.
