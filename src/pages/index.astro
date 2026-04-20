@@ -21,30 +21,29 @@ const description =
       </h1>
 
       <p class="hero__lead serif">
-        Primero el inventario, después la imaginación. Una tesis editorial
-        inspirada en Minard, Vignelli, Tufte y Ferran Adrià sobre por qué el
-        rigor documental es la forma más alta de innovación, y por qué los
-        design systems entran ahora en un tercer estado en el que <em>se
-        regeneran bajo policies</em>.
+        Sin contexto curado, la creatividad es imitación; con contexto curado,
+        la creatividad es extensión. Antes de que tu design system sea consumido
+        por agentes, este es el inventario que necesita. Manifiesto y corpus
+        abierto sobre design systems en tres estados: el clásico, el agéntico
+        y el plástico.
       </p>
 
       <div class="hero__actions">
         <a href="/manifiesto" class="hero__cta">Leer el manifiesto</a>
         <span class="hero__cta-meta">dieciocho minutos de lectura</span>
-        <a href="/compendio" class="hero__cta-alt"
-          >Explorar el Compendio</a
-        >
       </div>
     </div>
 
-    <aside class="hero__states" aria-label="Los tres estados en una línea">
+    <aside class="hero__states" aria-label="Los tres estados">
       <ol>
-        <li>
-          <a href="/estados/estado-1" class="state-card">
-            <span class="state-card__num">01</span>
-            <span class="state-card__title">Clásico</span>
+        <li class="state-card--featured">
+          <a href="/estados/estado-3" class="state-card state-card--plastico">
+            <span class="state-card__num">03</span>
+            <span class="state-card__title">Plástico</span>
             <span class="state-card__meta serif">
-              tokens, componentes, documentación para humanos
+              Se regenera bajo policies y declara su mutación.
+              El design system que se adapta al contexto sin
+              esconder que lo hace.
             </span>
           </a>
         </li>
@@ -58,56 +57,17 @@ const description =
           </a>
         </li>
         <li>
-          <a href="/estados/estado-3" class="state-card state-card--plastico">
-            <span class="state-card__num">03</span>
-            <span class="state-card__title">Plástico</span>
+          <a href="/estados/estado-1" class="state-card state-card--base">
+            <span class="state-card__num">01</span>
+            <span class="state-card__title">Clásico</span>
             <span class="state-card__meta serif">
-              se regenera bajo policies y declara su mutación
+              tokens, componentes, documentación para humanos
             </span>
           </a>
         </li>
       </ol>
     </aside>
 
-    <footer class="hero__triangulacion" aria-label="Triangulación editorial">
-      <p class="hero__triangulacion-label mono">
-        Tres sitios, tres funciones
-      </p>
-      <ul class="hero__triangulacion-list">
-        <li>
-          <span class="hero__triangulacion-dominio mono">
-            tresestados<span aria-hidden="true">.design</span>
-          </span>
-          <span class="hero__triangulacion-rol serif">
-            el manifiesto y el <a href="/compendio">Compendio</a>.
-            Donde vive el método. <em>Estás aquí.</em>
-          </span>
-        </li>
-        <li>
-          <a
-            class="hero__triangulacion-dominio mono"
-            href="https://institutoagentico.com"
-            rel="external"
-          >institutoagentico<span aria-hidden="true">.com</span></a>
-          <span class="hero__triangulacion-rol serif">
-            el Instituto de Diseño Agéntico. Donde el método se practica
-            con otras manos en cohortes de ocho semanas, a partir del
-            otoño de 2026. Sitio separado.
-          </span>
-        </li>
-        <li>
-          <a
-            class="hero__triangulacion-dominio mono"
-            href="https://joanarbo.com"
-            rel="external"
-          >joanarbo<span aria-hidden="true">.com</span></a>
-          <span class="hero__triangulacion-rol serif">
-            la persona. Donde Joan Arbó firma sus charlas, sus
-            colaboraciones y su trayectoria. Primera persona.
-          </span>
-        </li>
-      </ul>
-    </footer>
   </section>
 </BaseLayout>
 
@@ -229,23 +189,6 @@ const description =
     color: var(--p-tinta);
   }
 
-  .hero__cta-alt {
-    font-family: var(--font-sans);
-    font-size: var(--step--1);
-    letter-spacing: var(--tracking-wide);
-    color: var(--text-muted);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border-rule);
-    padding-bottom: 0.2em;
-    transition: border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
-  }
-
-  .hero__cta-alt:hover,
-  .hero__cta-alt:focus-visible {
-    color: var(--text-accent);
-    border-color: var(--text-accent);
-  }
-
   .hero__cta-meta {
     font-family: var(--font-serif);
     font-style: italic;
@@ -314,86 +257,33 @@ const description =
     font-weight: 400;
   }
 
-  /* Triangulación · bloque que disambigua qué es cada sitio. Sustituye
-   * al antiguo footnote de hitos que mezclaba Compendio (aquí) con
-   * Instituto (otro dominio) sin marcar la diferencia. */
-  .hero__triangulacion {
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--border-rule);
-  }
-
-  .hero__triangulacion-label {
-    font-family: var(--font-sans);
-    font-size: var(--step--2);
-    letter-spacing: var(--tracking-unigrid);
-    text-transform: uppercase;
-    color: var(--text-accent);
-    margin: 0 0 var(--space-4);
-  }
-
-  .hero__triangulacion-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  @media (min-width: 60rem) {
-    .hero__triangulacion-list {
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--space-5);
-    }
-  }
-
-  .hero__triangulacion-list li {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding-left: var(--space-3);
-    border-left: 1px solid var(--accent-rule);
-  }
-
-  .hero__triangulacion-dominio {
-    font-family: var(--font-mono);
-    font-size: var(--step--1);
-    letter-spacing: 0.02em;
-    color: var(--text-primary);
-    text-decoration: none;
-    align-self: start;
-  }
-
-  a.hero__triangulacion-dominio {
+  .state-card--featured {
+    grid-column: 1 / -1;
     border-bottom: 1px solid var(--border-rule);
-    padding-bottom: 0.1em;
-    transition: border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
   }
 
-  a.hero__triangulacion-dominio:hover,
-  a.hero__triangulacion-dominio:focus-visible {
-    color: var(--text-accent);
-    border-color: var(--text-accent);
+  .state-card--featured .state-card {
+    min-height: 16rem;
+    padding: var(--space-6);
   }
 
-  .hero__triangulacion-rol {
-    font-family: var(--font-serif);
-    font-size: var(--step--1);
-    line-height: var(--lh-body);
-    color: var(--text-muted);
-    max-width: 32ch;
+  .state-card--featured .state-card__title {
+    font-size: var(--step-4);
   }
 
-  .hero__triangulacion-rol a {
-    color: var(--text-primary);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    text-decoration-color: var(--accent-rule);
+  .state-card--featured .state-card__meta {
+    max-width: 44ch;
+    font-size: var(--step-0);
   }
 
-  .hero__triangulacion-rol em {
-    font-style: italic;
-    color: var(--text-accent);
+  .state-card--base {
+    opacity: 0.75;
   }
+
+  .state-card--base .state-card {
+    min-height: 10rem;
+  }
+
 
   @media (min-width: 960px) {
     .hero {
