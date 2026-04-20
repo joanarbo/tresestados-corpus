@@ -29,15 +29,15 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   reportados.
 </p>
 
-## Decomposición Mendeléyev
+## Decomposición del componente
 
-<Seccion titulo="Las seis capas del plato" modo="tokens">
-  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · color.red.500 · space.4 · radius.xs" rol="Primitivos. Sin verdes ni ámbares como decoración: el checkbox usa el rojo accent solo para estado marcado." />
-  <TokenConsumido ref="02 · Producto elaborado" valor="color.checkbox.bg.unchecked · color.checkbox.bg.checked · color.checkbox.icon.checked · color.checkbox.border · space.checkbox.size" rol="Semánticos. El size 18px corresponde a la altura de x del cuerpo tipográfico." />
-  <TokenConsumido ref="03 · Técnica" valor="contract test tres estados · hit-target ampliado 44×44 · grupo padre con estado mixed" rol="Governance específica del estado indeterminate: propagable solo vía JS. La técnica exige validación de grupo completo, no del item aislado." />
-  <TokenConsumido ref="04 · Plato" valor="<Checkbox checked|indeterminate|unchecked label='...'>" rol="Tres estados semánticos. indeterminate solo se deriva de grupo (select-all), nunca se declara aisladamente." />
+<Seccion titulo="Las seis capas del componente" modo="tokens">
+  <TokenConsumido ref="01 · Átomo" valor="color.neutral.950 · color.red.500 · space.4 · radius.xs" rol="Primitivos. Sin verdes ni ámbares como decoración: el checkbox usa el rojo accent solo para estado marcado." />
+  <TokenConsumido ref="02 · Compuesto" valor="color.checkbox.bg.unchecked · color.checkbox.bg.checked · color.checkbox.icon.checked · color.checkbox.border · space.checkbox.size" rol="Semánticos. El size 18px corresponde a la altura de x del cuerpo tipográfico." />
+  <TokenConsumido ref="03 · Regla" valor="contract test tres estados · hit-target ampliado 44×44 · grupo padre con estado mixed" rol="Governance específica del estado indeterminate: propagable solo vía JS. La técnica exige validación de grupo completo, no del item aislado." />
+  <TokenConsumido ref="04 · Pieza" valor="<Checkbox checked|indeterminate|unchecked label='...'>" rol="Tres estados semánticos. indeterminate solo se deriva de grupo (select-all), nunca se declara aisladamente." />
   <TokenConsumido ref="05 · Familia" valor="Inputs / Form fields · emparentado con Radio y Toggle" rol="Checkbox es binario con confirmación posterior. Radio es excluyente. Toggle es binario con aplicación inmediata." />
-  <TokenConsumido ref="06 · Textura" valor="reposo · hover · focus-visible · checked · indeterminate · disabled · invalid · agent-aware" rol="indeterminate existe solo via JS, no como atributo HTML." />
+  <TokenConsumido ref="06 · Estado" valor="reposo · hover · focus-visible · checked · indeterminate · disabled · invalid · agent-aware" rol="indeterminate existe solo via JS, no como atributo HTML." />
 </Seccion>
 
 ## Tokens consumidos
@@ -91,9 +91,9 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 
 **Agentic-consumable** desde noviembre de 2025. Un agente puede componer formularios con grupos de checkboxes; el contract incluye reglas para grupo (todo seleccionado, ninguno, mixed).
 
-## Texturas soportadas
+## Estados soportados
 
-`hover`, `focus-visible`, `disabled`, `checked`, `indeterminate`, `invalid`, `agent-aware`. La textura `indeterminate` es la única que requiere JavaScript para aplicarse (no existe atributo HTML).
+`hover`, `focus-visible`, `disabled`, `checked`, `indeterminate`, `invalid`, `agent-aware`. El estado `indeterminate` es la única que requiere JavaScript para aplicarse (no existe atributo HTML).
 
 ## Composiciones prohibidas
 

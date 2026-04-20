@@ -28,15 +28,15 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   basta. Esta ficha documenta el contrato del Select en mayo de 2026.
 </p>
 
-## Decomposición Mendeléyev
+## Decomposición del componente
 
-<Seccion titulo="Las seis capas del plato" modo="tokens">
-  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · color.neutral.200 · space.10 · space.8 · radius.sm · duration.140" rol="Primitivos compartidos con el resto de inputs. El Select no inventa." />
-  <TokenConsumido ref="02 · Producto elaborado" valor="color.surface.input.bg · color.surface.menu.bg · color.surface.menu.option-hover · space.menu.option.y · motion.menu.expand" rol="Semánticos: fondo del control, fondo del menú desplegado, hover de opción, padding de cada item, animación del expand." />
-  <TokenConsumido ref="03 · Técnica" valor="native-first policy · combobox WAI-ARIA 1.2 · Zod enum · Floating UI para posicionamiento" rol="Governance: si el listado ≤12 opciones usa <select> nativo; si supera, combobox custom con pattern completo (aria-expanded, aria-controls, aria-activedescendant)." />
-  <TokenConsumido ref="04 · Plato" valor="<Select options={enum} value={x} />" rol="Schema cerrado sobre enum. Un agente que proponga un value fuera del enum recibe rechazo OPA." />
+<Seccion titulo="Las seis capas del componente" modo="tokens">
+  <TokenConsumido ref="01 · Átomo" valor="color.neutral.950 · color.neutral.200 · space.10 · space.8 · radius.sm · duration.140" rol="Primitivos compartidos con el resto de inputs. El Select no inventa." />
+  <TokenConsumido ref="02 · Compuesto" valor="color.surface.input.bg · color.surface.menu.bg · color.surface.menu.option-hover · space.menu.option.y · motion.menu.expand" rol="Semánticos: fondo del control, fondo del menú desplegado, hover de opción, padding de cada item, animación del expand." />
+  <TokenConsumido ref="03 · Regla" valor="native-first policy · combobox WAI-ARIA 1.2 · Zod enum · Floating UI para posicionamiento" rol="Governance: si el listado ≤12 opciones usa <select> nativo; si supera, combobox custom con pattern completo (aria-expanded, aria-controls, aria-activedescendant)." />
+  <TokenConsumido ref="04 · Pieza" valor="<Select options={enum} value={x} />" rol="Schema cerrado sobre enum. Un agente que proponga un value fuera del enum recibe rechazo OPA." />
   <TokenConsumido ref="05 · Familia" valor="Inputs / Form fields · emparentado con Combobox editable y MultiSelect" rol="El Select single-value es el canon. Los parientes (Combobox editable, MultiSelect) se bifurcan con schema y governance propios." />
-  <TokenConsumido ref="06 · Textura" valor="reposo · hover · focus-visible · open · searchable · multi · loading · disabled · agent-aware" rol="open y searchable son las texturas que más varían; multi se activa solo en la variant MultiSelect." />
+  <TokenConsumido ref="06 · Estado" valor="reposo · hover · focus-visible · open · searchable · multi · loading · disabled · agent-aware" rol="open y searchable son los estados que más varían; multi se activa solo en la variant MultiSelect." />
 </Seccion>
 
 ## Tokens consumidos
@@ -101,9 +101,9 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 
 **Agentic-consumable** desde noviembre de 2025. Las opciones se exponen vía MCP como enum cerrado. El agente no puede ampliar el rango sin un cambio governance-firmado.
 
-## Texturas soportadas
+## Estados soportados
 
-`hover`, `focus-visible`, `disabled`, `loading` (durante carga asíncrona de opciones), `multi-select` (variant), `searchable` (variant), `agent-aware`. La textura `searchable` se activa automáticamente cuando el rango supera 12 opciones.
+`hover`, `focus-visible`, `disabled`, `loading` (durante carga asíncrona de opciones), `multi-select` (variant), `searchable` (variant), `agent-aware`. El estado `searchable` se activa automáticamente cuando el rango supera 12 opciones.
 
 ## Composiciones prohibidas
 

@@ -111,19 +111,18 @@ canónicos, schemas estrictos, contract tests y documentación estructurada
 pasará al Estado 2 en meses. Quien no, dedicará trimestres a desenredar el
 ovillo primero.
 
-## La correspondencia elBulli
+## La decomposición del sistema
 
-En la taxonomía Mendeléyev:
+El Método Mendeléyev desmonta el design system en seis capas nombradas. Cada una tiene su contrato y su dominio de variación. El Estado 1 bien ejecutado ya trabaja sobre cinco de ellas; lo que le falta al Estado 1 para pasar al Estado 2 no son capas nuevas, sino que las existentes se vuelvan auditables por máquina.
 
-- **Producto no elaborado** = primitive token (`color.red.500`).
-- **Producto elaborado** = semantic token (`color.action.primary`).
-- **Técnica** = convención humana (pull request, code review).
-- **Plato** = componente con props estables.
-- **Familia de platos** = familia de componentes (Inputs, Feedback...).
+- **Átomo** = token primitivo (`color.red.500`, `space.4`, `duration.120`). Valor sin intención.
+- **Compuesto** = token semántico (`color.action.primary`, `space.input.y`). Primitivo más intención editorial.
+- **Regla** = convención humana en el Estado 1 (pull request, code review, design review). En el Estado 2 se vuelve contract test + OPA policy + schema.
+- **Pieza** = componente con props estables (`<Button variant='primary'>`).
+- **Familia** = conjunto de piezas emparentadas (Inputs, Feedback, Overlays).
+- **Estado** = comportamiento temporal (hover, focus, loading, disabled).
 
-Falta la técnica que hace de la cocina una disciplina <em>transmisible</em>:
-la catalogación exhaustiva. Adrià tenía el Catálogo General. Los Estados 1
-tienen Storybook. El parecido es real; la exhaustividad no siempre.
+Lo que falta al Estado 1 es la catalogación exhaustiva: que cada capa esté nombrada y auditable. Storybook cubre la pieza. Los tokens cubren átomo y compuesto. La familia vive en la documentación. La regla vive en la convención humana, no en código. El estado se testea desigualmente. La exhaustividad es lo que separa un Estado 1 maduro de uno frágil.
 
 ## Qué hacer si estás en el Estado 1
 

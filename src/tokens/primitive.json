@@ -1,6 +1,6 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
-  "$description": "Primitive tokens — materia prima sin semántica. Equivalente al 'producto no elaborado' (tomate) siguiendo la analogía culinaria (materia prima → producto elaborado).",
+  "$description": "Primitive tokens. Átomo del sistema: valor atómico sin intención declarada. Consumido solo por tokens semánticos; nunca por componentes directamente. Primera de las seis capas del Método Mendeléyev.",
   "color": {
     "papel": {
       "$value": { "colorSpace": "srgb", "components": [0.957, 0.925, 0.863], "hex": "#F4ECDC" },

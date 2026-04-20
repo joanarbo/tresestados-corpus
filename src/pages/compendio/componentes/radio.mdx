@@ -28,15 +28,15 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   policy de cuándo promover a Select.
 </p>
 
-## Decomposición Mendeléyev
+## Decomposición del componente
 
-<Seccion titulo="Las seis capas del plato" modo="tokens">
-  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · color.red.500 · space.4 · radius.full" rol="radius.full distingue visualmente el Radio del Checkbox." />
-  <TokenConsumido ref="02 · Producto elaborado" valor="color.radio.dot.checked · color.radio.border · space.radio.size · space.radio.gap" rol="Semánticos. El gap garantiza hit-target sin solape entre opciones." />
-  <TokenConsumido ref="03 · Técnica" valor="roving tabindex · WAI-ARIA radiogroup · umbral 7 → promoción a Select" rol="Governance. Solo el radio activo recibe tabindex=0; flechas mueven foco y seleccionan." />
-  <TokenConsumido ref="04 · Plato" valor="<RadioGroup options={enum} value={x} />" rol="Grupo como unidad. Radio aislado no es canónico." />
+<Seccion titulo="Las seis capas del componente" modo="tokens">
+  <TokenConsumido ref="01 · Átomo" valor="color.neutral.950 · color.red.500 · space.4 · radius.full" rol="radius.full distingue visualmente el Radio del Checkbox." />
+  <TokenConsumido ref="02 · Compuesto" valor="color.radio.dot.checked · color.radio.border · space.radio.size · space.radio.gap" rol="Semánticos. El gap garantiza hit-target sin solape entre opciones." />
+  <TokenConsumido ref="03 · Regla" valor="roving tabindex · WAI-ARIA radiogroup · umbral 7 → promoción a Select" rol="Governance. Solo el radio activo recibe tabindex=0; flechas mueven foco y seleccionan." />
+  <TokenConsumido ref="04 · Pieza" valor="<RadioGroup options={enum} value={x} />" rol="Grupo como unidad. Radio aislado no es canónico." />
   <TokenConsumido ref="05 · Familia" valor="Inputs / Form fields · sibling de Checkbox, Select" rol="Excluyente y visible; diferencia con Checkbox (binario) y Select (oculto)." />
-  <TokenConsumido ref="06 · Textura" valor="reposo · hover · focus-visible (en radio activo) · checked · disabled · agent-aware" rol="focus-visible solo en el radio con foco (roving tabindex)." />
+  <TokenConsumido ref="06 · Estado" valor="reposo · hover · focus-visible (en radio activo) · checked · disabled · agent-aware" rol="focus-visible solo en el radio con foco (roving tabindex)." />
 </Seccion>
 
 ## Tokens consumidos
@@ -85,7 +85,7 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 
 **Agentic-consumable** desde noviembre de 2025. Schema de grupo expuesto vía MCP con regla de promoción a Select cuando opciones > 7.
 
-## Texturas soportadas
+## Estados soportados
 
 `hover`, `focus-visible` (en el radio enfocado, no en el grupo), `disabled`, `checked`, `invalid`, `agent-aware`.
 

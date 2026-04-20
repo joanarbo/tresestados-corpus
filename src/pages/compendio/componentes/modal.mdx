@@ -29,15 +29,15 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   problema.
 </p>
 
-## Decomposición Mendeléyev
+## Decomposición del componente
 
-<Seccion titulo="Las seis capas del plato" modo="tokens">
-  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · opacity.55 · space.16 · radius.md · duration.200" rol="Primitivos. La opacity 55% del backdrop es el único valor de transparencia que el sistema permite en overlays bloqueantes." />
-  <TokenConsumido ref="02 · Producto elaborado" valor="color.surface.modal.bg · color.surface.backdrop · space.modal.padding · size.modal.maxwidth · motion.modal.enter" rol="Semánticos. maxwidth 32rem es el único ancho canónico; ampliar indica que el contenido pertenece a una route dedicada." />
-  <TokenConsumido ref="03 · Técnica" valor="focus trap + inert · policy restrictiva de uso · restauración del foco previo · WAI-ARIA dialog" rol="Governance crítica. Sin focus trap, el Modal no es Modal." />
-  <TokenConsumido ref="04 · Plato" valor="<Modal open={x} onClose={fn} labelledby={id}>" rol="Schema que impone labelledby obligatorio y onClose idempotente. Tres casos permitidos: confirmación destructiva, autenticación, error bloqueante." />
+<Seccion titulo="Las seis capas del componente" modo="tokens">
+  <TokenConsumido ref="01 · Átomo" valor="color.neutral.950 · opacity.55 · space.16 · radius.md · duration.200" rol="Primitivos. La opacity 55% del backdrop es el único valor de transparencia que el sistema permite en overlays bloqueantes." />
+  <TokenConsumido ref="02 · Compuesto" valor="color.surface.modal.bg · color.surface.backdrop · space.modal.padding · size.modal.maxwidth · motion.modal.enter" rol="Semánticos. maxwidth 32rem es el único ancho canónico; ampliar indica que el contenido pertenece a una route dedicada." />
+  <TokenConsumido ref="03 · Regla" valor="focus trap + inert · policy restrictiva de uso · restauración del foco previo · WAI-ARIA dialog" rol="Governance crítica. Sin focus trap, el Modal no es Modal." />
+  <TokenConsumido ref="04 · Pieza" valor="<Modal open={x} onClose={fn} labelledby={id}>" rol="Schema que impone labelledby obligatorio y onClose idempotente. Tres casos permitidos: confirmación destructiva, autenticación, error bloqueante." />
   <TokenConsumido ref="05 · Familia" valor="Overlays · sibling de Drawer, Popover, Toast, Tooltip, Banner" rol="El Modal es el overlay más restrictivo. Drawer para flujos extensos laterales; Popover para contenido contextual; Toast para feedback efímero." />
-  <TokenConsumido ref="06 · Textura" valor="opening · open · confirming · closing · agent-aware" rol="confirming es el estado intermedio cuando el usuario ha actuado pero la operación aún no se resuelve." />
+  <TokenConsumido ref="06 · Estado" valor="opening · open · confirming · closing · agent-aware" rol="confirming es el estado intermedio cuando el usuario ha actuado pero la operación aún no se resuelve." />
 </Seccion>
 
 ## Tokens consumidos
@@ -97,9 +97,9 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 
 **Agentic-consumable** desde noviembre de 2025. La policy OPA es estricta porque el Modal es el componente más fácil de abusar, especialmente por agentes que aprendieron de patrones marketing donde aparecen para newsletter signup.
 
-## Texturas soportadas
+## Estados soportados
 
-`open`, `closing` (durante animación de salida), `confirming` (intermedio mientras espera respuesta del usuario), `agent-aware`. Sin texturas hover/focus en el contenedor (el contenido interno tiene las suyas).
+`open`, `closing` (durante animación de salida), `confirming` (intermedio mientras espera respuesta del usuario), `agent-aware`. Sin estados hover/focus en el contenedor (el contenido interno tiene las suyas).
 
 ## Composiciones prohibidas
 

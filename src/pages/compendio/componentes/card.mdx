@@ -28,15 +28,15 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   sin perder sentido.
 </p>
 
-## Decomposición Mendeléyev
+## Decomposición del componente
 
-<Seccion titulo="Las seis capas del plato" modo="tokens">
-  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.50 · color.neutral.200 · space.12 · radius.md" rol="Primitivos compartidos con todas las superficies secundarias del sistema." />
-  <TokenConsumido ref="02 · Producto elaborado" valor="color.surface.card.bg · color.border.card · space.card.padding · radius.card" rol="Semánticos de Card. El borde es opcional; si la Card vive sobre superficie distinta puede prescindir de él." />
-  <TokenConsumido ref="03 · Técnica" valor="test de portabilidad · variant interactive explícita · schema estructural mínimo" rol="Governance. Si el contenido no es comprensible fuera del padre, no es Card: es Section. La variant interactive debe declararse (no se asume)." />
-  <TokenConsumido ref="04 · Plato" valor="<Card interactive={bool}>...</Card>" rol="Schema con regla: debe contener al menos Heading + cuerpo. Cards vacías o solo-imagen se rechazan." />
+<Seccion titulo="Las seis capas del componente" modo="tokens">
+  <TokenConsumido ref="01 · Átomo" valor="color.neutral.50 · color.neutral.200 · space.12 · radius.md" rol="Primitivos compartidos con todas las superficies secundarias del sistema." />
+  <TokenConsumido ref="02 · Compuesto" valor="color.surface.card.bg · color.border.card · space.card.padding · radius.card" rol="Semánticos de Card. El borde es opcional; si la Card vive sobre superficie distinta puede prescindir de él." />
+  <TokenConsumido ref="03 · Regla" valor="test de portabilidad · variant interactive explícita · schema estructural mínimo" rol="Governance. Si el contenido no es comprensible fuera del padre, no es Card: es Section. La variant interactive debe declararse (no se asume)." />
+  <TokenConsumido ref="04 · Pieza" valor="<Card interactive={bool}>...</Card>" rol="Schema con regla: debe contener al menos Heading + cuerpo. Cards vacías o solo-imagen se rechazan." />
   <TokenConsumido ref="05 · Familia" valor="Containers · sibling de Section, Drawer, Modal" rol="Card es la unidad atómica portable; Section es la división editorial in-context." />
-  <TokenConsumido ref="06 · Textura" valor="default · hover (si interactive) · focus-visible (si interactive) · selected · loading · disabled" rol="hover y focus-visible solo aparecen si interactive=true. Card informativa no se 'hoverea'." />
+  <TokenConsumido ref="06 · Estado" valor="default · hover (si interactive) · focus-visible (si interactive) · selected · loading · disabled" rol="hover y focus-visible solo aparecen si interactive=true. Card informativa no se 'hoverea'." />
 </Seccion>
 
 ## Tokens consumidos
@@ -85,7 +85,7 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 
 **Agentic-consumable** desde noviembre de 2025. Schema con regla: una Card debe contener al menos un encabezado (h3-h5) y al menos un bloque de cuerpo. Cards vacías o solo con imagen son rechazadas.
 
-## Texturas soportadas
+## Estados soportados
 
 `hover` (solo si interactive=true), `focus-visible` (idem), `selected`, `loading` (skeleton mientras carga), `disabled`. Sin `agent-aware` distinto: la Card es contenedor, los componentes internos heredan la marca.
 

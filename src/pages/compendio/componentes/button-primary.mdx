@@ -42,34 +42,33 @@ import ButtonPreview from "../../../components/preview/ButtonPreview.astro";
   <figcaption class="ficha-pie-foto">
     Nº 0247 · Button · variant=primary · size=md · Estado al 2026-05 ·
     Render canónico sobre crema profundo #E8DFCF, sin sombra, sin hover.
-    El estado visible es siempre el de reposo, como el Guillamet pedía
-    para los platos de El Bulli: la pieza en su forma platónica, antes
-    de que la interacción la modifique.
+    El estado visible es siempre el de reposo: la pieza en su forma
+    platónica, antes de que la interacción la modifique.
   </figcaption>
 </Fotografia>
 
-## Decomposición Mendeléyev
+## Decomposición del componente
 
-La disciplina del Compendio mapea cada componente en las seis capas que el Método Mendeléyev hereda del catálogo razonado de elBulli. El Button primary las atraviesa de esta forma.
+La disciplina del Compendio desmonta cada componente en seis capas sucesivas y después lo vuelve a montar. El Método Mendeléyev exige que esas capas estén nombradas y que nada quede implícito: un agente no puede inferir lo no dicho. El Button primary se atraviesa así.
 
-<Seccion titulo="Las seis capas del plato" modo="tokens">
+<Seccion titulo="Las seis capas del componente" modo="tokens">
   <TokenConsumido
-    ref="01 · Producto no elaborado"
+    ref="01 · Átomo"
     valor="color.red.500 · space.12 · radius.md · duration.120"
     rol="Tokens primitivos. Valores atómicos sin intención. Si cambian, rompen todo lo que los consume sin excepción. Nunca mutables por agente."
   />
   <TokenConsumido
-    ref="02 · Producto elaborado"
+    ref="02 · Compuesto"
     valor="color.action.primary.* · space.action.* · button.primary.*"
     rol="Tokens semánticos. Primitivo más intención editorial. El agente los consume, no los declara. Mutables por agente tier-2 bajo policy."
   />
   <TokenConsumido
-    ref="03 · Técnica"
+    ref="03 · Regla"
     valor="contract test Zod · visual regression Chromatic · OPA policy · OTLP telemetry"
     rol="Governance ejecutable. Cada técnica tiene salida auditable (pass o fail con razón). Forma el colchón sobre el que el componente puede ser mutado sin accidentes."
   />
   <TokenConsumido
-    ref="04 · Plato"
+    ref="04 · Pieza"
     valor="<Button variant='primary' size='md' loading=false>"
     rol="El componente con props estables y schema cerrado. Unidad mínima con la que un agente o un humano construye interfaces. Catorce estados catalogados, cinco descartes documentados."
   />
@@ -79,7 +78,7 @@ La disciplina del Compendio mapea cada componente en las seis capas que el Méto
     rol="Button es el caso canónico de la familia Inputs / Action. Las variants (secondary, ghost) y los parientes (ButtonGroup, IconButton, LinkButton) comparten tokens, patrones de a11y y policies OPA. La familia crece por consenso editorial, no por acumulación."
   />
   <TokenConsumido
-    ref="06 · Textura"
+    ref="06 · Estado"
     valor="reposo · hover · focus-visible · active · disabled · loading · error · success · agent-aware"
     rol="Los comportamientos temporales y contextuales del componente. La textura es lo que el agente puede variar en runtime bajo el Estado 3; lo demás es contract."
   />
@@ -179,7 +178,7 @@ Es el cuarto de los cinco estados del ciclo de vida documentados en el Compendio
 
 Para pasar al estado plástico o auto-generativo (la pieza del [Estado 3](/estados/estado-3)) el componente necesitaría además derivación de variants en runtime bajo policies, declaración visible de mutación, rollback automático si la variante generada falla auditoría de accesibilidad. Ese salto está planificado para 2026-Q4.
 
-## Texturas soportadas
+## Estados soportados
 
 `hover`, `focus-visible`, `active`, `disabled`, `loading`, `reactive-to-context`, `reactive-to-modality`, `agent-aware`.
 
@@ -372,7 +371,7 @@ Si una mutación propuesta rompe policy OPA (por ejemplo, derivar un color fuera
 
 ## Descartes catalogados
 
-Cinco variants fueron propuestas, prototipadas o sopesadas a lo largo de los años, y finalmente rechazadas. Siguiendo el principio Adrià (el catálogo razonado incluye también los platos que no llegaron a carta) aquí están documentadas con su año y motivo.
+Cinco variants fueron propuestas, prototipadas o sopesadas a lo largo de los años, y finalmente rechazadas. El catálogo razonado incluye también lo que no entró: aquí están documentadas con su año y el motivo por el que fueron descartadas.
 
 <Seccion titulo="Variants rechazadas" modo="descartes">
   <Descarte

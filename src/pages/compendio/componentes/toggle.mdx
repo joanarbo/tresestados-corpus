@@ -28,15 +28,15 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   esa frontera y los tres descartes que la han probado.
 </p>
 
-## Decomposición Mendeléyev
+## Decomposición del componente
 
-<Seccion titulo="Las seis capas del plato" modo="tokens">
-  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.300 · color.red.500 · space.6 · radius.full · duration.160" rol="Primitivos. radius.full para el track y el thumb; duration.160 para el slide." />
-  <TokenConsumido ref="02 · Producto elaborado" valor="color.toggle.track.off · color.toggle.track.on · color.toggle.thumb · motion.toggle.slide" rol="Semánticos del switch." />
-  <TokenConsumido ref="03 · Técnica" valor="OPA rechazo en acciones destructivas · aria-label dual · persistencia asíncrona con loading" rol="Governance: un Toggle nunca controla una acción irreversible. El schema cruza con el OpenAPI del producto." />
-  <TokenConsumido ref="04 · Plato" valor="<Toggle checked={x} onChange={fn} />" rol="Estado binario con aplicación inmediata. Sin submit implicado." />
+<Seccion titulo="Las seis capas del componente" modo="tokens">
+  <TokenConsumido ref="01 · Átomo" valor="color.neutral.300 · color.red.500 · space.6 · radius.full · duration.160" rol="Primitivos. radius.full para el track y el thumb; duration.160 para el slide." />
+  <TokenConsumido ref="02 · Compuesto" valor="color.toggle.track.off · color.toggle.track.on · color.toggle.thumb · motion.toggle.slide" rol="Semánticos del switch." />
+  <TokenConsumido ref="03 · Regla" valor="OPA rechazo en acciones destructivas · aria-label dual · persistencia asíncrona con loading" rol="Governance: un Toggle nunca controla una acción irreversible. El schema cruza con el OpenAPI del producto." />
+  <TokenConsumido ref="04 · Pieza" valor="<Toggle checked={x} onChange={fn} />" rol="Estado binario con aplicación inmediata. Sin submit implicado." />
   <TokenConsumido ref="05 · Familia" valor="Inputs / Form fields · emparentado con Checkbox" rol="La frontera Toggle vs Checkbox es semántica, no visual: inmediato vs confirmado." />
-  <TokenConsumido ref="06 · Textura" valor="reposo · hover · focus-visible · disabled · loading · checked/unchecked · agent-aware" rol="loading durante la persistencia asíncrona del cambio." />
+  <TokenConsumido ref="06 · Estado" valor="reposo · hover · focus-visible · disabled · loading · checked/unchecked · agent-aware" rol="loading durante la persistencia asíncrona del cambio." />
 </Seccion>
 
 ## Tokens consumidos
@@ -85,7 +85,7 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 
 **Agentic-consumable** desde noviembre de 2025. Schema con regla de exclusión: un Toggle no puede ligarse a un endpoint marcado como destructive en el OpenAPI del producto.
 
-## Texturas soportadas
+## Estados soportados
 
 `hover`, `focus-visible`, `disabled`, `loading` (durante la persistencia asíncrona del cambio), `agent-aware`.
 

@@ -28,15 +28,15 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   documenta.
 </p>
 
-## Decomposición Mendeléyev
+## Decomposición del componente
 
-<Seccion titulo="Las seis capas del plato" modo="tokens">
-  <TokenConsumido ref="01 · Producto no elaborado" valor="color.accent.green · color.red.500 · space.3 · space.4 · radius.md · duration.5000" rol="Primitivos. La duración 5000ms es el valor único del sistema para efímeros auto-cerrables." />
-  <TokenConsumido ref="02 · Producto elaborado" valor="color.toast.bg.success · color.toast.bg.danger · space.toast.padding · motion.toast.life · motion.toast.enter" rol="Semánticos. life y enter separados: la vida del Toast no se confunde con su entrada animada." />
-  <TokenConsumido ref="03 · Técnica" valor="aria-live polite/assertive · pause on hover y on focus · no acción crítica · limit 3 simultáneos" rol="Governance. La diferencia polite vs assertive depende de si es error crítico; el resto polite." />
-  <TokenConsumido ref="04 · Plato" valor="<Toast variant='success' message='...' duration={x} />" rol="Schema cerrado. Sin message, rechazo. duration solo override para Toasts con acción reversible." />
+<Seccion titulo="Las seis capas del componente" modo="tokens">
+  <TokenConsumido ref="01 · Átomo" valor="color.accent.green · color.red.500 · space.3 · space.4 · radius.md · duration.5000" rol="Primitivos. La duración 5000ms es el valor único del sistema para efímeros auto-cerrables." />
+  <TokenConsumido ref="02 · Compuesto" valor="color.toast.bg.success · color.toast.bg.danger · space.toast.padding · motion.toast.life · motion.toast.enter" rol="Semánticos. life y enter separados: la vida del Toast no se confunde con su entrada animada." />
+  <TokenConsumido ref="03 · Regla" valor="aria-live polite/assertive · pause on hover y on focus · no acción crítica · limit 3 simultáneos" rol="Governance. La diferencia polite vs assertive depende de si es error crítico; el resto polite." />
+  <TokenConsumido ref="04 · Pieza" valor="<Toast variant='success' message='...' duration={x} />" rol="Schema cerrado. Sin message, rechazo. duration solo override para Toasts con acción reversible." />
   <TokenConsumido ref="05 · Familia" valor="Overlays · sibling de Modal, Banner, Tooltip" rol="Toast confirma sin interrumpir. Modal interrumpe. Banner persiste." />
-  <TokenConsumido ref="06 · Textura" valor="entering · visible · paused (hover/focus) · dismissing · agent-aware" rol="paused es la textura que cumple WCAG SC 2.2.1 Timing Adjustable." />
+  <TokenConsumido ref="06 · Estado" valor="entering · visible · paused (hover/focus) · dismissing · agent-aware" rol="paused es el estado que cumple WCAG SC 2.2.1 Timing Adjustable." />
 </Seccion>
 
 ## Tokens consumidos
@@ -96,7 +96,7 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 
 **Agentic-consumable** desde noviembre de 2025. La policy es estricta porque el Toast es el componente que más fácil pierde información crítica si se abusa.
 
-## Texturas soportadas
+## Estados soportados
 
 `entering` (animación slide-up), `visible` (cuenta regresiva), `paused` (hover/focus activo), `dismissing` (animación slide-down). El cierre manual es opcional y nunca obligatorio para que el Toast desaparezca.
 

@@ -146,18 +146,14 @@ Esto es lo opuesto al Wild West de 2023–2025, donde los agentes tenían
 acceso abierto y confiabamos en post-hoc review. En el Estado 2, la
 restricción viene por defecto y se amplía por merit.
 
-## La correspondencia elBulli (continuación)
+## Qué añade el Estado 2 a la decomposición
 
-- **Técnica culinaria** (esferificación) → **técnica de governance**
-  (contract test, OPA policy, rollback automático).
-- **Análisis evolutivo** → **genealogía de tokens y componentes**: cada
-  token lleva su historia (2019 como hex, 2022 como semantic alias, 2024
-  como OKLCH, 2025 con $extensions.policy).
-- **Deconstrucción** → **atomic refactor**: `<Card>` se descompone en
-  `<Surface> + <Stack> + <Heading> + <Action>` de forma que un agente
-  pueda recombinar partes bajo policies.
-- **Catalogar los descartes** → documentar las variants propuestas y
-  rechazadas. Esto distingue un Compendio de una documentación técnica.
+Las seis capas del Estado 1 siguen siendo las mismas (átomo, compuesto, regla, pieza, familia, estado). Lo que cambia es que ahora cada capa es auditable por máquina y puede mutarse bajo policy en lugar de por convención humana. Cuatro movimientos operativos marcan el salto:
+
+- **La regla se vuelve ejecutable**. Lo que en el Estado 1 era convención (pull request, code review) se escribe en Rego y se ejecuta en CI con salida auditable. La policy rechaza y explica por qué rechaza. El rechazo es material didáctico.
+- **La genealogía se documenta**. Cada token lleva su historia (2019 como hex, 2022 como semantic alias, 2024 como OKLCH, 2025 con `$extensions.policy`). La genealogía permite al agente entender la intención del cambio histórico y no sólo el valor actual.
+- **El desmontaje es atómico**. Un componente compuesto (`<Card>`) se descompone explícitamente en sus unidades recombinables (`<Surface>` + `<Stack>` + `<Heading>` + `<Action>`). El agente puede recomponer dentro del espacio declarado sin inventar primitivos.
+- **Los descartes se catalogan**. Las variants propuestas y rechazadas se documentan con año y motivo. Un compendio del Estado 2 no es solo la lista de lo que existe: es también la lista de lo que se rechazó y por qué. La memoria negativa protege del reinventar.
 
 ## El riesgo que no conviene esconder
 

@@ -28,15 +28,15 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
   visto en producción.
 </p>
 
-## Decomposición Mendeléyev
+## Decomposición del componente
 
-<Seccion titulo="Las seis capas del plato" modo="tokens">
-  <TokenConsumido ref="01 · Producto no elaborado" valor="color.neutral.950 · color.neutral.50 · space.2 · space.3 · duration.500" rol="Primitivos. El delay 500ms es el único que el sistema impone a overlays." />
-  <TokenConsumido ref="02 · Producto elaborado" valor="color.tooltip.bg · color.tooltip.fg · size.tooltip.maxwidth · motion.tooltip.delay" rol="Semánticos. maxwidth 16rem; si el contenido excede, no es Tooltip." />
-  <TokenConsumido ref="03 · Técnica" valor="activable por hover y focus · no información crítica · policy anti-nesting con Modal" rol="Governance. La regla 'no información crítica' se verifica cualitativamente por lint editorial." />
-  <TokenConsumido ref="04 · Plato" valor="<Tooltip content='...' placement='auto'>...</Tooltip>" rol="Wrapper sobre un trigger. El contenido es texto plano; no admite elementos interactivos." />
+<Seccion titulo="Las seis capas del componente" modo="tokens">
+  <TokenConsumido ref="01 · Átomo" valor="color.neutral.950 · color.neutral.50 · space.2 · space.3 · duration.500" rol="Primitivos. El delay 500ms es el único que el sistema impone a overlays." />
+  <TokenConsumido ref="02 · Compuesto" valor="color.tooltip.bg · color.tooltip.fg · size.tooltip.maxwidth · motion.tooltip.delay" rol="Semánticos. maxwidth 16rem; si el contenido excede, no es Tooltip." />
+  <TokenConsumido ref="03 · Regla" valor="activable por hover y focus · no información crítica · policy anti-nesting con Modal" rol="Governance. La regla 'no información crítica' se verifica cualitativamente por lint editorial." />
+  <TokenConsumido ref="04 · Pieza" valor="<Tooltip content='...' placement='auto'>...</Tooltip>" rol="Wrapper sobre un trigger. El contenido es texto plano; no admite elementos interactivos." />
   <TokenConsumido ref="05 · Familia" valor="Overlays · sibling de Popover, Modal, Toast" rol="Tooltip es pasivo y efímero; Popover es pasivo pero persistente hasta dismiss; Modal bloquea; Toast aparece sin trigger." />
-  <TokenConsumido ref="06 · Textura" valor="appearing · visible · dismissing · agent-aware" rol="Sin estado clickable: rompería la propia naturaleza del Tooltip." />
+  <TokenConsumido ref="06 · Estado" valor="appearing · visible · dismissing · agent-aware" rol="Sin estado clickable: rompería la propia naturaleza del Tooltip." />
 </Seccion>
 
 ## Tokens consumidos
@@ -91,7 +91,7 @@ import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 
 **Agentic-consumable** desde noviembre de 2025. La policy de "no información crítica" se chequea cualitativamente vía lint editorial humano cada release; el agente no puede decidir solo si su tooltip es crítico.
 
-## Texturas soportadas
+## Estados soportados
 
 `appearing` (delay 500ms), `visible`, `dismissing`, `agent-aware`. Sin estado `clickable`: el tooltip no se interactúa.
 
