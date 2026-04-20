@@ -1,3 +1,8 @@
+# Force custom domain - prevent Netlify subdomain redirect
+http://tresestados.design/*         https://tresestados.design/:splat  301!
+http://www.tresestados.design/*     https://tresestados.design/:splat  301!
+https://www.tresestados.design/*    https://tresestados.design/:splat  301!
+
 # Old Bullipedia slug → new Compendio slug
 # Someone who had the old URL saved gets redirected permanently.
 /bullipedia                         /compendio                        301
