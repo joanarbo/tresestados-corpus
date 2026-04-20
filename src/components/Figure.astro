@@ -80,7 +80,12 @@ const licenseLabel: Record<string, string> = {
           {year && <span class="figure__year">{year}</span>}
           <span class="figure__license">{licenseLabel[license]}</span>
           {source && (
-            <a href={source} class="figure__source" rel="external nofollow">
+            <a
+              href={source}
+              class="figure__source"
+              target="_blank"
+              rel="noopener external nofollow"
+            >
               <span>Fuente</span>
               <Icon name="externo" size={10} />
             </a>

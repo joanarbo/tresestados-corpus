@@ -1,5 +1,11 @@
 ---
-const year = new Date().getFullYear();
+const now = new Date();
+const year = now.getFullYear();
+const meses = [
+  "enero", "febrero", "marzo", "abril", "mayo", "junio",
+  "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+];
+const lastUpdate = `${now.getDate()} de ${meses[now.getMonth()]} de ${year}`;
 ---
 
 <footer class="site-footer" role="contentinfo">
@@ -17,14 +23,18 @@ const year = new Date().getFullYear();
       <h2 class="eyebrow">Triangulación</h2>
       <ul class="site-footer__links">
         <li>
-          <a href="https://joanarbo.com" rel="external">joanarbo.com</a>
+          <a href="https://joanarbo.com" target="_blank" rel="noopener external"
+            >joanarbo.com</a
+          >
           <span class="site-footer__note serif"
             >donde pienso en primera persona</span
           >
         </li>
         <li>
-          <a href="https://institutoagentico.com" rel="external"
-            >institutoagentico.com</a
+          <a
+            href="https://institutoagentico.com"
+            target="_blank"
+            rel="noopener external">institutoagentico.com</a
           >
           <span class="site-footer__note serif"
             >donde se practica en cohorte</span
@@ -48,18 +58,28 @@ const year = new Date().getFullYear();
       <p class="site-footer__bio serif">
         <strong>Joan Arbó</strong> · Principal UX Engineer. Ex-Amazon Alexa,
         Design &amp; Dev Lead en fintech de 40 mercados, fundador del
-        <a href="https://institutoagentico.com" rel="external">Instituto de Diseño Agéntico</a>.
+        <a
+          href="https://institutoagentico.com"
+          target="_blank"
+          rel="noopener external">Instituto de Diseño Agéntico</a>.
         Escribe sobre rigor documental como forma de innovación.
       </p>
       <nav class="site-footer__author-links mono">
         <a href="/manifiesto">Leer el manifiesto</a>
         <span aria-hidden="true">·</span>
-        <a href="https://linkedin.com/in/joanarbo" rel="external">LinkedIn</a>
+        <a
+          href="https://linkedin.com/in/joanarbo"
+          target="_blank"
+          rel="noopener external">LinkedIn</a>
         <span aria-hidden="true">·</span>
         <a href="mailto:hola@joanarbo.com">Escribir a Joan</a>
       </nav>
       <p class="mono site-footer__copyright">
-        © {year} Joan Arbó · <a href="/colofon">Colofón</a>
+        © {year} Joan Arbó · <a href="/colofon">Colofón</a> · <a
+          href="/privacidad">Privacidad</a> · <a href="/cambios">Cambios</a>
+      </p>
+      <p class="mono site-footer__updated">
+        Última actualización: {lastUpdate}
       </p>
     </section>
   </div>
@@ -179,5 +199,13 @@ const year = new Date().getFullYear();
 
   .site-footer__copyright a:hover {
     color: var(--text-accent);
+  }
+
+  .site-footer__updated {
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-wide);
+    color: var(--text-muted);
+    margin-top: 0.25em;
+    opacity: 0.75;
   }
 </style>

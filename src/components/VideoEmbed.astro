@@ -85,7 +85,12 @@ const embedUrl = isPlaceholder
       {year && <span class="video__year">{year}</span>}
       {
         source && (
-          <a class="video__source" href={source} rel="external">
+          <a
+            class="video__source"
+            href={source}
+            target="_blank"
+            rel="noopener external"
+          >
             <span>Fuente</span>
             <Icon name="externo" size={10} />
           </a>

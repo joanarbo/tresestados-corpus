@@ -2,6 +2,12 @@
   command = "npm run build"
   publish = "dist"
 
+[[redirects]]
+  from = "https://tresestados.netlify.app/*"
+  to = "https://tresestados.design/:splat"
+  status = 301
+  force = true
+
 [build.environment]
   NODE_VERSION = "20"
   NPM_FLAGS = "--include=dev"
