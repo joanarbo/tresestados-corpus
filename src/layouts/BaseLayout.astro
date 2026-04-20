@@ -7,6 +7,7 @@ import SkipLink from "../components/SkipLink.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import CorpusNavigator from "../components/CorpusNavigator.astro";
+import { getLocaleFromPath, toLocalePath, hasEnglishVersion } from "../i18n/ui";
 
 interface Props {
   title: string;
@@ -22,13 +23,24 @@ const {
   type = "website",
 } = Astro.props;
 
+const locale = getLocaleFromPath(pathname);
 const canonical = new URL(pathname, Astro.site ?? "https://tresestados.design");
+const tagline =
+  locale === "en"
+    ? "Three States of the Design System"
+    : "Los Tres Estados del Design System";
 const fullTitle =
-  pathname === "/" ? title : `${title} · Los Tres Estados del Design System`;
+  pathname === "/" || pathname === "/en" ? title : `${title} · ${tagline}`;
+const langAttr = locale === "en" ? "en" : "es";
+const ogLocale = locale === "en" ? "en_GB" : "es_ES";
+const altPath = toLocalePath(pathname, locale === "en" ? "es" : "en");
+const altSite = altPath
+  ? new URL(altPath, Astro.site ?? "https://tresestados.design").toString()
+  : null;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={langAttr}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -38,12 +50,27 @@ const fullTitle =
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.toString()} />
 
+    {altSite && hasEnglishVersion(pathname) && (
+      <link
+        rel="alternate"
+        hreflang={locale === "es" ? "en" : "es"}
+        href={altSite}
+      />
+    )}
+    {altSite && hasEnglishVersion(pathname) && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={locale === "es" ? canonical.toString() : altSite}
+      />
+    )}
+
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.toString()} />
     <meta property="og:image" content="/og/default.svg" />
-    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content="tresestados.design" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -62,12 +89,12 @@ const fullTitle =
 
   <body>
     <SkipLink />
-    <SiteHeader current={pathname} />
+    <SiteHeader current={pathname} locale={locale} />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />
-    <CorpusNavigator />
+    <SiteFooter locale={locale} />
+    <CorpusNavigator locale={locale} />
   </body>
 </html>
 

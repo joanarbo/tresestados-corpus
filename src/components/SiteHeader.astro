@@ -1,34 +1,40 @@
 ---
+import type { Locale } from "../i18n/ui";
+import { t, toLocalePath, hasEnglishVersion } from "../i18n/ui";
+
 interface Props {
   current?: string;
+  locale?: Locale;
 }
 
-const { current = "" } = Astro.props;
+const { current = "", locale = "es" } = Astro.props;
 
 type NavItem = { href: string; label: string; short?: string };
 type NavGroup = { label: string; items: NavItem[] };
 
+const isEn = locale === "en";
+
 const groups: NavGroup[] = [
   {
-    label: "Editorial",
+    label: t(locale, "nav.editorial"),
     items: [
-      { href: "/manifiesto", label: "Manifiesto" },
-      { href: "/colofon", label: "Colofón" },
+      { href: isEn ? "/en/manifesto" : "/manifiesto", label: t(locale, "nav.manifiesto") },
+      { href: isEn ? "/en/colophon" : "/colofon", label: t(locale, "nav.colofon") },
     ],
   },
   {
-    label: "Estados",
+    label: t(locale, "nav.estados"),
     items: [
-      { href: "/estados/estado-1", label: "Estado 1 · Clásico", short: "01" },
-      { href: "/estados/estado-2", label: "Estado 2 · Agéntico", short: "02" },
-      { href: "/estados/estado-3", label: "Estado 3 · Plástico", short: "03" },
+      { href: isEn ? "/en/states/state-1" : "/estados/estado-1", label: t(locale, "nav.estado1.full"), short: "01" },
+      { href: isEn ? "/en/states/state-2" : "/estados/estado-2", label: t(locale, "nav.estado2.full"), short: "02" },
+      { href: isEn ? "/en/states/state-3" : "/estados/estado-3", label: t(locale, "nav.estado3.full"), short: "03" },
     ],
   },
   {
-    label: "Catálogo",
+    label: t(locale, "nav.catalogo"),
     items: [
-      { href: "/compendio", label: "Compendio" },
-      { href: "/cambios", label: "Cambios" },
+      { href: "/compendio", label: t(locale, "nav.compendio") },
+      { href: isEn ? "/en/changes" : "/cambios", label: t(locale, "nav.cambios") },
     ],
   },
 ];
@@ -38,25 +44,39 @@ const currentLabel = (() => {
     const match = g.items.find((i) => i.href === current);
     if (match) return match.label;
   }
-  if (current === "/") return "Portada";
-  if (current.startsWith("/compendio/componentes/")) return "Compendio · Componente";
-  if (current.startsWith("/compendio/tecnicas/")) return "Compendio · Técnica";
-  if (current.startsWith("/compendio")) return "Compendio";
-  if (current.startsWith("/casos/")) return "Compendio · Caso";
-  if (current.startsWith("/glosario/")) return "Compendio · Glosario";
-  if (current.startsWith("/recetas-agenticas/")) return "Compendio · Receta";
-  if (current === "/privacidad") return "Privacidad";
-  if (current === "/cambios") return "Cambios";
+  if (current === "/" || current === "/en") return t(locale, "crumb.portada");
+  if (current.startsWith("/compendio/componentes/")) return t(locale, "crumb.componente");
+  if (current.startsWith("/compendio/tecnicas/")) return t(locale, "crumb.tecnica");
+  if (current.startsWith("/compendio")) return t(locale, "crumb.compendio");
+  if (current.startsWith("/casos/")) return t(locale, "crumb.caso");
+  if (current.startsWith("/glosario/")) return t(locale, "crumb.glosario");
+  if (current.startsWith("/recetas-agenticas/")) return t(locale, "crumb.receta");
+  if (current === "/privacidad" || current === "/en/privacy") return t(locale, "crumb.privacidad");
+  if (current === "/cambios" || current === "/en/changes") return t(locale, "crumb.cambios");
   return null;
 })();
+
+const otherLocale: Locale = isEn ? "es" : "en";
+const langSwitchHref = toLocalePath(current, otherLocale);
+const showLangSwitch = langSwitchHref !== null;
 ---
 
 <header class="site-header" role="banner">
   <div class="site-header__inner">
-    <a href="/" class="site-header__mark" aria-label="Tres Estados, inicio">
-      <span class="mark-line mark-line--1">Los Tres</span>
-      <span class="mark-line mark-line--2">Estados</span>
-      <span class="mark-line mark-line--3">del Design System</span>
+    <a href={isEn ? "/en" : "/"} class="site-header__mark" aria-label={isEn ? "Three States, home" : "Tres Estados, inicio"}>
+      {isEn ? (
+        <>
+          <span class="mark-line mark-line--1">The Three</span>
+          <span class="mark-line mark-line--2">States</span>
+          <span class="mark-line mark-line--3">of the Design System</span>
+        </>
+      ) : (
+        <>
+          <span class="mark-line mark-line--1">Los Tres</span>
+          <span class="mark-line mark-line--2">Estados</span>
+          <span class="mark-line mark-line--3">del Design System</span>
+        </>
+      )}
     </a>
 
     {
@@ -68,7 +88,7 @@ const currentLabel = (() => {
       )
     }
 
-    <nav class="site-header__nav" aria-label="Secciones del sitio">
+    <nav class="site-header__nav" aria-label={isEn ? "Sections" : "Secciones del sitio"}>
       <ul class="site-header__groups">
         {groups.map((group) => (
           <li class="site-header__group">
@@ -96,6 +116,20 @@ const currentLabel = (() => {
         ))}
       </ul>
     </nav>
+
+    {showLangSwitch && langSwitchHref && (
+      <a
+        class="site-header__lang"
+        href={langSwitchHref}
+        hreflang={otherLocale}
+        aria-label={t(locale, "lang.switch")}
+        title={t(locale, "lang.switch")}
+      >
+        <span class="site-header__lang-current">{t(locale, "lang.current")}</span>
+        <span class="site-header__lang-sep" aria-hidden="true">·</span>
+        <span class="site-header__lang-other">{t(locale, "lang.other")}</span>
+      </a>
+    )}
   </div>
 </header>
 
@@ -301,6 +335,51 @@ const currentLabel = (() => {
     .site-header__group:nth-child(2) .site-header__nav a::before {
       content: "Estado ";
       color: var(--text-muted);
+    }
+  }
+
+  .site-header__lang {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-rule);
+    padding-bottom: 0.1em;
+    align-self: end;
+    transition: color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
+  }
+
+  .site-header__lang:hover,
+  .site-header__lang:focus-visible {
+    color: var(--text-accent);
+    border-color: var(--text-accent);
+  }
+
+  .site-header__lang-current {
+    color: var(--text-primary);
+  }
+
+  .site-header__lang-sep {
+    opacity: 0.55;
+  }
+
+  .site-header__lang-other {
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 720px) {
+    .site-header__lang {
+      align-self: start;
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--border-rule);
+      border-bottom: 0;
+      padding-bottom: 0;
+      width: 100%;
     }
   }
 </style>

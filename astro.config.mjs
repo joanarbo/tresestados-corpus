@@ -5,7 +5,14 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://tresestados.design",
   trailingSlash: "never",
-  integrations: [mdx(), sitemap()],
+  i18n: {
+    defaultLocale: "es",
+    locales: ["es", "en"],
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
+  integrations: [mdx(), sitemap({ i18n: { defaultLocale: "es", locales: { es: "es-ES", en: "en-GB" } } })],
   build: {
     format: "file",
   },

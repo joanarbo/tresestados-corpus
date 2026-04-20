@@ -1,59 +1,94 @@
 ---
+import type { Locale } from "../i18n/ui";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "es" } = Astro.props;
+const isEn = locale === "en";
 const year = new Date().getFullYear();
+
+const colofonPath = isEn ? "/en/colophon" : "/colofon";
+const cambiosPath = isEn ? "/en/changes" : "/cambios";
+const privacidadPath = isEn ? "/en/privacy" : "/privacidad";
 ---
 
 <footer class="site-footer" role="contentinfo">
   <div class="site-footer__inner">
     <section class="site-footer__block">
-      <h2 class="eyebrow">Este sitio</h2>
-      <p class="serif">
-        <em>tresestados.design</em> es el manifiesto y corpus canónico sobre Los
-        Tres Estados del Design System. Aquí vive el método. La persona vive en
-        joanarbo.com. El programa vive en institutoagentico.com.
-      </p>
+      <h2 class="eyebrow">{isEn ? "This site" : "Este sitio"}</h2>
+      {isEn ? (
+        <p class="serif">
+          <em>tresestados.design</em> is the manifesto and canonical corpus on
+          the Three States of the Design System. The method lives here. The
+          person lives at joanarbo.com. The programme lives at
+          institutoagentico.com.
+        </p>
+      ) : (
+        <p class="serif">
+          <em>tresestados.design</em> es el manifiesto y corpus canónico sobre Los
+          Tres Estados del Design System. Aquí vive el método. La persona vive en
+          joanarbo.com. El programa vive en institutoagentico.com.
+        </p>
+      )}
     </section>
 
     <section class="site-footer__block">
-      <h2 class="eyebrow">Triangulación</h2>
+      <h2 class="eyebrow">{isEn ? "Triangulation" : "Triangulación"}</h2>
       <ul class="site-footer__links">
         <li>
           <a href="https://joanarbo.com" rel="external">joanarbo.com</a>
-          <span class="site-footer__note serif"
-            >donde pienso en primera persona</span
-          >
+          <span class="site-footer__note serif">
+            {isEn ? "where I think in first person" : "donde pienso en primera persona"}
+          </span>
         </li>
         <li>
-          <a href="https://institutoagentico.com" rel="external"
-            >institutoagentico.com</a
-          >
-          <span class="site-footer__note serif"
-            >donde se practica en cohorte</span
-          >
+          <a href="https://institutoagentico.com" rel="external">institutoagentico.com</a>
+          <span class="site-footer__note serif">
+            {isEn ? "where the method is practised with other hands" : "donde se practica en cohorte"}
+          </span>
         </li>
         <li>
-          <a href="/colofon">colofón</a>
-          <span class="site-footer__note serif"
-            >método editorial y deontología del agente</span
-          >
+          <a href={colofonPath}>{isEn ? "colophon" : "colofón"}</a>
+          <span class="site-footer__note serif">
+            {isEn ? "editorial method and agent deontology" : "método editorial y deontología del agente"}
+          </span>
         </li>
       </ul>
     </section>
 
     <section class="site-footer__block">
-      <h2 class="eyebrow">Operativo</h2>
+      <h2 class="eyebrow">{isEn ? "Operational" : "Operativo"}</h2>
       <ul class="site-footer__links">
-        <li><a href="/cambios">cambios</a> <span class="site-footer__note serif">bitácora pública</span></li>
-        <li><a href="/feed.xml">RSS</a> <span class="site-footer__note serif">corpus en orden cronológico</span></li>
-        <li><a href="/privacidad">privacidad</a> <span class="site-footer__note serif">qué no recogemos del lector</span></li>
+        <li>
+          <a href={cambiosPath}>{isEn ? "changes" : "cambios"}</a>
+          <span class="site-footer__note serif">
+            {isEn ? "public changelog" : "bitácora pública"}
+          </span>
+        </li>
+        <li>
+          <a href="/feed.xml">RSS</a>
+          <span class="site-footer__note serif">
+            {isEn ? "corpus in chronological order" : "corpus en orden cronológico"}
+          </span>
+        </li>
+        <li>
+          <a href={privacidadPath}>{isEn ? "privacy" : "privacidad"}</a>
+          <span class="site-footer__note serif">
+            {isEn ? "what we do not collect from readers" : "qué no recogemos del lector"}
+          </span>
+        </li>
       </ul>
     </section>
 
     <section class="site-footer__block site-footer__meta">
       <p class="mono">
-        © {year} Joan Arbó · Editor en jefe
+        © {year} Joan Arbó · {isEn ? "Editor in chief" : "Editor en jefe"}
       </p>
       <p class="mono site-footer__version">
-        Fase 1 · Shell editorial · <a href="/colofon#estado">estado del sitio</a>
+        {isEn ? "Phase 1 · Editorial shell" : "Fase 1 · Shell editorial"} ·
+        <a href={`${colofonPath}#estado`}>{isEn ? "site status" : "estado del sitio"}</a>
       </p>
     </section>
   </div>
