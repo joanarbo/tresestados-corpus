@@ -25,6 +25,14 @@ Si le damos demasiado, se pierde. Si le damos lo estructurado, compone.
 
 Seis cambios concretos separan el Estado 1 del Estado 2.
 
+<Lamina
+  src="/images/IMG_3956.JPG"
+  alt="Timeline visual de evolución de paradigmas de diseño de interfaces: Windows 95, Mac OS X Aqua, iOS, Material Design, glassmorphism, neumorphism, bento, flat design, minimalism, 3D interactive."
+  caption="La evolución de paradigmas en diseño de interfaces (1995–2026) como demostración de que los estilos visuales son agnósticos a la estructura governance. El Estado 1 documentaba el estilo actual; el Estado 2 documenta la capacidad del sistema para mutar bajo policies sin perder coherencia semántica."
+  numero="060"
+  ratio="4-3"
+/>
+
 ### Uno. Tokens con metadatos de política
 
 Los tokens del Estado 1 son valores con nombres. Los del Estado 2 son
@@ -101,7 +109,7 @@ Un descubrimiento típico al activarla: el 30% de los componentes del
 sistema se usan menos de diez veces al mes. Material para una poda.
 
 <Lamina
-  src="/images/arquitectura/kahn-servido-servidor-estado-2.jpg"
+  src="/images/IMG_3958.JPG"
   alt="Planta arquitectónica con un gran espacio central rectangular etiquetado Espacio Servido y volúmenes laterales más pequeños etiquetados Espacio Servidor que alojan instalaciones, escaleras y conductos."
   caption="Distinción servido y servidor de Louis Kahn aplicada al design system. Los componentes son espacios servidos donde el usuario habita; tokens, policies y contract tests son espacios servidores que sirven y se dignifican como infraestructura visible. La governance no se oculta: se hace lectura obligada del plano."
   referencia="Cf. Kahn, Richards Medical Research Building, 1957–1965. Transposición editorial."
@@ -152,6 +160,14 @@ Las seis capas del Estado 1 siguen siendo las mismas (átomo, compuesto, regla, 
 
 - **La regla se vuelve ejecutable**. Lo que en el Estado 1 era convención (pull request, code review) se escribe en Rego y se ejecuta en CI con salida auditable. La policy rechaza y explica por qué rechaza. El rechazo es material didáctico.
 - **La genealogía se documenta**. Cada token lleva su historia (2019 como hex, 2022 como semantic alias, 2024 como OKLCH, 2025 con `$extensions.policy`). La genealogía permite al agente entender la intención del cambio histórico y no sólo el valor actual.
+
+<Lamina
+  src="/images/IMG_3957.JPG"
+  alt="Grafo de red mostrando nodos numerados interconectados con líneas, representando dependencias y genealogía de componentes."
+  caption="Genealogía visible de un design system: cada nodo es un componente o token; cada conexión es una dependencia documentada. Cuando el agente regenera una variante, consulta este grafo para entender qué más depende de su cambio. La genealogía no es decorativa: es el mapa de impacto."
+  numero="061"
+  ratio="1-1"
+/>
 - **El desmontaje es atómico**. Un componente compuesto (`<Card>`) se descompone explícitamente en sus unidades recombinables (`<Surface>` + `<Stack>` + `<Heading>` + `<Action>`). El agente puede recomponer dentro del espacio declarado sin inventar primitivos.
 - **Los descartes se catalogan**. Las variants propuestas y rechazadas se documentan con año y motivo. Un compendio del Estado 2 no es solo la lista de lo que existe: es también la lista de lo que se rechazó y por qué. La memoria negativa protege del reinventar.
 

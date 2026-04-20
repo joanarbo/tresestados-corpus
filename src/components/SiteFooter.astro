@@ -40,6 +40,11 @@ const year = new Date().getFullYear();
     </section>
 
     <section class="site-footer__block site-footer__author">
+      <img
+        src="/images/joanarbo.png"
+        alt="Joan Arbó"
+        class="site-footer__avatar"
+      />
       <p class="site-footer__bio serif">
         <strong>Joan Arbó</strong> · Principal UX Engineer. Ex-Amazon Alexa,
         Design &amp; Dev Lead en fintech de 40 mercados, fundador del
@@ -121,6 +126,15 @@ const year = new Date().getFullYear();
 
   .site-footer__author {
     align-self: end;
+  }
+
+  .site-footer__avatar {
+    width: 100%;
+    max-width: 160px;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: var(--space-3);
+    display: block;
   }
 
   .site-footer__bio {
