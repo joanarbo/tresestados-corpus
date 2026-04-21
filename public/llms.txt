@@ -80,7 +80,7 @@ uso del corpus por cualquier agente. Los puntos son los siguientes:
 
 ## Versión
 
-- Fase editorial: Fase 0 · Shell editorial (ver /colofon#estado).
+- Fase editorial: Fase 1 · Shell editorial · primeras demostraciones (ver /colofon#estado).
 - Generado: 2026-04-21. Este archivo se regenera manualmente cuando cambia
   la taxonomía del corpus o los puntos de entrada. El corpus completo vive
   en /llms-full.txt y se regenera en cada build.
