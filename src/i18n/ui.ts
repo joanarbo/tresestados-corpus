@@ -122,6 +122,7 @@ const bilingualPaths: Record<string, { es: string; en: string }> = {
   "/colofon": { es: "/colofon", en: "/en/colophon" },
   "/cambios": { es: "/cambios", en: "/en/changes" },
   "/privacidad": { es: "/privacidad", en: "/en/privacy" },
+  "/componer": { es: "/componer", en: "/en/compose" },
 };
 
 export function toLocalePath(currentPath: string, targetLocale: Locale): string | null {

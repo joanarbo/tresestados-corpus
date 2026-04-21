@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EjemplosPlasticos from "../../components/EjemplosPlasticos.astro";
+import GeneradorFluido from "../../components/GeneradorFluido.astro";
+
+const title = "Compose · State 3 workshop";
+const description =
+  "A dedicated workshop for the plastic generator. Ask the corpus for a piece; use it as a live proof of State 3. Includes a gallery of ready-made examples — the ones the corpus serves and the ones it refuses citing the rule.";
+const pathname = "/en/compose";
+const ogImage = "/og/estado-3.svg";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  ogImage={ogImage}
+  type="website"
+>
+  <main class="componer" id="main">
+    <header class="componer__head">
+      <span class="componer__eyebrow mono">State 3 · workshop</span>
+      <h1 class="componer__title">Compose a piece against the corpus</h1>
+      <p class="componer__sub">
+        This is a dedicated workshop for the plastic generator. The thesis
+        lives in the <a href="/en/states/state-3">State 3</a> essay; here
+        you execute it. Write an intention —a button, a card, a section— and
+        the corpus retrieves the relevant fiches, calls a model under closed
+        instructions, validates the palette against the published tokens and
+        returns a piece rendered inside a sandbox. If you ask for what it
+        does not authorize, it tells you.
+      </p>
+      <p class="componer__sub">
+        Each response declares the mutation it produced, cites the fiches
+        that justify it, and refuses explicitly when the request collides
+        with a published rule. The
+        <a href="/compendio/tecnicas/generador-fluido">technical note</a>
+        documents how it is built.
+      </p>
+    </header>
+
+    <EjemplosPlasticos locale="en" />
+
+    <GeneradorFluido locale="en" />
+
+    <footer class="componer__foot">
+      <p>
+        Want to know why this is State 3 and not just a chatbot? Read the
+        <a href="/en/states/state-3">essay</a>. How is the generator built?
+        <a href="/compendio/tecnicas/generador-fluido">Technical note</a>.
+        In Spanish? <a href="/componer">Componer en español</a>.
+      </p>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style>
+  .componer {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-5);
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .componer__head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .componer__eyebrow {
+    display: inline-block;
+    font-size: calc(var(--step--2) * 0.9);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .componer__title {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    margin: 0;
+    line-height: var(--lh-tight);
+  }
+
+  .componer__sub {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+    margin: 0;
+    max-width: 44em;
+  }
+
+  .componer__sub a {
+    color: var(--text-accent);
+  }
+
+  .componer__foot {
+    border-top: 1px solid var(--border-rule);
+    padding-top: var(--space-4);
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    line-height: var(--lh-body);
+  }
+  .componer__foot a {
+    color: var(--text-accent);
+  }
+</style>

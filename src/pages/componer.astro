@@ -1,0 +1,114 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EjemplosPlasticos from "../components/EjemplosPlasticos.astro";
+import GeneradorFluido from "../components/GeneradorFluido.astro";
+
+const title = "Componer · taller de Estado 3";
+const description =
+  "Taller dedicado al generador plástico. Pide una pieza al corpus, úsala como prueba viva del Estado 3. Incluye una colección de ejemplos ya hechos: los que el corpus sirve y los que rehúsa citando la regla.";
+const pathname = "/componer";
+const ogImage = "/og/estado-3.svg";
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  pathname={pathname}
+  ogImage={ogImage}
+  type="website"
+>
+  <main class="componer" id="main">
+    <header class="componer__head">
+      <span class="componer__eyebrow mono">Estado 3 · taller</span>
+      <h1 class="componer__title">Compón una pieza contra el corpus</h1>
+      <p class="componer__sub">
+        Este es un taller dedicado al generador plástico. La tesis vive en el
+        ensayo de <a href="/estados/estado-3">Estado 3</a>; aquí la ejecutas.
+        Escribe una intención —un botón, una card, una sección— y el corpus
+        recupera las fichas relevantes, llama a un modelo con instrucciones
+        cerradas, valida la paleta contra los tokens publicados y te devuelve
+        una pieza renderizada en un sandbox. Si pides lo que no autoriza, te
+        lo dice.
+      </p>
+      <p class="componer__sub">
+        Cada respuesta declara qué mutación ha producido, cita las fichas que
+        la justifican, y se niega explícitamente cuando la petición choca con
+        una regla publicada. La <a
+          href="/compendio/tecnicas/generador-fluido">ficha técnica</a
+        > documenta cómo está construido.
+      </p>
+    </header>
+
+    <EjemplosPlasticos locale="es" />
+
+    <GeneradorFluido locale="es" />
+
+    <footer class="componer__foot">
+      <p>
+        ¿Quieres saber por qué esto es Estado 3 y no un simple chatbot? Lee
+        el <a href="/estados/estado-3">ensayo</a>. ¿Cómo está construido el
+        generador? <a href="/compendio/tecnicas/generador-fluido">Ficha
+          técnica</a>. ¿En inglés?
+        <a href="/en/compose">Compose in English</a>.
+      </p>
+    </footer>
+  </main>
+</BaseLayout>
+
+<style>
+  .componer {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-5);
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .componer__head {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .componer__eyebrow {
+    display: inline-block;
+    font-size: calc(var(--step--2) * 0.9);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .componer__title {
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    margin: 0;
+    line-height: var(--lh-tight);
+  }
+
+  .componer__sub {
+    font-family: var(--font-serif);
+    font-size: var(--step-0);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+    margin: 0;
+    max-width: 44em;
+  }
+
+  .componer__sub a {
+    color: var(--text-accent);
+  }
+
+  .componer__foot {
+    border-top: 1px solid var(--border-rule);
+    padding-top: var(--space-4);
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    color: var(--text-muted);
+    line-height: var(--lh-body);
+  }
+  .componer__foot a {
+    color: var(--text-accent);
+  }
+</style>

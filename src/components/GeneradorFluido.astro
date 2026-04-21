@@ -55,6 +55,7 @@ const t = (k: string) => {
     rate_limited:
       "Has alcanzado el límite de peticiones (15/min). Vuelve a intentarlo en un minuto.",
     quota_remaining: "{n} de 3 regeneraciones hoy",
+    quota_dev: "∞ regeneraciones · dev",
     quota_exhausted_label: "Cuota agotada",
     quota_exhausted_text:
       "Has usado tus 3 regeneraciones de hoy. El experimento queda abierto: vuelve mañana y pídele otra cosa al corpus.",
@@ -91,6 +92,7 @@ const t = (k: string) => {
     rate_limited:
       "You've hit the request limit (15/min). Try again in a minute.",
     quota_remaining: "{n} of 3 regenerations today",
+    quota_dev: "∞ regenerations · dev",
     quota_exhausted_label: "Daily quota reached",
     quota_exhausted_text:
       "You've used your 3 regenerations for today. The experiment stays open: come back tomorrow and ask the corpus for something else.",
@@ -218,6 +220,7 @@ const t = (k: string) => {
         rate_limited:
           "Has alcanzado el límite de peticiones (15/min). Vuelve a intentarlo en un minuto.",
         quota_remaining: "{n} de 3 regeneraciones hoy",
+        quota_dev: "∞ regeneraciones · dev",
         quota_exhausted_label: "Cuota agotada",
         quota_exhausted_text:
           "Has usado tus 3 regeneraciones de hoy. El experimento queda abierto: vuelve mañana y pídele otra cosa al corpus.",
@@ -236,6 +239,7 @@ const t = (k: string) => {
         rate_limited:
           "You've hit the request limit (15/min). Try again in a minute.",
         quota_remaining: "{n} of 3 regenerations today",
+        quota_dev: "∞ regenerations · dev",
         quota_exhausted_label: "Daily quota reached",
         quota_exhausted_text:
           "You've used your 3 regenerations for today. The experiment stays open: come back tomorrow and ask the corpus for something else.",
@@ -253,9 +257,27 @@ const t = (k: string) => {
     // bloqueados, iframe sin permisos) el generador se bloquea en cerrado:
     // la cuota es la única barandilla por-usuario que tenemos y sin ella
     // cualquier visitante podría quemar crédito del corpus sin límite.
+    //
+    // Bypass en local: durante desarrollo (localhost / .local) no contamos
+    // ni bloqueamos — iterar sin quemar la cuota diaria del navegador.
     const QUOTA_KEY = "tresestados:gen:quota:v1";
     const QUOTA_MAX = 3;
     const quotaEl = root.querySelector("[data-gen-quota]");
+
+    function isDevEnvironment() {
+      // Estrictamente local — Netlify previews (.netlify.app) NO cuentan:
+      // son URLs públicas compartibles y quemarían la cuota de API sin
+      // techo. Bypass sólo para la máquina del autor/contribuyentes.
+      const h = window.location.hostname;
+      return (
+        h === "localhost" ||
+        h === "127.0.0.1" ||
+        h === "0.0.0.0" ||
+        h === "" ||
+        h.endsWith(".local")
+      );
+    }
+    const isDev = isDevEnvironment();
 
     function localStorageAvailable() {
       try {
@@ -268,7 +290,9 @@ const t = (k: string) => {
         return false;
       }
     }
-    const storageOk = localStorageAvailable();
+    // En dev el gate de storage se desactiva: queremos iterar aunque
+    // estemos en un iframe de herramienta de preview sin storage.
+    const storageOk = isDev || localStorageAvailable();
 
     function todayKey() {
       const d = new Date();
@@ -301,18 +325,30 @@ const t = (k: string) => {
     }
 
     function remainingToday() {
+      // Dev: sin límite. Queremos iterar el componente sin quemar la cuota
+      // diaria del navegador — Infinity > 0 para cualquier gate.
+      if (isDev) return Infinity;
       return Math.max(0, QUOTA_MAX - readQuota().count);
     }
 
     function incrementQuota() {
+      if (isDev) return; // no contamos en dev
       const q = readQuota();
       q.count = Math.min(QUOTA_MAX, q.count + 1);
       writeQuota(q);
     }
 
     function updateQuotaUi() {
-      const left = remainingToday();
       if (!quotaEl) return;
+      if (isDev) {
+        // Mostramos el bypass explícitamente para que sea visible desde
+        // localhost/preview: "nunca dudes de dónde estás".
+        quotaEl.textContent = T.quota_dev || "∞ · dev";
+        quotaEl.hidden = false;
+        quotaEl.dataset.left = "dev";
+        return;
+      }
+      const left = remainingToday();
       quotaEl.textContent = (T.quota_remaining || "{n}/3").replace(
         "{n}",
         String(left)

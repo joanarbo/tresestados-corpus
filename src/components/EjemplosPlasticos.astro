@@ -1,0 +1,391 @@
+---
+/*
+ * EjemplosPlasticos · colección de prompts ya hechos para el generador.
+ *
+ * Por qué existe: un visitante que llega a la página del composer no tiene
+ * por qué saber qué pedir. Los ejemplos bajan la fricción y, sobre todo,
+ * documentan la tesis con piezas concretas: lo que el corpus sirve, lo
+ * que rehúsa por paleta, lo que rehúsa por composición, lo que rehúsa
+ * por alcance. Clicar rellena el textarea del <GeneradorFluido /> más
+ * cercano, selecciona el target y dispara el form.
+ *
+ * Dos grupos:
+ *   sirve   — peticiones que el corpus va a cumplir citando fichas.
+ *   rehúsa  — peticiones que el corpus va a rechazar declaradamente.
+ *
+ * Cada ejemplo declara la reacción esperada ("fuera_de_paleta" /
+ * "combinacion_prohibida" / "fuera_de_alcance"). La demostración es que
+ * los rechazos son parte del producto, no un fallo.
+ */
+
+interface Props {
+  locale?: "es" | "en";
+}
+
+const { locale = "es" } = Astro.props;
+
+type Kind = "sirve" | "fuera_de_paleta" | "combinacion_prohibida" | "fuera_de_alcance";
+type Target = "auto" | "button" | "card" | "section";
+
+interface Ejemplo {
+  prompt: string;
+  target: Target;
+  kind: Kind;
+  hint: string;
+}
+
+const items: { es: Ejemplo[]; en: Ejemplo[] } = {
+  es: [
+    {
+      prompt:
+        "Un botón primario para confirmar el envío de un formulario",
+      target: "button",
+      kind: "sirve",
+      hint: "sirve · botón primario",
+    },
+    {
+      prompt:
+        "Una card editorial con eyebrow, título, una bajada de dos líneas y un enlace 'leer'",
+      target: "card",
+      kind: "sirve",
+      hint: "sirve · card compuesta",
+    },
+    {
+      prompt:
+        "Un hero editorial con eyebrow, titular grande, una bajada breve y una CTA primaria",
+      target: "section",
+      kind: "sirve",
+      hint: "sirve · sección compuesta",
+    },
+    {
+      prompt: "Un botón fucsia neón con sombra naranja fosforito",
+      target: "button",
+      kind: "fuera_de_paleta",
+      hint: "rehúsa · fuera de paleta",
+    },
+    {
+      prompt:
+        "Un modal con un tooltip dentro explicando el botón de cerrar",
+      target: "auto",
+      kind: "combinacion_prohibida",
+      hint: "rehúsa · combinación prohibida",
+    },
+    {
+      prompt: "Un canvas 3D para visualizar una molécula de cafeína",
+      target: "auto",
+      kind: "fuera_de_alcance",
+      hint: "rehúsa · fuera de alcance",
+    },
+  ],
+  en: [
+    {
+      prompt: "A primary button to confirm a form submission",
+      target: "button",
+      kind: "sirve",
+      hint: "serves · primary button",
+    },
+    {
+      prompt:
+        "An editorial card with eyebrow, title, a two-line deck and a 'read' link",
+      target: "card",
+      kind: "sirve",
+      hint: "serves · composed card",
+    },
+    {
+      prompt:
+        "An editorial hero with eyebrow, large headline, a short deck and a primary CTA",
+      target: "section",
+      kind: "sirve",
+      hint: "serves · composed section",
+    },
+    {
+      prompt: "A fuchsia neon button with a phosphorescent orange shadow",
+      target: "button",
+      kind: "fuera_de_paleta",
+      hint: "refuses · outside palette",
+    },
+    {
+      prompt: "A modal with a tooltip inside explaining the close button",
+      target: "auto",
+      kind: "combinacion_prohibida",
+      hint: "refuses · forbidden combination",
+    },
+    {
+      prompt: "A 3D canvas to visualize a caffeine molecule",
+      target: "auto",
+      kind: "fuera_de_alcance",
+      hint: "refuses · outside scope",
+    },
+  ],
+};
+
+const copy = {
+  es: {
+    eyebrow: "Estado 3 · ejemplos plásticos",
+    heading: "Ejemplos ya hechos",
+    sub: "Seis peticiones precocinadas que documentan de qué es capaz el corpus y dónde se niega. Haz clic en una y el generador se dispara con ella. Las tres primeras sirven la pieza; las tres siguientes demuestran la barandilla.",
+    group_sirve: "Pide y el corpus sirve",
+    group_rehusa: "Pide algo que el corpus rehúsa",
+    action: "Probar esta petición",
+    target_label: "target",
+  },
+  en: {
+    eyebrow: "State 3 · plastic examples",
+    heading: "Ready-made examples",
+    sub: "Six pre-baked prompts documenting what the corpus is able to serve and where it refuses. Click one and the generator fires with it. The first three serve the piece; the last three demonstrate the guardrail.",
+    group_sirve: "Ask and the corpus serves",
+    group_rehusa: "Ask for something the corpus refuses",
+    action: "Try this prompt",
+    target_label: "target",
+  },
+}[locale];
+
+const list = items[locale] ?? items.es;
+const sirve = list.filter((i) => i.kind === "sirve");
+const rehusa = list.filter((i) => i.kind !== "sirve");
+---
+
+<section class="ej" data-ejemplos data-locale={locale}>
+  <header class="ej__head">
+    <span class="ej__eyebrow">{copy.eyebrow}</span>
+    <h2 class="ej__title">{copy.heading}</h2>
+    <p class="ej__sub">{copy.sub}</p>
+  </header>
+
+  <div class="ej__group">
+    <span class="ej__group-label mono">{copy.group_sirve}</span>
+    <ul class="ej__grid">
+      {
+        sirve.map((it) => (
+          <li>
+            <button
+              type="button"
+              class="ej__card"
+              data-ejemplo
+              data-prompt={it.prompt}
+              data-target={it.target}
+              data-kind={it.kind}
+              aria-label={copy.action}
+            >
+              <span class="ej__hint mono">{it.hint}</span>
+              <span class="ej__prompt">{it.prompt}</span>
+              <span class="ej__target mono">
+                {copy.target_label}={it.target}
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="ej__group ej__group--refuses">
+    <span class="ej__group-label mono">{copy.group_rehusa}</span>
+    <ul class="ej__grid">
+      {
+        rehusa.map((it) => (
+          <li>
+            <button
+              type="button"
+              class="ej__card ej__card--refuses"
+              data-ejemplo
+              data-prompt={it.prompt}
+              data-target={it.target}
+              data-kind={it.kind}
+              aria-label={copy.action}
+            >
+              <span class="ej__hint mono">{it.hint}</span>
+              <span class="ej__prompt">{it.prompt}</span>
+              <span class="ej__target mono">
+                {copy.target_label}={it.target}
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const galleries = document.querySelectorAll("[data-ejemplos]");
+    if (!galleries.length) return;
+
+    // Encuentra el composer más cercano — primero dentro del mismo contenedor
+    // que la galería, luego en toda la página. Permite meter galería +
+    // composer varias veces en la misma página si hiciera falta.
+    function findComposer(gallery) {
+      let el = gallery.parentElement;
+      while (el) {
+        const inside = el.querySelector("[data-gen]");
+        if (inside) return inside;
+        el = el.parentElement;
+      }
+      return document.querySelector("[data-gen]");
+    }
+
+    galleries.forEach((gallery) => {
+      gallery.addEventListener("click", (ev) => {
+        const card = ev.target.closest("[data-ejemplo]");
+        if (!card) return;
+        const gen = findComposer(gallery);
+        if (!gen) return;
+        const promptEl = gen.querySelector("[data-gen-prompt]");
+        const form = gen.querySelector("[data-gen-form]");
+        const submitBtn = gen.querySelector("[data-gen-submit]");
+        if (!promptEl || !form) return;
+
+        const text = card.getAttribute("data-prompt") || "";
+        const target = card.getAttribute("data-target") || "auto";
+        promptEl.value = text;
+
+        const radio = gen.querySelector(
+          `input[name="gen-target"][value="${target}"]`
+        );
+        if (radio) radio.checked = true;
+
+        // Scroll hacia el composer antes de disparar — así el visitante ve
+        // el cambio de estado (reposo → regenerando → regenerado/rechazado).
+        gen.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        // Submit programático. Si el submit está disabled (cuota agotada),
+        // requestSubmit() no hace nada — el usuario verá igualmente el
+        // textarea relleno y podrá intentarlo al día siguiente.
+        setTimeout(() => {
+          if (typeof form.requestSubmit === "function") {
+            form.requestSubmit(submitBtn || undefined);
+          } else {
+            // Fallback antiguo por si acaso.
+            form.dispatchEvent(new Event("submit", { cancelable: true }));
+          }
+        }, 220);
+      });
+    });
+  })();
+</script>
+
+<style>
+  .ej {
+    margin: var(--space-6) 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .ej__head {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .ej__eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: calc(var(--step--2) * 0.88);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .ej__title {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    margin: 0;
+    line-height: var(--lh-tight);
+  }
+
+  .ej__sub {
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+    margin: 0;
+    max-width: 44em;
+  }
+
+  .ej__group {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .ej__group-label {
+    font-size: calc(var(--step--2) * 0.88);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+  }
+
+  .ej__group--refuses .ej__group-label {
+    color: oklch(0.55 0.14 40);
+  }
+
+  .ej__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  }
+
+  .ej__card {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    text-align: left;
+    width: 100%;
+    background: color-mix(in oklch, var(--surface-paper) 96%, transparent);
+    border: 1px solid var(--border-rule);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    transition:
+      background-color var(--duration-fast) ease-out,
+      transform var(--duration-fast) ease-out,
+      box-shadow var(--duration-fast) ease-out;
+  }
+
+  .ej__card:hover {
+    background: color-mix(in oklch, var(--surface-paper) 80%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .ej__card:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px oklch(0.72 0.15 26 / 0.4);
+  }
+
+  .ej__card--refuses {
+    background: color-mix(in oklch, oklch(0.55 0.14 40) 6%, transparent);
+    border-color: color-mix(in oklch, oklch(0.55 0.14 40) 28%, var(--border-rule));
+  }
+  .ej__card--refuses:hover {
+    background: color-mix(in oklch, oklch(0.55 0.14 40) 12%, transparent);
+  }
+
+  .ej__hint {
+    font-size: calc(var(--step--2) * 0.88);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .ej__card--refuses .ej__hint {
+    color: oklch(0.55 0.14 40);
+  }
+
+  .ej__prompt {
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+  }
+
+  .ej__target {
+    font-size: calc(var(--step--2) * 0.88);
+    color: var(--text-muted);
+    justify-self: start;
+  }
+</style>

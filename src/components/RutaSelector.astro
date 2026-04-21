@@ -74,6 +74,18 @@ const rutas = [
     border-top: 1px solid var(--border-rule);
     counter-increment: ruta;
     position: relative;
+    transition:
+      background-color var(--duration-fast) ease-out,
+      border-top-color var(--duration-fast) ease-out;
+  }
+
+  /* Hover sólo en la ruta activa — la disabled queda explícitamente inerte. */
+  .ruta:not(.ruta--disabled):hover {
+    background: color-mix(in oklch, var(--surface-paper) 8%, transparent);
+    border-top-color: var(--accent-rule, var(--text-accent));
+  }
+  .ruta:not(.ruta--disabled):hover::before {
+    color: var(--text-accent);
   }
 
   .ruta::before {
@@ -85,11 +97,13 @@ const rutas = [
     position: absolute;
     top: var(--space-2);
     right: var(--space-3);
+    transition: color var(--duration-fast) ease-out;
   }
 
   .ruta__label {
     font-size: var(--step-1);
     font-weight: 500;
+    color: var(--text-primary);
   }
 
   .ruta__duration {
@@ -104,14 +118,33 @@ const rutas = [
     line-height: var(--lh-body);
   }
 
-  .ruta--disabled {
-    opacity: 0.6;
+  /*
+   * Disabled: señal de jerarquía sin sacrificar lectura. Antes usábamos
+   * opacity:.6 que, sumado a --text-muted en prosa y duration, dejaba el
+   * texto casi ilegible sobre fondo oscuro. Ahora la de-emphasis vive en
+   * los colores individuales, con contraste suficiente para lectura real.
+   */
+  .ruta--disabled .ruta__label {
+    color: color-mix(in oklch, var(--text-primary) 78%, transparent);
+    font-weight: 400;
+  }
+  .ruta--disabled .ruta__duration {
+    color: color-mix(in oklch, var(--text-accent) 72%, transparent);
+  }
+  .ruta--disabled .ruta__desc {
+    color: color-mix(in oklch, var(--text-primary) 70%, transparent);
   }
 
   .ruta__soon {
     font-size: var(--step--2);
-    color: var(--text-muted);
+    color: var(--text-accent);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
+    padding: 0.15em 0.5em;
+    background: color-mix(in oklch, var(--text-accent) 12%, transparent);
+    border: 1px solid
+      color-mix(in oklch, var(--text-accent) 35%, var(--border-rule));
+    border-radius: 0.25rem;
+    justify-self: start;
   }
 </style>
