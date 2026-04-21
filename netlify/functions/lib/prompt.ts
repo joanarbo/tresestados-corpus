@@ -28,7 +28,15 @@ export interface ScoredChunk {
   similarity: number;
 }
 
-export type Target = "button" | "card" | "section" | "auto";
+export type Target =
+  | "button"
+  | "card"
+  | "section"
+  | "input"
+  | "modal"
+  | "badge"
+  | "toast"
+  | "auto";
 
 export interface GenerateInput {
   prompt: string;
@@ -105,6 +113,24 @@ export function buildSystemPrompt(locale: "es" | "en"): string {
 }
 
 export function buildUserPrompt(input: GenerateInput): string {
+  // Versión string-plana (fallback para Together y cualquier consumidor
+  // que no soporte blocks). Mismo contenido que buildUserBlocks, serializado.
+  const parts = buildUserBlocks(input);
+  return parts.palette + "\n\n" + parts.variable;
+}
+
+/**
+ * Separa el user prompt en dos bloques para permitir prompt caching:
+ *   - palette: la PALETA CANÓNICA (estable entre peticiones; prefix cacheable).
+ *   - variable: prompt del usuario + target + CITED CONTEXT (cambia cada vez).
+ *
+ * Anthropic cachea el prefijo hasta (e incluyendo) el bloque marcado con
+ * cache_control. Por eso la paleta va primero y el contexto variable después.
+ */
+export function buildUserBlocks(input: GenerateInput): {
+  palette: string;
+  variable: string;
+} {
   const { prompt, target, context, tokens, locale } = input;
 
   const contextBlock = context
@@ -115,12 +141,17 @@ export function buildUserPrompt(input: GenerateInput): string {
 
   const tokensBlock = tokens.slice(0, 200).join(", ");
 
-  const header =
+  const palette =
     locale === "en"
-      ? `USER PROMPT: ${prompt}\nTARGET: ${target}\n\nCITED CONTEXT:\n\n${contextBlock}\n\nCANONICAL PALETTE (allowed tokens):\n${tokensBlock}`
-      : `PROMPT DEL USUARIO: ${prompt}\nTARGET: ${target}\n\nCONTEXTO CITADO:\n\n${contextBlock}\n\nPALETA CANÓNICA (tokens permitidos):\n${tokensBlock}`;
+      ? `CANONICAL PALETTE (allowed tokens):\n${tokensBlock}`
+      : `PALETA CANÓNICA (tokens permitidos):\n${tokensBlock}`;
 
-  return header;
+  const variable =
+    locale === "en"
+      ? `USER PROMPT: ${prompt}\nTARGET: ${target}\n\nCITED CONTEXT:\n\n${contextBlock}`
+      : `PROMPT DEL USUARIO: ${prompt}\nTARGET: ${target}\n\nCONTEXTO CITADO:\n\n${contextBlock}`;
+
+  return { palette, variable };
 }
 
 /**
@@ -132,17 +163,19 @@ export async function callModel(
   input: GenerateInput
 ): Promise<{ raw: string; provider: "anthropic" | "together" }> {
   const system = buildSystemPrompt(input.locale);
-  const user = buildUserPrompt(input);
+  const blocks = buildUserBlocks(input);
 
   try {
-    const raw = await callClaude(system, user);
+    const raw = await callClaude(system, blocks);
     return { raw, provider: "anthropic" };
   } catch (err) {
     console.warn("[prompt] Claude failed, falling back to Together:", err);
+    // Together no soporta bloques multipart como Anthropic; serializamos.
+    const userFlat = blocks.palette + "\n\n" + blocks.variable;
     const primary = process.env.TOGETHER_MODEL;
     const fallback = process.env.TOGETHER_FALLBACK_MODEL;
     try {
-      const raw = await callTogether(system, user, primary);
+      const raw = await callTogether(system, userFlat, primary);
       return { raw, provider: "together" };
     } catch (err2) {
       if (!fallback) throw err2;
@@ -150,26 +183,70 @@ export async function callModel(
         "[prompt] Together primary failed, trying TOGETHER_FALLBACK_MODEL:",
         err2
       );
-      const raw = await callTogether(system, user, fallback);
+      const raw = await callTogether(system, userFlat, fallback);
       return { raw, provider: "together" };
     }
   }
 }
 
-async function callClaude(system: string, user: string): Promise<string> {
+async function callClaude(
+  system: string,
+  blocks: { palette: string; variable: string }
+): Promise<string> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY missing");
 
-  const model = process.env.ANTHROPIC_MODEL ?? "claude-sonnet-4-5";
+  // Default a Haiku 4.5 por latencia. Se puede forzar Sonnet u Opus vía env.
+  const model = process.env.ANTHROPIC_MODEL ?? "claude-haiku-4-5";
   // Netlify Functions timeout por defecto es 10s, configurable hasta 26s.
   // Cortamos el Claude call a 22s para dejar presupuesto al guardrail.
   const client = new Anthropic({ apiKey, timeout: 22_000, maxRetries: 0 });
+
+  // Prompt caching: marcamos el system + paleta como prefijo cacheable.
+  // Anthropic cachea hasta (e incluyendo) el último bloque con cache_control.
+  // Si el prefijo no llega al mínimo de tokens del modelo, simplemente no
+  // cachea (no error). Saves 1.5–3s en hits warm.
   const msg = await client.messages.create({
     model,
-    max_tokens: 2048,
-    system,
-    messages: [{ role: "user", content: user }],
+    max_tokens: 1200,
+    system: [
+      {
+        type: "text",
+        text: system,
+        cache_control: { type: "ephemeral" },
+      },
+    ],
+    messages: [
+      {
+        role: "user",
+        content: [
+          {
+            type: "text",
+            text: blocks.palette,
+            cache_control: { type: "ephemeral" },
+          },
+          {
+            type: "text",
+            text: blocks.variable,
+          },
+        ],
+      },
+    ],
   });
+
+  // Log de caching — confirma que el prefijo cachea en hits warm.
+  // cache_creation_input_tokens = primera vez que se crea el cache.
+  // cache_read_input_tokens = hits (lo que nos ahorra latencia).
+  const u = msg.usage as unknown as {
+    input_tokens: number;
+    output_tokens: number;
+    cache_creation_input_tokens?: number;
+    cache_read_input_tokens?: number;
+  };
+  console.log(
+    `[claude] model=${model} in=${u.input_tokens} out=${u.output_tokens} ` +
+      `cache_write=${u.cache_creation_input_tokens ?? 0} cache_read=${u.cache_read_input_tokens ?? 0}`
+  );
 
   const block = msg.content.find((b) => b.type === "text");
   if (!block || block.type !== "text") {

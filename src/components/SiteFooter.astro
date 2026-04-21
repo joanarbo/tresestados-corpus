@@ -1,4 +1,11 @@
 ---
+interface Props {
+  locale?: "es" | "en";
+}
+const { locale = "es" } = Astro.props;
+// El input del footer apunta al taller dedicado (composer arriba del fold),
+// no al ensayo de Estado 3 (donde había que scrollear hasta abajo).
+const composerHref = locale === "en" ? "/en/compose" : "/componer";
 const now = new Date();
 const year = now.getFullYear();
 const meses = [
@@ -28,7 +35,7 @@ const lastUpdate = `${now.getDate()} de ${meses[now.getMonth()]} de ${year}`;
       </p>
       <form
         class="site-footer__ask-form"
-        action="/estados/estado-3"
+        action={composerHref}
         method="get"
       >
         <label class="visually-hidden" for="site-footer-ask"
@@ -97,7 +104,9 @@ const lastUpdate = `${now.getDate()} de ${meses[now.getMonth()]} de ${year}`;
           href="https://institutoagentico.com"
           target="_blank"
           rel="noopener external">Instituto de Diseño Agéntico</a>.
-        Escribe sobre rigor documental como forma de innovación.
+        Lleva años investigando y practicando design systems en
+        organizaciones de distinto tamaño, y escribe el método que
+        emerge de esa práctica.
       </p>
       <nav class="site-footer__author-links mono">
         <a href="/manifiesto">Leer el manifiesto</a>
@@ -244,7 +253,8 @@ const lastUpdate = `${now.getDate()} de ${meses[now.getMonth()]} de ${year}`;
     opacity: 0.75;
   }
 
-  /* Pide una pieza · input compacto que redirige a /estados/estado-3?q=…
+  /* Pide una pieza · input compacto que redirige al taller dedicado
+     (/componer o /en/compose) con ?q=… para auto-disparar el generador.
      y auto-dispara el GeneradorFluido al aterrizar. */
   .site-footer__ask-lead {
     font-size: var(--step--1);

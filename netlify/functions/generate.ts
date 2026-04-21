@@ -38,7 +38,18 @@ import type {
 
 const RequestSchema = z.object({
   prompt: z.string().min(3).max(500),
-  target: z.enum(["button", "card", "section", "auto"]).default("auto"),
+  target: z
+    .enum([
+      "button",
+      "card",
+      "section",
+      "input",
+      "modal",
+      "badge",
+      "toast",
+      "auto",
+    ])
+    .default("auto"),
   locale: z.enum(["es", "en"]).default("es"),
 });
 
@@ -181,9 +192,32 @@ function loadTokens(): TokensFile {
 // ---------- Scoring / retrieval ----------
 
 /**
+ * Mapea un target de la UI a (a) slugs que deben hacer match y (b) familias
+ * editoriales afines. Para "input" cubrimos toda la familia Inputs
+ * (input-text, checkbox, radio, select, toggle), no sólo input-text.
+ */
+const TARGET_SLUG_HINTS: Record<string, string[]> = {
+  button: ["button"],
+  card: ["card"],
+  section: [], // section es un layout concept, no una ficha concreta
+  input: ["input", "checkbox", "radio", "select", "toggle"],
+  modal: ["modal"],
+  badge: ["badge"],
+  toast: ["toast"],
+};
+
+const TARGET_FAMILY_HINTS: Record<string, string[]> = {
+  input: ["inputs", "input"],
+  modal: ["overlays", "overlay"],
+  badge: ["feedback", "labels"],
+  toast: ["feedback"],
+};
+
+/**
  * Ajusta el score crudo con:
  *  +0.05 si el chunk es de tipo "estado" (reglas transversales).
- *  +0.04 si es de "ficha-componente" y target != auto y familia coincide.
+ *  +0.04 si es ficha-componente y el slug coincide con el target.
+ *  +0.03 si familia del chunk coincide con la familia implícita del target.
  *  +0.03 si el chunk contiene "mutación plástica" o "séptima regla" (Estado 3).
  */
 function boostScore(
@@ -193,10 +227,19 @@ function boostScore(
 ): number {
   let s = rawScore;
   if (chunk.tipo === "estado") s += 0.05;
+
   if (target !== "auto" && chunk.tipo === "ficha-componente") {
     const slugLower = chunk.slug.toLowerCase();
-    if (slugLower.includes(target)) s += 0.04;
+    const slugHints = TARGET_SLUG_HINTS[target] ?? [target];
+    if (slugHints.some((h) => slugLower.includes(h))) s += 0.04;
+
+    const familyHints = TARGET_FAMILY_HINTS[target];
+    const familia = (chunk.familia ?? "").toLowerCase();
+    if (familia && familyHints?.some((h) => familia.includes(h))) {
+      s += 0.03;
+    }
   }
+
   const textLower = chunk.text.toLowerCase();
   if (
     textLower.includes("mutación plástica") ||

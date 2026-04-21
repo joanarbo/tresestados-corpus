@@ -38,6 +38,10 @@ const t = (k: string) => {
     target_button: "botón",
     target_card: "card",
     target_section: "sección",
+    target_input: "input",
+    target_modal: "modal",
+    target_badge: "badge",
+    target_toast: "toast",
     submit: "Regenerar",
     state_idle: "reposo",
     state_thinking: "regenerando",
@@ -45,15 +49,45 @@ const t = (k: string) => {
     state_refused: "rechazado",
     state_error: "error",
     stage_empty: "La pieza renderizada aparecerá aquí.",
+    stage_refused: "⊘ Pieza rechazada por el corpus.",
     declared_label: "Mutación declarada ·",
     cited_label: "Citado",
     refused_label: "El corpus rehúsa",
     deontology:
       "Este generador sólo combina lo publicado. No inventa colores, no añade tipografías, no consume tokens fuera del corpus. Si lo pides, se niega y explica dónde está la regla. Ver /colofon#deontologia.",
     error_generic:
-      "Algo ha fallado. Puede ser que el corpus no esté aún embebido en este entorno. Vuelve a intentarlo en un rato.",
+      "Algo ha fallado y no sabemos exactamente qué. Vuelve a intentarlo en un rato y, si persiste, abre la consola del navegador para ver el detalle.",
     rate_limited:
       "Has alcanzado el límite de peticiones (15/min). Vuelve a intentarlo en un minuto.",
+    // Diccionario de errores del backend → prosa humana.
+    // Cada código aparece en el <span> debajo del botón (mismo fold),
+    // precedido por "Error · ". La descripción dice qué ha fallado y
+    // qué puedes hacer (o qué depende del operador del sitio).
+    error_label: "Error ·",
+    error_network:
+      "No hemos podido alcanzar la función generate. Mira tu conexión o pruébalo en un minuto: puede ser un cold-start de Netlify.",
+    error_bad_response:
+      "La función respondió con algo que no es JSON. Probablemente cayó a mitad de respuesta; reintenta.",
+    error_invalid_json:
+      "El servidor dice que tu petición no es JSON válido. Esto normalmente es un bug del cliente; recarga la página.",
+    error_invalid_request:
+      "Tu petición no pasó la validación (prompt vacío, demasiado largo, o target desconocido). Ajusta el texto y reintenta.",
+    error_corpus_unavailable:
+      "El corpus embebido no está disponible en este entorno. Requiere ejecutar `npm run embeddings` con VOYAGE_API_KEY antes del build.",
+    error_corpus_empty:
+      "El corpus embebido está vacío. Verifica que VOYAGE_API_KEY existía en build y relanza `npm run embeddings`.",
+    error_embed_failed:
+      "Voyage AI no pudo embeber tu prompt. Suele ser rate-limit o quota de la API de embeddings. Espera unos segundos y reintenta.",
+    error_model_failed:
+      "Claude y el fallback de Together fallaron los dos. Timeout, rate-limit o cuota. Espera un poco o cambia de pregunta.",
+    error_model_invalid_json:
+      "El modelo devolvió texto que no contiene JSON. Sonnet/Haiku a veces lo hace cuando el prompt está muy al límite. Reformula la petición.",
+    error_model_schema_invalid:
+      "El modelo devolvió JSON pero no cumple el contrato (faltan campos html, declared_mutation o citations). Reintenta; si persiste, simplifica la petición.",
+    error_method_not_allowed:
+      "La función sólo acepta POST. Esto sólo ocurre si estás llamando a mano.",
+    error_unknown:
+      "Error desconocido devuelto por el backend. Revisa la consola para ver el código exacto.",
     quota_remaining: "{n} de 3 regeneraciones hoy",
     quota_dev: "∞ regeneraciones · dev",
     quota_exhausted_label: "Cuota agotada",
@@ -75,6 +109,10 @@ const t = (k: string) => {
     target_button: "button",
     target_card: "card",
     target_section: "section",
+    target_input: "input",
+    target_modal: "modal",
+    target_badge: "badge",
+    target_toast: "toast",
     submit: "Regenerate",
     state_idle: "idle",
     state_thinking: "regenerating",
@@ -82,15 +120,43 @@ const t = (k: string) => {
     state_refused: "refused",
     state_error: "error",
     stage_empty: "The rendered piece will appear here.",
+    stage_refused: "⊘ Piece refused by the corpus.",
     declared_label: "Declared mutation ·",
     cited_label: "Cited",
     refused_label: "The corpus refuses",
     deontology:
       "This generator only combines what has been published. It does not invent colors, it does not add typefaces, it does not consume tokens outside the corpus. If you ask for something outside, it refuses and points at the rule. See /en/colophon#deontology.",
     error_generic:
-      "Something went wrong. The corpus may not yet be embedded in this environment. Try again shortly.",
+      "Something went wrong and we don't know exactly what. Try again soon; if it persists, open the browser console for the exact code.",
     rate_limited:
       "You've hit the request limit (15/min). Try again in a minute.",
+    // Backend error code → human prose. Shown in the refusal panel
+    // prefixed by "Error · " so the user sees WHY in plain language.
+    error_label: "Error ·",
+    error_network:
+      "Could not reach the generate function. Check your connection or try again in a minute — might be a Netlify cold start.",
+    error_bad_response:
+      "The function returned something that is not JSON. It probably crashed mid-response; retry.",
+    error_invalid_json:
+      "The server says your request body is not valid JSON. Usually a client bug; reload the page.",
+    error_invalid_request:
+      "Your request failed validation (empty prompt, too long, or unknown target). Adjust and retry.",
+    error_corpus_unavailable:
+      "The embedded corpus is not available in this environment. Requires running `npm run embeddings` with VOYAGE_API_KEY before build.",
+    error_corpus_empty:
+      "The embedded corpus is empty. Check VOYAGE_API_KEY was set at build time and rerun `npm run embeddings`.",
+    error_embed_failed:
+      "Voyage AI could not embed your prompt. Usually a rate-limit or quota issue on the embeddings API. Wait a few seconds and retry.",
+    error_model_failed:
+      "Claude and the Together fallback both failed. Timeout, rate-limit or quota. Wait a bit or try a different prompt.",
+    error_model_invalid_json:
+      "The model returned text without JSON. Happens when the prompt hits a weird edge case. Rephrase the request.",
+    error_model_schema_invalid:
+      "The model returned JSON that does not match the contract (missing html, declared_mutation or citations). Retry; if it persists, simplify the request.",
+    error_method_not_allowed:
+      "The function only accepts POST. This only happens if you are calling it by hand.",
+    error_unknown:
+      "Unknown error returned by the backend. Check the console for the exact code.",
     quota_remaining: "{n} of 3 regenerations today",
     quota_dev: "∞ regenerations · dev",
     quota_exhausted_label: "Daily quota reached",
@@ -143,6 +209,26 @@ const t = (k: string) => {
       <label
         ><input type="radio" name="gen-target" value="section" /><span
           >{t("target_section")}</span
+        ></label
+      >
+      <label
+        ><input type="radio" name="gen-target" value="input" /><span
+          >{t("target_input")}</span
+        ></label
+      >
+      <label
+        ><input type="radio" name="gen-target" value="modal" /><span
+          >{t("target_modal")}</span
+        ></label
+      >
+      <label
+        ><input type="radio" name="gen-target" value="badge" /><span
+          >{t("target_badge")}</span
+        ></label
+      >
+      <label
+        ><input type="radio" name="gen-target" value="toast" /><span
+          >{t("target_toast")}</span
         ></label
       >
     </fieldset>
@@ -383,10 +469,15 @@ const t = (k: string) => {
     function setState(s) {
       stateEl.textContent = T[`state_${s}`] || s;
       stateEl.dataset.state = s;
+      // Exponemos el estado a nivel raíz para que CSS puntúe la stage
+      // (p. ej. respiración "Her" durante state=thinking).
+      root.dataset.state = s;
     }
 
     function clearUi() {
       emptyEl.hidden = false;
+      emptyEl.textContent = T.stage_empty;
+      emptyEl.dataset.variant = "idle";
       iframe.hidden = true;
       iframe.removeAttribute("srcdoc");
       declaredEl.hidden = true;
@@ -407,6 +498,7 @@ const t = (k: string) => {
       iframe.srcdoc = doc;
       iframe.hidden = false;
       emptyEl.hidden = true;
+      emptyEl.dataset.variant = "idle";
     }
 
     function renderDeclared(text) {
@@ -417,6 +509,12 @@ const t = (k: string) => {
 
     function renderRefused(refused) {
       if (!refused) return;
+      // Swap the stage placeholder para que el rechazo sea visible sin scroll:
+      // el usuario ve la señal dentro del mismo fold del botón.
+      emptyEl.textContent = T.stage_refused || T.stage_empty;
+      emptyEl.dataset.variant = "refused";
+      emptyEl.hidden = false;
+      iframe.hidden = true;
       refusedText.textContent = `${refused.reason.replace(/_/g, " ")} · ${refused.explanation}`;
       refusedEl.hidden = false;
     }
@@ -438,6 +536,27 @@ const t = (k: string) => {
         citedList.appendChild(li);
       }
       citedEl.hidden = false;
+    }
+
+    // Traduce un código de error del backend a prosa humana.
+    // Si el backend manda su propio `message`, lo usamos además del mapeo.
+    function explainError(code, extraMessage) {
+      const key = `error_${code || "unknown"}`;
+      const base = T[key] || T.error_unknown;
+      return extraMessage ? `${base} [${code}: ${extraMessage}]` : base;
+    }
+
+    function showError(code, extraMessage) {
+      setState("error");
+      // También ponemos el stage en variante refused para que el usuario
+      // vea la señal sin scrollear — consistente con el caso refused real.
+      emptyEl.textContent = T.stage_refused || T.stage_empty;
+      emptyEl.dataset.variant = "refused";
+      emptyEl.hidden = false;
+      iframe.hidden = true;
+      refusedText.textContent = `${T.error_label || "Error ·"} ${explainError(code, extraMessage)}`;
+      refusedEl.hidden = false;
+      console.error(`[gen] ${code}`, extraMessage || "");
     }
 
     async function run(prompt, target) {
@@ -469,10 +588,12 @@ const t = (k: string) => {
           return;
         }
         if (!res.ok) {
-          const body = await res.json().catch(() => ({}));
-          setState("error");
-          refusedText.textContent = body.message || T.error_generic;
-          refusedEl.hidden = false;
+          const body = await res.json().catch(() => null);
+          if (body && body.error) {
+            showError(body.error, body.message);
+          } else {
+            showError("bad_response", `HTTP ${res.status}`);
+          }
           return;
         }
         // A partir de aquí hubo una llamada útil (200 OK): cuenta, sea
@@ -491,10 +612,12 @@ const t = (k: string) => {
         renderHtml(data.html);
         setState("done");
       } catch (err) {
-        console.error("[gen] error", err);
-        setState("error");
-        refusedText.textContent = T.error_generic;
-        refusedEl.hidden = false;
+        // TypeError al hacer fetch == fallo de red / cold-start del edge.
+        // Otros errores (SyntaxError al parsear JSON, etc.) → bad_response.
+        const isNetwork = err instanceof TypeError;
+        const code = isNetwork ? "network" : "bad_response";
+        const extra = err && err.message ? String(err.message) : "";
+        showError(code, extra);
       } finally {
         submitBtn.disabled = false;
         if (counted) {
@@ -528,6 +651,19 @@ const t = (k: string) => {
       showQuotaExhausted();
     }
 
+    // Warm-up ping: al montar, disparamos un OPTIONS a la función para
+    // que Netlify levante el contenedor. Si el usuario tarda >1s en
+    // escribir el prompt (el caso normal), la primera invocación real
+    // ya entra en caliente y se ahorra 2–5s de cold start.
+    // Sólo si queda cuota y no estamos en SSR.
+    if (remainingToday() > 0 && typeof window !== "undefined") {
+      // Fire-and-forget. 204 esperado; ignoramos cualquier error.
+      fetch("/.netlify/functions/generate", {
+        method: "OPTIONS",
+        keepalive: true,
+      }).catch(() => {});
+    }
+
     // Auto-dispara si llegas con ?q=… (desde el footer global).
     try {
       const qs = new URLSearchParams(window.location.search);
@@ -558,6 +694,57 @@ const t = (k: string) => {
     margin: var(--space-7) 0;
     border: 1px solid var(--border-rule);
     background: color-mix(in oklch, var(--surface-paper) 94%, transparent);
+  }
+
+  /* Desktop: dos columnas — stage + paneles a la izquierda, controls
+     a la derecha. El head y la deontología ocupan todo el ancho.
+     Debajo de 900px vuelve a pila (mobile first conservador). */
+  @media (min-width: 900px) {
+    .gen {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+      grid-template-areas:
+        "head      controls"
+        "stage     controls"
+        "declared  controls"
+        "refused   controls"
+        "cited     controls"
+        "deontol   deontol";
+    }
+
+    .gen__head {
+      grid-area: head;
+      border-right: 1px solid var(--border-rule);
+    }
+    .gen__controls {
+      grid-area: controls;
+      /* En desktop, controls es una columna vertical con su propia
+         separación visual. La línea divisoria ya la pone head y el
+         conjunto queda limpio. */
+      border-bottom: 0;
+      align-self: start;
+      position: sticky;
+      top: var(--space-4);
+    }
+    .gen__stage {
+      grid-area: stage;
+      border-right: 1px solid var(--border-rule);
+    }
+    .gen__declared {
+      grid-area: declared;
+      border-right: 1px solid var(--border-rule);
+    }
+    .gen__refused {
+      grid-area: refused;
+      border-right: 1px solid var(--border-rule);
+    }
+    .gen__cited {
+      grid-area: cited;
+      border-right: 1px solid var(--border-rule);
+    }
+    .gen__deontology {
+      grid-area: deontol;
+    }
   }
 
   .gen__head {
@@ -729,6 +916,60 @@ const t = (k: string) => {
     background: #e8dfcf;
     border-bottom: 1px solid var(--border-rule);
     position: relative;
+    overflow: hidden;
+  }
+
+  /* Her · respiración ambiente durante state=thinking.
+     Gradiente cálido (peach/rosa) que respira lento (~4.8s), con
+     leve escala y desplazamiento. No es un spinner: es presencia
+     ambiental, al estilo del OS de la película. Sin PII, sin ruido;
+     sólo materia de luz. */
+  .gen[data-state="thinking"] .gen__stage::before,
+  .gen[data-state="thinking"] .gen__stage::after {
+    content: "";
+    position: absolute;
+    inset: -15%;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(40px);
+    mix-blend-mode: multiply;
+    will-change: transform, opacity;
+  }
+  .gen[data-state="thinking"] .gen__stage::before {
+    background: radial-gradient(
+      closest-side,
+      oklch(0.78 0.16 40 / 0.55),
+      oklch(0.78 0.16 40 / 0) 70%
+    );
+    animation: her-breathe 4.8s ease-in-out infinite;
+  }
+  .gen[data-state="thinking"] .gen__stage::after {
+    background: radial-gradient(
+      closest-side,
+      oklch(0.82 0.12 20 / 0.45),
+      oklch(0.82 0.12 20 / 0) 70%
+    );
+    animation: her-breathe 6.2s ease-in-out infinite -1.6s;
+  }
+  @keyframes her-breathe {
+    0%,
+    100% {
+      transform: translate3d(-8%, 4%, 0) scale(0.9);
+      opacity: 0.65;
+    }
+    50% {
+      transform: translate3d(6%, -4%, 0) scale(1.1);
+      opacity: 1;
+    }
+  }
+  /* Respeta la preferencia del lector. No pulsar si lo han pedido. */
+  @media (prefers-reduced-motion: reduce) {
+    .gen[data-state="thinking"] .gen__stage::before,
+    .gen[data-state="thinking"] .gen__stage::after {
+      animation: none;
+      opacity: 0.5;
+      transform: none;
+    }
   }
 
   .gen__empty {
@@ -739,6 +980,18 @@ const t = (k: string) => {
     color: color-mix(in oklch, #1a1713 55%, transparent);
     font-family: var(--font-mono);
     font-size: var(--step--2);
+    text-align: center;
+  }
+
+  /* Refused variant: señala el rechazo dentro del propio stage (mismo
+     fold que el botón), no sólo en el panel de debajo. */
+  .gen__empty[data-variant="refused"] {
+    color: var(--text-accent, #b5432a);
+    background: color-mix(in oklch, #b5432a 8%, transparent);
+    border-top: 1px solid
+      color-mix(in oklch, #b5432a 35%, var(--border-rule));
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-wide, 0.04em);
   }
 
   .gen__iframe {

@@ -17,6 +17,13 @@ interface Props {
   source?: string;
   description?: string;
   cat?: string;
+  /**
+   * Si true (default), el bloque se ensancha a var(--measure-wide) —
+   * mismo patrón que <Figure wide />. El vídeo necesita espacio: 16:9
+   * dentro de la columna de lectura queda demasiado pequeño.
+   * Pasa wide={false} sólo si quieres forzarlo a ancho de prosa.
+   */
+  wide?: boolean;
 }
 
 const {
@@ -27,6 +34,7 @@ const {
   source,
   description,
   cat,
+  wide = true,
 } = Astro.props;
 
 const isPlaceholder = videoId === "TKTK" || !videoId;
@@ -38,7 +46,7 @@ const embedUrl = isPlaceholder
   : `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1`;
 ---
 
-<figure class="video">
+<figure class:list={["video", { "video--wide": wide }]}>
   {
     isPlaceholder ? (
       <div class="video__placeholder" aria-label={`Embed pendiente: ${title}`}>
@@ -127,6 +135,20 @@ const embedUrl = isPlaceholder
   .video {
     margin-block: var(--space-7);
     padding: 0;
+  }
+
+  /* Misma medida "wide" que <Figure wide /> para coherencia editorial.
+     El vídeo casi siempre quiere respirar más allá de la columna de
+     lectura: 16:9 dentro de --measure-prose queda demasiado apretado. */
+  .video--wide {
+    max-width: var(--measure-wide);
+    margin-inline: calc((var(--measure-prose) - var(--measure-wide)) / 2);
+  }
+
+  @media (max-width: 640px) {
+    .video--wide {
+      margin-inline: 0;
+    }
   }
 
   .video__wrap,
