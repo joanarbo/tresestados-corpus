@@ -1,0 +1,183 @@
+---
+/*
+ * ButtonEstados · grilla de los ocho estados catalogados del Button
+ * primary. Cada celda renderiza la pieza con una clase forzada que
+ * emula el estado visual (no requiere interacción real). Hit-target
+ * mínimo visible: 44x44 declarado por policy.
+ */
+---
+
+<figure class="btn-estados" aria-label="Los ocho estados del Button primary catalogados en mayo de 2026">
+  <div class="btn-estados__grid">
+    <div class="btn-estados__cell">
+      <button type="button" class="bte-btn" data-state="reposo">Continuar</button>
+      <span class="btn-estados__tag mono">reposo</span>
+    </div>
+    <div class="btn-estados__cell">
+      <button type="button" class="bte-btn bte-btn--force-hover">Continuar</button>
+      <span class="btn-estados__tag mono">hover</span>
+    </div>
+    <div class="btn-estados__cell">
+      <button type="button" class="bte-btn bte-btn--force-focus">Continuar</button>
+      <span class="btn-estados__tag mono">focus-visible</span>
+    </div>
+    <div class="btn-estados__cell">
+      <button type="button" class="bte-btn bte-btn--force-active">Continuar</button>
+      <span class="btn-estados__tag mono">active</span>
+    </div>
+    <div class="btn-estados__cell">
+      <button type="button" class="bte-btn" disabled>Continuar</button>
+      <span class="btn-estados__tag mono">disabled</span>
+    </div>
+    <div class="btn-estados__cell">
+      <button type="button" class="bte-btn bte-btn--loading" aria-busy="true">
+        <span class="bte-spinner" aria-hidden="true"></span>
+        <span class="bte-label">Enviando</span>
+      </button>
+      <span class="btn-estados__tag mono">loading</span>
+    </div>
+    <div class="btn-estados__cell">
+      <button type="button" class="bte-btn">
+        <span class="bte-icon" aria-hidden="true">↦</span>
+        <span>Continuar</span>
+      </button>
+      <span class="btn-estados__tag mono">con icono</span>
+    </div>
+    <div class="btn-estados__cell">
+      <button type="button" class="bte-btn bte-btn--icon" aria-label="Continuar">
+        <span aria-hidden="true">↦</span>
+      </button>
+      <span class="btn-estados__tag mono">icon-only · aria-label</span>
+    </div>
+  </div>
+  <figcaption class="btn-estados__cap mono">
+    Ocho de los catorce estados catalogados. El decimoquinto, <em>agent-aware</em>, no se ve: cambia un <code>data-origin</code> en el DOM, no el pixel.
+  </figcaption>
+</figure>
+
+<style>
+  .btn-estados {
+    margin: var(--space-6) 0;
+  }
+
+  .btn-estados__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0;
+    background: #e8dfcf;
+    border: 1px solid var(--border-rule);
+  }
+
+  .btn-estados__cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-3);
+    border-right: 1px solid color-mix(in oklch, #1a1713 10%, transparent);
+    border-bottom: 1px solid color-mix(in oklch, #1a1713 10%, transparent);
+  }
+
+  .bte-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    background: oklch(0.53 0.18 26);
+    color: oklch(0.97 0 0);
+    border: 0;
+    border-radius: 0.5rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) ease-out,
+      box-shadow var(--duration-fast) ease-out,
+      transform 120ms cubic-bezier(0.2, 0, 0.38, 1);
+  }
+
+  .bte-btn:hover:not([disabled]),
+  .bte-btn--force-hover { background: oklch(0.48 0.18 26); }
+
+  .bte-btn:focus-visible,
+  .bte-btn--force-focus {
+    outline: none;
+    box-shadow: 0 0 0 4px oklch(0.72 0.15 26 / 0.4);
+  }
+
+  .bte-btn:active:not([disabled]),
+  .bte-btn--force-active { transform: scale(0.98); }
+
+  .bte-btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .bte-btn--loading {
+    cursor: progress;
+  }
+
+  .bte-btn--loading .bte-label { opacity: 0.65; }
+
+  .bte-spinner {
+    width: 0.875em;
+    height: 0.875em;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    animation: bte-spin 0.7s linear infinite;
+  }
+
+  .bte-btn--icon {
+    width: 44px;
+    padding: 0;
+  }
+
+  .bte-icon {
+    font-family: var(--font-mono);
+    font-size: 1.05em;
+    line-height: 1;
+  }
+
+  @keyframes bte-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bte-btn { transition: none; }
+    .bte-btn--force-active { transform: none; }
+    .bte-spinner { animation-duration: 3s; }
+  }
+
+  .btn-estados__tag {
+    font-size: calc(var(--step--2) * 0.9);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: color-mix(in oklch, #1a1713 70%, transparent);
+  }
+
+  .btn-estados__cap {
+    margin-top: var(--space-2);
+    font-size: var(--step--2);
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 44em;
+  }
+
+  .btn-estados__cap em {
+    font-style: italic;
+    color: var(--text-primary);
+  }
+
+  .btn-estados__cap code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    color: var(--text-accent);
+  }
+</style>

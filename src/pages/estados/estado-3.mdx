@@ -20,6 +20,7 @@ import CaminoLectura from "../../components/estado3/CaminoLectura.astro";
 import ContadorMutaciones from "../../components/estado3/ContadorMutaciones.astro";
 import MutacionAside from "../../components/estado3/MutacionAside.astro";
 import DiagramaCicloVida from "../../components/estado3/DiagramaCicloVida.astro";
+import GeneradorFluido from "../../components/GeneradorFluido.astro";
 
 <Cromatismo />
 <ContadorMutaciones />
@@ -190,5 +191,13 @@ El Estado 3 honesto se gana. Viene después del Estado 1 sólido y del Estado 2 
 ## Qué viene
 
 Este sitio crecerá por fases hacia su Estado 3 completo. En 2027, cuando el Compendio tenga treinta o cuarenta fichas y el MCP esté público, se activará la primera regeneración real en `/estados/estado-3` y `/manifiesto`. Será visible, etiquetada, reversible. Las cinco demos de esta página se convertirán en seis o siete cuando el agente entre al sistema. Pero el principio de declaración no cambiará.
+
+## Regenera una pieza aquí mismo
+
+Lo que viene está aquí. Esta sección no es un mockup: es el Estado 3 ejecutándose sobre su propio corpus. Escribe una intención —un botón, una card, una sección— y el sistema recupera las fichas relevantes, llama a un modelo con instrucciones cerradas, valida la paleta contra los tokens publicados y te devuelve una pieza renderizada en un sandbox. Si pides algo que las reglas no autorizan (un color fuera de la paleta, una combinación prohibida como Tooltip dentro de Modal), el corpus rehúsa y te dice exactamente qué regla lo impide.
+
+Tres cosas que no verás en un chatbot al uso: la mutación se declara en el panel de abajo, las citas te llevan a la ficha exacta que justificó cada decisión, y cualquier intento de inventar un color fuera del corpus se convierte en un rechazo explícito. El design system no es decoración: es la barandilla que el generador tiene obligación de tocar.
+
+<GeneradorFluido locale="es" />
 
 <CaminoLectura />

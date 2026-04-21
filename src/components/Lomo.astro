@@ -26,7 +26,8 @@ const iconByKind: Record<string, "corpus" | "ficha" | "hito"> = {
   ficha: "ficha",
   seccion: "corpus",
 };
-const iconName = (kind && iconByKind[kind]) ?? "corpus";
+const iconName: "corpus" | "ficha" | "hito" =
+  (kind ? iconByKind[kind] : undefined) ?? "corpus";
 ---
 
 <p class="lomo">

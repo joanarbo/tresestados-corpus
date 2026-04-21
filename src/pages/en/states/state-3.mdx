@@ -19,6 +19,7 @@ import CaminoLectura from "../../../components/estado3/CaminoLectura.astro";
 import ContadorMutaciones from "../../../components/estado3/ContadorMutaciones.astro";
 import MutacionAside from "../../../components/estado3/MutacionAside.astro";
 import DiagramaCicloVida from "../../../components/estado3/DiagramaCicloVida.astro";
+import GeneradorFluido from "../../../components/GeneradorFluido.astro";
 
 <Cromatismo />
 <ContadorMutaciones />
@@ -263,5 +264,13 @@ the first real regeneration on `/en/states/state-3` and `/en/manifesto`
 will be activated. It will be visible, labelled, reversible. The five
 demos on this page will become six or seven when the agent enters the
 system. But the principle of declaration will not change.
+
+## Regenerate a piece right here
+
+What is coming is already here. This section is not a mockup: it is State 3 running on its own corpus. Write an intention —a button, a card, a section— and the system retrieves the relevant fiches, calls a model under closed instructions, validates the palette against the published tokens and returns a piece rendered inside a sandbox. If you ask for something the rules do not authorize (a color outside the palette, a forbidden combination like a Tooltip inside a Modal), the corpus refuses and tells you exactly which rule forbids it.
+
+Three things you will not see in a regular chatbot: the mutation is declared in the panel below, the citations link to the exact fiche that justified each decision, and any attempt to invent a color outside the corpus becomes an explicit refusal. The design system is not decoration: it is the guardrail the generator is obliged to touch.
+
+<GeneradorFluido locale="en" />
 
 <CaminoLectura />

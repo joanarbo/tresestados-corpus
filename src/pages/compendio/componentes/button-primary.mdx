@@ -21,6 +21,9 @@ import NotaMarginal from "../../../components/ficha/NotaMarginal.astro";
 import Descarte from "../../../components/ficha/Descarte.astro";
 import GenealogiaNodo from "../../../components/ficha/GenealogiaNodo.astro";
 import ButtonPreview from "../../../components/preview/ButtonPreview.astro";
+import ButtonPlayground from "../../../components/preview/ButtonPlayground.astro";
+import ButtonEstados from "../../../components/preview/ButtonEstados.astro";
+import ButtonMutacionPlastica from "../../../components/preview/ButtonMutacionPlastica.astro";
 
 <p class="ficha-entradilla">
   El componente con más tráfico del sistema. Único encargado de comunicar
@@ -46,6 +49,12 @@ import ButtonPreview from "../../../components/preview/ButtonPreview.astro";
     platónica, antes de que la interacción la modifique.
   </figcaption>
 </Fotografia>
+
+## La pieza en vivo
+
+La fotografía anterior es el estado platónico. Lo que viene es el componente real, con sus controles visibles: variant, size y los dos estados más frecuentes en el contract. Cada cambio se declara bajo el botón en mono. Ninguna mutación es silenciosa: es la forma mínima del Estado 3 aplicada a esta ficha.
+
+<ButtonPlayground id="bp-intro" label="Continuar" />
 
 ## Decomposición del componente
 
@@ -184,6 +193,8 @@ Para pasar al estado plástico o auto-generativo (la pieza del [Estado 3](/estad
 
 La última, `agent-aware`, es la que distingue al [Estado 2](/estados/estado-2). Cuando el componente detecta que su render proviene de una composición generada por agente, emite un atributo `data-origin="agent"` consumido por la telemetría. No cambia el aspecto visual: la detección es para medición, no para marcar al lector.
 
+<ButtonEstados />
+
 ## Composiciones prohibidas
 
 El schema del Button incluye cinco reglas OPA que rechazan composiciones antes de que lleguen a render. Cada rechazo devuelve un mensaje editorial explicando la razón y, cuando procede, la alternativa canónica.
@@ -264,6 +275,10 @@ Cuando el sistema entre en Estado 2 activo con MCP público (Fase 3 del roadmap)
 ## Mutación plástica (Estado 3)
 
 En el Estado 3 plástico, el Button muta en runtime para adaptarse al contexto del lector sin perder su contract. Las reglas de mutación son deterministas y publicadas; el agente solo compone variantes dentro del espacio permitido.
+
+La demo siguiente ejecuta la regla de densidad sobre el propio Button de la ficha. Cambia el pointer o arrastra el viewport simulado y el componente muta: por debajo de 600px o con pointer coarse salta a `size=lg` para asegurar hit-target 44×44. La mutación se declara en mono bajo la pieza.
+
+<ButtonMutacionPlastica />
 
 <Seccion titulo="Qué muta y qué permanece" modo="tokens">
   <TokenConsumido

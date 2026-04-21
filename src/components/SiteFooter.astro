@@ -19,6 +19,41 @@ const lastUpdate = `${now.getDate()} de ${meses[now.getMonth()]} de ${year}`;
       </p>
     </section>
 
+    <section class="site-footer__block site-footer__ask">
+      <h2 class="eyebrow">Pide una pieza al corpus</h2>
+      <p class="serif site-footer__ask-lead">
+        Estado 3 en vivo: escribe una intención y el corpus te regenera
+        la pieza citando qué fichas justifican cada decisión. Si rompe
+        una regla, rehúsa.
+      </p>
+      <form
+        class="site-footer__ask-form"
+        action="/estados/estado-3"
+        method="get"
+      >
+        <label class="visually-hidden" for="site-footer-ask"
+          >Pide una pieza al corpus</label
+        >
+        <input
+          type="text"
+          id="site-footer-ask"
+          name="q"
+          class="site-footer__ask-input mono"
+          placeholder="ej. un botón destructivo para confirmar"
+          maxlength="500"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="site-footer__ask-submit mono">
+          Regenerar
+        </button>
+      </form>
+      <p class="mono site-footer__ask-note">
+        No inventa colores. Cita cada decisión. Ver
+        <a href="/colofon#deontologia">deontología</a>.
+      </p>
+    </section>
+
     <section class="site-footer__block">
       <h2 class="eyebrow">Triangulación</h2>
       <ul class="site-footer__links">
@@ -37,7 +72,7 @@ const lastUpdate = `${now.getDate()} de ${meses[now.getMonth()]} de ${year}`;
             rel="noopener external">institutoagentico.com</a
           >
           <span class="site-footer__note serif"
-            >donde se practica en cohorte</span
+            >donde se practica con otros</span
           >
         </li>
         <li>
@@ -72,7 +107,7 @@ const lastUpdate = `${now.getDate()} de ${meses[now.getMonth()]} de ${year}`;
           target="_blank"
           rel="noopener external">LinkedIn</a>
         <span aria-hidden="true">·</span>
-        <a href="mailto:hola@joanarbo.com">Escribir a Joan</a>
+        <a href="mailto:me@joanarbo.com">Escribir a Joan</a>
       </nav>
       <p class="mono site-footer__copyright">
         © {year} Joan Arbó · <a href="/colofon">Colofón</a> · <a
@@ -207,5 +242,83 @@ const lastUpdate = `${now.getDate()} de ${meses[now.getMonth()]} de ${year}`;
     color: var(--text-muted);
     margin-top: 0.25em;
     opacity: 0.75;
+  }
+
+  /* Pide una pieza · input compacto que redirige a /estados/estado-3?q=…
+     y auto-dispara el GeneradorFluido al aterrizar. */
+  .site-footer__ask-lead {
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    margin-bottom: var(--space-3);
+  }
+
+  .site-footer__ask-form {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border-rule);
+    background: color-mix(in oklch, var(--surface-paper) 98%, transparent);
+  }
+
+  .site-footer__ask-input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.55em 0.75em;
+    font-size: var(--step--2);
+    color: var(--text-primary);
+    background: transparent;
+    border: 0;
+    outline: none;
+  }
+  .site-footer__ask-input::placeholder {
+    color: var(--text-muted);
+  }
+  .site-footer__ask-input:focus {
+    background: color-mix(in oklch, var(--text-accent) 4%, transparent);
+  }
+
+  .site-footer__ask-submit {
+    padding: 0.55em 1em;
+    font-size: var(--step--2);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: oklch(0.97 0 0);
+    background: oklch(0.53 0.18 26);
+    border: 0;
+    border-left: 1px solid var(--border-rule);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) ease-out;
+  }
+  .site-footer__ask-submit:hover {
+    background: oklch(0.48 0.18 26);
+  }
+  .site-footer__ask-submit:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px oklch(0.72 0.15 26 / 0.4);
+  }
+
+  .site-footer__ask-note {
+    font-size: calc(var(--step--2) * 0.88);
+    color: var(--text-muted);
+    margin-top: var(--space-2);
+    line-height: 1.5;
+  }
+
+  .site-footer__ask-note a {
+    color: var(--text-muted);
+  }
+  .site-footer__ask-note a:hover {
+    color: var(--text-accent);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 </style>

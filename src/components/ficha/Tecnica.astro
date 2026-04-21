@@ -67,7 +67,6 @@ const { nombre, herramienta, cobertura, detalle } = Astro.props;
     flex-wrap: wrap;
     gap: var(--space-3);
     margin: 0;
-    font-family: var(--font-mono);
     font-size: var(--step--2);
     line-height: 1.3;
   }
@@ -75,20 +74,33 @@ const { nombre, herramienta, cobertura, detalle } = Astro.props;
   .tecnica__meta > div {
     display: flex;
     flex-direction: column;
-    gap: 0.1em;
+    align-items: flex-start;
+    gap: 0.35em;
   }
 
   .tecnica__meta dt {
     font-family: var(--font-sans);
+    font-size: calc(var(--step--2) * 0.88);
     letter-spacing: var(--tracking-unigrid);
     text-transform: uppercase;
     color: var(--text-muted);
   }
 
+  /* Etiquetas · los valores se presentan como chips en mono sobre fondo
+   * tenue, evocando un tag de repositorio. Densidad alta, contraste suave. */
   .tecnica__meta dd {
     margin: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25em 0.6em;
+    font-family: var(--font-mono);
+    font-size: calc(var(--step--2) * 0.92);
     color: var(--text-primary);
+    background: color-mix(in oklch, var(--text-primary) 6%, transparent);
+    border: 1px solid var(--border-rule);
+    border-radius: 999px;
     font-feature-settings: "tnum", "lnum";
+    white-space: nowrap;
   }
 
   .tecnica__detalle {

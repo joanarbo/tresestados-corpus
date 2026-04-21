@@ -12,6 +12,25 @@
   NODE_VERSION = "20"
   NPM_FLAGS = "--include=dev"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # El corpus vectorizado se genera en build y vive en public/. Lo
+  # incluimos explícitamente en el bundle de funciones para que generate.ts
+  # pueda leerlo con fs en runtime.
+  included_files = ["public/corpus-embeddings.json", "public/corpus-tokens.json"]
+
+# CORS explícito para el endpoint generador — sólo dominio propio + previews Netlify.
+# El browser respeta Access-Control-Allow-Origin; el * está limitado por el rate-limit
+# interno y el guardrail de paleta. Ver netlify/functions/generate.ts.
+[[headers]]
+  for = "/.netlify/functions/generate"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type"
+    Cache-Control = "no-store"
+
 [[headers]]
   for = "/*"
   [headers.values]

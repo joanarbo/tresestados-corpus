@@ -29,15 +29,18 @@
     color: #1a1713;
   }
 
+  /* Figcaption dentro del encuadre crema: el color del sitio (--text-muted
+   * pensado para fondo oscuro) queda ilegible sobre crema. Forzamos tinta
+   * con opacidad reducida para conservar jerarquía y dar contraste AA. */
   .ficha-foto :global(figcaption.ficha-pie-foto) {
     font-family: var(--font-mono);
     font-size: var(--step--2);
     letter-spacing: 0.02em;
-    line-height: 1.55;
-    color: var(--text-muted);
+    line-height: 1.6;
+    color: color-mix(in oklch, #1a1713 78%, transparent);
     max-width: 32em;
     margin: var(--space-3) 0 0;
     padding-top: var(--space-2);
-    border-top: 1px solid var(--border-rule);
+    border-top: 1px solid color-mix(in oklch, #1a1713 20%, transparent);
   }
 </style>

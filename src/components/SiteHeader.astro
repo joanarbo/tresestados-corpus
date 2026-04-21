@@ -10,7 +10,7 @@ interface Props {
 const { current = "", locale = "es" } = Astro.props;
 
 type NavItem = { href: string; label: string; short?: string };
-type NavGroup = { label: string; items: NavItem[] };
+type NavGroup = { label: string; items: NavItem[]; showLabel?: boolean };
 
 const isEn = locale === "en";
 
@@ -19,11 +19,11 @@ const groups: NavGroup[] = [
     label: t(locale, "nav.editorial"),
     items: [
       { href: isEn ? "/en/manifesto" : "/manifiesto", label: t(locale, "nav.manifiesto") },
-      { href: isEn ? "/en/colophon" : "/colofon", label: t(locale, "nav.colofon") },
     ],
   },
   {
     label: t(locale, "nav.estados"),
+    showLabel: true,
     items: [
       { href: isEn ? "/en/states/state-1" : "/estados/estado-1", label: t(locale, "nav.estado1.full"), short: "01" },
       { href: isEn ? "/en/states/state-2" : "/estados/estado-2", label: t(locale, "nav.estado2.full"), short: "02" },
@@ -34,7 +34,7 @@ const groups: NavGroup[] = [
     label: t(locale, "nav.catalogo"),
     items: [
       { href: "/compendio", label: t(locale, "nav.compendio") },
-      { href: isEn ? "/en/changes" : "/cambios", label: t(locale, "nav.cambios") },
+      { href: isEn ? "/en/colophon" : "/colofon", label: t(locale, "nav.colofon") },
     ],
   },
 ];
@@ -125,9 +125,7 @@ const showLangSwitch = langSwitchHref !== null;
         aria-label={t(locale, "lang.switch")}
         title={t(locale, "lang.switch")}
       >
-        <span class="site-header__lang-current">{t(locale, "lang.current")}</span>
-        <span class="site-header__lang-sep" aria-hidden="true">·</span>
-        <span class="site-header__lang-other">{t(locale, "lang.other")}</span>
+        <span aria-hidden="true">{otherLocale === "en" ? "EN" : "ES"}</span>
       </a>
     )}
   </div>
@@ -135,13 +133,17 @@ const showLangSwitch = langSwitchHref !== null;
 
 <style>
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     border-bottom: 1px solid var(--border-rule);
     background: color-mix(in oklch, var(--surface-paper) 88%, transparent);
     backdrop-filter: saturate(180%) blur(12px);
     -webkit-backdrop-filter: saturate(180%) blur(12px);
-    position: sticky;
-    top: 0;
-    z-index: 10;
+  }
+
+  .site-header__inner {
+    position: relative;
   }
 
   .site-header__inner {
@@ -338,48 +340,42 @@ const showLangSwitch = langSwitchHref !== null;
     }
   }
 
+  /* Selector de idioma · discreto, posicionado en la esquina superior
+   * derecha del header. Muestra solo el idioma alternativo como glifo
+   * de dos letras; el current queda implícito por estar en la página. */
   .site-header__lang {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-4);
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.35em;
-    font-family: var(--font-sans);
-    font-size: var(--step--2);
+    align-items: center;
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    font-size: calc(var(--step--2) * 0.9);
     letter-spacing: var(--tracking-unigrid);
     text-transform: uppercase;
     color: var(--text-muted);
     text-decoration: none;
-    border-bottom: 1px solid var(--border-rule);
-    padding-bottom: 0.1em;
-    align-self: end;
-    transition: color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
+    padding: 0.2em 0.4em;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    opacity: 0.7;
+    transition: opacity var(--duration-fast) ease-out,
+      color var(--duration-fast) ease-out,
+      border-color var(--duration-fast) ease-out;
   }
 
   .site-header__lang:hover,
   .site-header__lang:focus-visible {
     color: var(--text-accent);
-    border-color: var(--text-accent);
-  }
-
-  .site-header__lang-current {
-    color: var(--text-primary);
-  }
-
-  .site-header__lang-sep {
-    opacity: 0.55;
-  }
-
-  .site-header__lang-other {
-    color: var(--text-muted);
+    border-color: var(--border-rule);
+    opacity: 1;
   }
 
   @media (max-width: 720px) {
     .site-header__lang {
-      align-self: start;
-      padding-top: var(--space-2);
-      border-top: 1px solid var(--border-rule);
-      border-bottom: 0;
-      padding-bottom: 0;
-      width: 100%;
+      top: var(--space-2);
+      right: var(--space-3);
     }
   }
 </style>

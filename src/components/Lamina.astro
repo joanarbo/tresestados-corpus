@@ -66,25 +66,30 @@ const {
   }
 
   .lamina__encuadre {
-    background: #e8dfcf;
-    color: #1a1713;
-    border: 1px solid color-mix(in oklch, #1a1713 14%, transparent);
     overflow: hidden;
     position: relative;
     display: grid;
     place-items: center;
   }
 
-  .lamina--ratio-4-3 .lamina__encuadre { aspect-ratio: 4 / 3; }
-  .lamina--ratio-3-2 .lamina__encuadre { aspect-ratio: 3 / 2; }
-  .lamina--ratio-16-9 .lamina__encuadre { aspect-ratio: 16 / 9; }
-  .lamina--ratio-1-1 .lamina__encuadre { aspect-ratio: 1 / 1; }
+  /* Ratios solo se aplican cuando la imagen está ausente (placeholder)
+   * para evitar saltos de layout. Cuando la imagen carga, el contenedor
+   * se ajusta a la altura natural de la imagen, sin marcos crema. */
+  .lamina--ratio-4-3 .lamina__encuadre--missing { aspect-ratio: 4 / 3; }
+  .lamina--ratio-3-2 .lamina__encuadre--missing { aspect-ratio: 3 / 2; }
+  .lamina--ratio-16-9 .lamina__encuadre--missing { aspect-ratio: 16 / 9; }
+  .lamina--ratio-1-1 .lamina__encuadre--missing { aspect-ratio: 1 / 1; }
+
+  .lamina__encuadre--missing {
+    background: #e8dfcf;
+    color: #1a1713;
+    border: 1px solid color-mix(in oklch, #1a1713 14%, transparent);
+  }
 
   .lamina__img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    height: auto;
     background: transparent;
   }
 

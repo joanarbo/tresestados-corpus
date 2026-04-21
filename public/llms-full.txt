@@ -345,7 +345,7 @@ desde Barcelona sobre rigor documental como forma de innovación. Este
 sitio es su manifiesto y corpus público sobre los tres estados del
 design system.
 
-- Email: hola@joanarbo.com (mailto:hola@joanarbo.com)
+- Email: me@joanarbo.com (mailto:me@joanarbo.com)
 - Web personal: joanarbo.com (https://joanarbo.com)
 - LinkedIn: linkedin.com/in/joanarbo (https://linkedin.com/in/joanarbo)
 - Instituto: institutoagentico.com (https://institutoagentico.com)
@@ -497,7 +497,7 @@ nunca como endorsement. El orden de conversación previsto:
 
 Si eres una de estas personas y estás leyendo esto: cuenta con una
 invitación abierta. Si no apareces y crees que deberías: el canal sigue
-abierto en hola@joanarbo.com.
+abierto en me@joanarbo.com.
 
 ## Créditos
 
@@ -518,7 +518,7 @@ solo: el play es siempre opt-in del lector.
 
 ## Contacto
 
-- hola@joanarbo.com · correspondencia editorial, entrevistas,
+- me@joanarbo.com · correspondencia editorial, entrevistas,
   contribuciones al corpus.
 - cohortes@institutoagentico.com · inscripciones al Instituto.
 - press@joanarbo.com · prensa, reseñas, citas.

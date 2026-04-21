@@ -1,0 +1,615 @@
+---
+/*
+ * GeneradorFluido · la demostración viva del Estado 3.
+ *
+ * Un prompt del visitante dispara /.netlify/functions/generate, que recupera
+ * del corpus editorial los chunks relevantes, llama a Claude (fallback
+ * Together) con structured output, valida el HTML contra la paleta canónica
+ * y devuelve {html, declared_mutation, citations, refused?}.
+ *
+ * El HTML generado se renderiza en un <iframe sandbox srcdoc> — aislamiento
+ * total de estilos, seguridad defense-in-depth, y visualmente un "escenario"
+ * claramente separado del resto del sitio.
+ *
+ * Estados visibles del propio generador (séptima regla aplicada a sí mismo):
+ *   reposo · pensando · regenerado · rechazado · error
+ *
+ * Propiedades:
+ *   locale: "es" | "en" — determina copy + locale del POST
+ */
+
+interface Props {
+  locale?: "es" | "en";
+}
+
+const { locale = "es" } = Astro.props;
+
+const t = (k: string) => {
+  const es: Record<string, string> = {
+    eyebrow: "Estado 3 · en vivo",
+    heading: "Regenera una pieza aquí mismo",
+    subheading:
+      "Pídele al corpus una pieza. No inventará colores ni combinará piezas prohibidas: está obligado a citar las fichas que justifican la decisión, y si no puede, te lo dice.",
+    prompt_label: "Tu petición",
+    prompt_placeholder:
+      "ej. un botón primario para confirmar una acción destructiva",
+    target_label: "Target",
+    target_auto: "auto",
+    target_button: "botón",
+    target_card: "card",
+    target_section: "sección",
+    submit: "Regenerar",
+    state_idle: "reposo",
+    state_thinking: "regenerando",
+    state_done: "regenerado",
+    state_refused: "rechazado",
+    state_error: "error",
+    stage_empty: "La pieza renderizada aparecerá aquí.",
+    declared_label: "Mutación declarada ·",
+    cited_label: "Citado",
+    refused_label: "El corpus rehúsa",
+    deontology:
+      "Este generador sólo combina lo publicado. No inventa colores, no añade tipografías, no consume tokens fuera del corpus. Si lo pides, se niega y explica dónde está la regla. Ver /colofon#deontologia.",
+    error_generic:
+      "Algo ha fallado. Puede ser que el corpus no esté aún embebido en este entorno. Vuelve a intentarlo en un rato.",
+    rate_limited:
+      "Has alcanzado el límite de peticiones (15/min). Vuelve a intentarlo en un minuto.",
+  };
+  const en: Record<string, string> = {
+    eyebrow: "State 3 · live",
+    heading: "Regenerate a piece right here",
+    subheading:
+      "Ask the corpus for a piece. It won't invent colors or combine forbidden pieces: it is required to cite the fiches that justify the decision, and if it cannot, it says so.",
+    prompt_label: "Your request",
+    prompt_placeholder: "e.g. a primary button to confirm a destructive action",
+    target_label: "Target",
+    target_auto: "auto",
+    target_button: "button",
+    target_card: "card",
+    target_section: "section",
+    submit: "Regenerate",
+    state_idle: "idle",
+    state_thinking: "regenerating",
+    state_done: "regenerated",
+    state_refused: "refused",
+    state_error: "error",
+    stage_empty: "The rendered piece will appear here.",
+    declared_label: "Declared mutation ·",
+    cited_label: "Cited",
+    refused_label: "The corpus refuses",
+    deontology:
+      "This generator only combines what has been published. It does not invent colors, it does not add typefaces, it does not consume tokens outside the corpus. If you ask for something outside, it refuses and points at the rule. See /en/colophon#deontology.",
+    error_generic:
+      "Something went wrong. The corpus may not yet be embedded in this environment. Try again shortly.",
+    rate_limited:
+      "You've hit the request limit (15/min). Try again in a minute.",
+  };
+  return (locale === "en" ? en : es)[k] || k;
+};
+---
+
+<figure class="gen" data-gen data-locale={locale} id="generador">
+  <header class="gen__head">
+    <span class="gen__eyebrow">{t("eyebrow")}</span>
+    <h2 class="gen__title">{t("heading")}</h2>
+    <p class="gen__sub">{t("subheading")}</p>
+  </header>
+
+  <form class="gen__controls" data-gen-form>
+    <label class="gen__field">
+      <span class="gen__legend">{t("prompt_label")}</span>
+      <textarea
+        class="gen__input"
+        data-gen-prompt
+        rows="2"
+        maxlength="500"
+        required
+        placeholder={t("prompt_placeholder")}></textarea>
+    </label>
+
+    <fieldset class="gen__field gen__field--target">
+      <legend class="gen__legend">{t("target_label")}</legend>
+      <label
+        ><input type="radio" name="gen-target" value="auto" checked /><span
+          >{t("target_auto")}</span
+        ></label
+      >
+      <label
+        ><input type="radio" name="gen-target" value="button" /><span
+          >{t("target_button")}</span
+        ></label
+      >
+      <label
+        ><input type="radio" name="gen-target" value="card" /><span
+          >{t("target_card")}</span
+        ></label
+      >
+      <label
+        ><input type="radio" name="gen-target" value="section" /><span
+          >{t("target_section")}</span
+        ></label
+      >
+    </fieldset>
+
+    <div class="gen__actions">
+      <button type="submit" class="gen__submit" data-gen-submit>
+        {t("submit")}
+      </button>
+      <span class="gen__state mono" data-gen-state aria-live="polite">
+        {t("state_idle")}
+      </span>
+    </div>
+  </form>
+
+  <div class="gen__stage" aria-live="polite">
+    <div class="gen__empty" data-gen-empty>{t("stage_empty")}</div>
+    <iframe
+      class="gen__iframe"
+      data-gen-iframe
+      title="Pieza regenerada"
+      hidden
+      sandbox="allow-same-origin"></iframe>
+  </div>
+
+  <div class="gen__declared mono" data-gen-declared hidden>
+    <span class="gen__declared-key">{t("declared_label")}</span>
+    <span class="gen__declared-value" data-gen-declared-value></span>
+  </div>
+
+  <div class="gen__refused" data-gen-refused hidden>
+    <span class="gen__refused-key mono">{t("refused_label")}</span>
+    <p class="gen__refused-text" data-gen-refused-text></p>
+  </div>
+
+  <div class="gen__cited" data-gen-cited hidden>
+    <span class="gen__cited-key mono">{t("cited_label")}</span>
+    <ul class="gen__cited-list" data-gen-cited-list></ul>
+  </div>
+
+  <footer class="gen__deontology mono">{t("deontology")}</footer>
+</figure>
+
+<script is:inline define:vars={{ locale }}>
+  (() => {
+    const root = document.querySelector("[data-gen]");
+    if (!root) return;
+
+    const form = root.querySelector("[data-gen-form]");
+    const promptEl = root.querySelector("[data-gen-prompt]");
+    const submitBtn = root.querySelector("[data-gen-submit]");
+    const stateEl = root.querySelector("[data-gen-state]");
+    const emptyEl = root.querySelector("[data-gen-empty]");
+    const iframe = root.querySelector("[data-gen-iframe]");
+    const declaredEl = root.querySelector("[data-gen-declared]");
+    const declaredValue = root.querySelector("[data-gen-declared-value]");
+    const refusedEl = root.querySelector("[data-gen-refused]");
+    const refusedText = root.querySelector("[data-gen-refused-text]");
+    const citedEl = root.querySelector("[data-gen-cited]");
+    const citedList = root.querySelector("[data-gen-cited-list]");
+
+    const T = {
+      es: {
+        state_idle: "reposo",
+        state_thinking: "regenerando",
+        state_done: "regenerado",
+        state_refused: "rechazado",
+        state_error: "error",
+        error_generic:
+          "Algo ha fallado. Puede ser que el corpus no esté aún embebido en este entorno. Vuelve a intentarlo en un rato.",
+        rate_limited:
+          "Has alcanzado el límite de peticiones (15/min). Vuelve a intentarlo en un minuto.",
+      },
+      en: {
+        state_idle: "idle",
+        state_thinking: "regenerating",
+        state_done: "regenerated",
+        state_refused: "refused",
+        state_error: "error",
+        error_generic:
+          "Something went wrong. The corpus may not yet be embedded in this environment. Try again shortly.",
+        rate_limited:
+          "You've hit the request limit (15/min). Try again in a minute.",
+      },
+    }[locale] || {};
+
+    function setState(s) {
+      stateEl.textContent = T[`state_${s}`] || s;
+      stateEl.dataset.state = s;
+    }
+
+    function clearUi() {
+      emptyEl.hidden = false;
+      iframe.hidden = true;
+      iframe.removeAttribute("srcdoc");
+      declaredEl.hidden = true;
+      refusedEl.hidden = true;
+      citedEl.hidden = true;
+      citedList.innerHTML = "";
+    }
+
+    function renderHtml(html) {
+      // iframe srcdoc aísla estilos + scripts. Añadimos un wrapper con el
+      // background crema del stage para que la pieza se vea con el mismo
+      // fondo que las previews editoriales.
+      const doc = `<!doctype html><html><head><meta charset="utf-8"><style>
+        html,body{margin:0;padding:0;background:#e8dfcf;color:#1a1713;
+          font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+        .stage{display:grid;place-items:center;min-height:12rem;padding:2rem 1rem;}
+      </style></head><body><div class="stage">${html}</div></body></html>`;
+      iframe.srcdoc = doc;
+      iframe.hidden = false;
+      emptyEl.hidden = true;
+    }
+
+    function renderDeclared(text) {
+      if (!text) return;
+      declaredValue.textContent = text;
+      declaredEl.hidden = false;
+    }
+
+    function renderRefused(refused) {
+      if (!refused) return;
+      refusedText.textContent = `${refused.reason.replace(/_/g, " ")} · ${refused.explanation}`;
+      refusedEl.hidden = false;
+    }
+
+    function renderCitations(citations) {
+      if (!citations || citations.length === 0) return;
+      citedList.innerHTML = "";
+      for (const c of citations) {
+        const li = document.createElement("li");
+        li.className = "gen__chip mono";
+        const a = document.createElement("a");
+        a.href = c.slug;
+        a.textContent = `${c.title} · ${c.heading}`;
+        li.appendChild(a);
+        const sim = document.createElement("span");
+        sim.className = "gen__chip-sim";
+        sim.textContent = ` (${c.similarity.toFixed(2)})`;
+        li.appendChild(sim);
+        citedList.appendChild(li);
+      }
+      citedEl.hidden = false;
+    }
+
+    async function run(prompt, target) {
+      setState("thinking");
+      submitBtn.disabled = true;
+      clearUi();
+      try {
+        const res = await fetch("/.netlify/functions/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ prompt, target, locale }),
+        });
+        if (res.status === 429) {
+          setState("error");
+          refusedText.textContent = T.rate_limited;
+          refusedEl.hidden = false;
+          return;
+        }
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          setState("error");
+          refusedText.textContent = body.message || T.error_generic;
+          refusedEl.hidden = false;
+          return;
+        }
+        const data = await res.json();
+        renderDeclared(data.declared_mutation);
+        renderCitations(data.citations);
+        if (data.refused) {
+          setState("refused");
+          renderRefused(data.refused);
+          return;
+        }
+        renderHtml(data.html);
+        setState("done");
+      } catch (err) {
+        console.error("[gen] error", err);
+        setState("error");
+        refusedText.textContent = T.error_generic;
+        refusedEl.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const prompt = promptEl.value.trim();
+      if (!prompt) return;
+      const target =
+        root.querySelector('input[name="gen-target"]:checked')?.value || "auto";
+      run(prompt, target);
+    });
+
+    // Auto-dispara si llegas con ?q=… (desde el footer global).
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const q = qs.get("q");
+      if (q) {
+        promptEl.value = q.slice(0, 500);
+        const target = qs.get("target") || "auto";
+        const radio = root.querySelector(
+          `input[name="gen-target"][value="${target}"]`
+        );
+        if (radio) radio.checked = true;
+        // Un tic tras montar, para que todo esté listo.
+        setTimeout(() => run(promptEl.value, target), 50);
+      }
+    } catch (_) {
+      // silent
+    }
+
+    setState("idle");
+  })();
+</script>
+
+<style>
+  .gen {
+    margin: var(--space-7) 0;
+    border: 1px solid var(--border-rule);
+    background: color-mix(in oklch, var(--surface-paper) 94%, transparent);
+  }
+
+  .gen__head {
+    padding: var(--space-5) var(--space-5) var(--space-3);
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .gen__eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: calc(var(--step--2) * 0.88);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin-bottom: var(--space-2);
+  }
+
+  .gen__title {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-2);
+    line-height: var(--lh-tight);
+  }
+
+  .gen__sub {
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+    margin: 0;
+    max-width: 44em;
+  }
+
+  .gen__controls {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .gen__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .gen__field--target {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .gen__legend {
+    font-family: var(--font-sans);
+    font-size: calc(var(--step--2) * 0.88);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    padding: 0;
+    margin: 0;
+  }
+
+  .gen__input {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--text-primary);
+    background: color-mix(in oklch, var(--surface-paper) 98%, transparent);
+    border: 1px solid var(--border-rule);
+    padding: var(--space-3);
+    resize: vertical;
+    min-height: 3rem;
+    line-height: 1.45;
+  }
+  .gen__input:focus {
+    outline: 2px solid var(--text-accent);
+    outline-offset: 2px;
+  }
+
+  .gen__field--target label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  .gen__field--target input[type="radio"] {
+    accent-color: oklch(0.53 0.18 26);
+  }
+
+  .gen__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-1);
+  }
+
+  .gen__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 1.125rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 1rem;
+    color: oklch(0.97 0 0);
+    background: oklch(0.53 0.18 26);
+    border: 0;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) ease-out,
+      box-shadow var(--duration-fast) ease-out;
+  }
+  .gen__submit:hover:not([disabled]) {
+    background: oklch(0.48 0.18 26);
+  }
+  .gen__submit:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px oklch(0.72 0.15 26 / 0.4);
+  }
+  .gen__submit[disabled] {
+    opacity: 0.55;
+    cursor: progress;
+  }
+
+  .gen__state {
+    font-size: calc(var(--step--2) * 0.95);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .gen__state[data-state="thinking"] {
+    color: var(--text-accent);
+  }
+  .gen__state[data-state="done"] {
+    color: oklch(0.53 0.18 26);
+  }
+  .gen__state[data-state="refused"] {
+    color: oklch(0.55 0.14 40);
+  }
+  .gen__state[data-state="error"] {
+    color: oklch(0.55 0.14 40);
+  }
+
+  .gen__stage {
+    background: #e8dfcf;
+    border-bottom: 1px solid var(--border-rule);
+    position: relative;
+  }
+
+  .gen__empty {
+    display: grid;
+    place-items: center;
+    min-height: 12rem;
+    padding: var(--space-5);
+    color: color-mix(in oklch, #1a1713 55%, transparent);
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+  }
+
+  .gen__iframe {
+    width: 100%;
+    min-height: 12rem;
+    border: 0;
+    display: block;
+    background: #e8dfcf;
+  }
+
+  .gen__declared {
+    padding: var(--space-3) var(--space-5);
+    font-size: calc(var(--step--2) * 0.95);
+    color: var(--text-muted);
+    background: color-mix(in oklch, var(--surface-paper) 98%, transparent);
+    border-bottom: 1px solid var(--border-rule);
+    line-height: 1.5;
+  }
+  .gen__declared-key {
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin-right: 0.5em;
+  }
+
+  .gen__refused {
+    padding: var(--space-3) var(--space-5);
+    background: color-mix(in oklch, oklch(0.55 0.14 40) 8%, transparent);
+    border-bottom: 1px solid var(--border-rule);
+  }
+  .gen__refused-key {
+    display: block;
+    font-size: calc(var(--step--2) * 0.88);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: oklch(0.55 0.14 40);
+    margin-bottom: var(--space-1);
+  }
+  .gen__refused-text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--step--1);
+    line-height: var(--lh-body);
+    color: var(--text-primary);
+  }
+
+  .gen__cited {
+    padding: var(--space-3) var(--space-5);
+    border-bottom: 1px solid var(--border-rule);
+  }
+  .gen__cited-key {
+    display: block;
+    font-size: calc(var(--step--2) * 0.88);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin-bottom: var(--space-2);
+  }
+  .gen__cited-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .gen__chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25em 0.6em;
+    font-size: calc(var(--step--2) * 0.92);
+    background: color-mix(in oklch, var(--text-primary) 6%, transparent);
+    border: 1px solid var(--border-rule);
+    border-radius: 999px;
+  }
+  .gen__chip a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .gen__chip a:hover {
+    text-decoration: underline;
+  }
+  .gen__chip-sim {
+    color: var(--text-muted);
+    margin-left: 0.3em;
+  }
+
+  .gen__deontology {
+    padding: var(--space-3) var(--space-5);
+    font-size: calc(var(--step--2) * 0.88);
+    color: var(--text-muted);
+    line-height: 1.55;
+    max-width: 52em;
+  }
+</style>

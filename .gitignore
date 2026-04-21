@@ -32,3 +32,6 @@ Thumbs.db
 # Tooling
 .netlify/
 .vercel/
+
+# Embeddings cache · regenerable desde src/**/*.mdx. No lo versionamos.
+.embeddings-cache/

@@ -1,0 +1,241 @@
+---
+/*
+ * ButtonMutacionPlastica · demostración en vivo de la regla plástica
+ * del Button: pointer coarse o viewport estrecho → size=lg (hit-target
+ * 44x44 asegurado). pointer fine y viewport amplio → size=md. La
+ * mutación se declara en mono; no se oculta. Séptima regla del
+ * Estado 3.
+ */
+---
+
+<figure class="btn-mut" data-btn-mut>
+  <div class="btn-mut__stage">
+    <button
+      type="button"
+      class="btn-mut__btn"
+      data-size="md"
+      data-pointer="fine"
+    >Continuar</button>
+  </div>
+
+  <div class="btn-mut__declared mono" aria-live="polite">
+    <span class="btn-mut__key">Mutación declarada ·</span>
+    <span class="btn-mut__value" data-btn-mut-value
+      >size=md · pointer=fine · viewport=1024 · hit-target=38×38</span
+    >
+  </div>
+
+  <form class="btn-mut__controls">
+    <fieldset class="btn-mut__field">
+      <legend>Pointer</legend>
+      <label><input type="radio" name="bmp-pointer" value="fine" checked /><span>fine (ratón / trackpad)</span></label>
+      <label><input type="radio" name="bmp-pointer" value="coarse" /><span>coarse (táctil)</span></label>
+    </fieldset>
+
+    <fieldset class="btn-mut__field">
+      <legend>Viewport simulado</legend>
+      <label class="btn-mut__slider">
+        <input
+          type="range"
+          name="bmp-viewport"
+          min="320"
+          max="1440"
+          step="16"
+          value="1024"
+          data-btn-mut-range
+        />
+        <span class="btn-mut__vw mono" data-btn-mut-vw>1024px</span>
+      </label>
+    </fieldset>
+
+    <fieldset class="btn-mut__field">
+      <legend>Reduced motion</legend>
+      <label><input type="checkbox" name="bmp-reduced" /><span>prefers-reduced-motion</span></label>
+    </fieldset>
+  </form>
+
+  <figcaption class="btn-mut__cap mono">
+    Regla publicada: <em>size = derive(viewport × pointer × reducedMotion)</em>. Por debajo de 600px o con pointer coarse, size sube a lg. Con reduced-motion la transición desaparece. Ningún token primitivo muta; solo el compuesto.
+  </figcaption>
+</figure>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-btn-mut]");
+    if (!root) return;
+    const btn = root.querySelector(".btn-mut__btn");
+    const range = root.querySelector("[data-btn-mut-range]");
+    const vwLabel = root.querySelector("[data-btn-mut-vw]");
+    const out = root.querySelector("[data-btn-mut-value]");
+    const pointerRadios = root.querySelectorAll('input[name="bmp-pointer"]');
+    const reduced = root.querySelector('input[name="bmp-reduced"]');
+
+    const compute = () => {
+      const viewport = Number(range.value);
+      const pointer =
+        root.querySelector('input[name="bmp-pointer"]:checked')?.value ||
+        "fine";
+      const reducedOn = reduced?.checked;
+
+      // Regla: pointer coarse o viewport < 600 → size lg. Otherwise md.
+      const size = pointer === "coarse" || viewport < 600 ? "lg" : "md";
+      const hit = size === "lg" ? "48×48" : "38×38";
+
+      btn.dataset.size = size;
+      btn.dataset.pointer = pointer;
+      btn.classList.toggle("btn-mut__btn--reduced", !!reducedOn);
+
+      vwLabel.textContent = `${viewport}px`;
+      out.textContent = `size=${size} · pointer=${pointer} · viewport=${viewport} · hit-target=${hit}${reducedOn ? " · reduced-motion" : ""}`;
+    };
+
+    range.addEventListener("input", compute);
+    pointerRadios.forEach((r) => r.addEventListener("change", compute));
+    reduced?.addEventListener("change", compute);
+    compute();
+  })();
+</script>
+
+<style>
+  .btn-mut {
+    margin: var(--space-6) 0;
+    border: 1px solid var(--border-rule);
+    background: color-mix(in oklch, var(--surface-paper) 94%, transparent);
+  }
+
+  .btn-mut__stage {
+    display: grid;
+    place-items: center;
+    padding: clamp(2rem, 6vw, 3.5rem) 1rem;
+    background: #e8dfcf;
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .btn-mut__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: oklch(0.53 0.18 26);
+    color: oklch(0.97 0 0);
+    border: 0;
+    border-radius: 0.5rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      padding 220ms cubic-bezier(0.2, 0, 0.38, 1),
+      font-size 220ms cubic-bezier(0.2, 0, 0.38, 1);
+  }
+
+  .btn-mut__btn[data-size="md"] { font-size: 1rem; padding: 0.625rem 1rem; }
+  .btn-mut__btn[data-size="lg"] { font-size: 1.125rem; padding: 0.875rem 1.375rem; }
+
+  .btn-mut__btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px oklch(0.72 0.15 26 / 0.4);
+  }
+
+  .btn-mut__btn--reduced { transition: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-mut__btn { transition: none; }
+  }
+
+  .btn-mut__declared {
+    padding: var(--space-2) var(--space-4);
+    font-size: calc(var(--step--2) * 0.95);
+    color: var(--text-muted);
+    background: color-mix(in oklch, var(--surface-paper) 98%, transparent);
+    border-bottom: 1px solid var(--border-rule);
+  }
+
+  .btn-mut__key {
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin-right: 0.5em;
+  }
+
+  .btn-mut__controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+
+  .btn-mut__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    margin: 0;
+    border: 0;
+    border-right: 1px solid var(--border-rule);
+  }
+  .btn-mut__field:last-child { border-right: 0; }
+
+  @media (max-width: 720px) {
+    .btn-mut__field {
+      border-right: 0;
+      border-bottom: 1px solid var(--border-rule);
+    }
+    .btn-mut__field:last-child { border-bottom: 0; }
+  }
+
+  .btn-mut__field legend {
+    font-family: var(--font-sans);
+    font-size: calc(var(--step--2) * 0.88);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-accent);
+    padding: 0;
+    margin-bottom: var(--space-1);
+  }
+
+  .btn-mut__field label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    color: var(--text-primary);
+    padding: 0.15em 0;
+    cursor: pointer;
+  }
+
+  .btn-mut__field input[type="radio"],
+  .btn-mut__field input[type="checkbox"] {
+    accent-color: oklch(0.53 0.18 26);
+  }
+
+  .btn-mut__slider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .btn-mut__slider input[type="range"] {
+    flex: 1;
+    accent-color: oklch(0.53 0.18 26);
+  }
+
+  .btn-mut__vw {
+    color: var(--text-muted);
+    min-width: 5ch;
+    text-align: right;
+  }
+
+  .btn-mut__cap {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--border-rule);
+    font-size: calc(var(--step--2) * 0.95);
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+  .btn-mut__cap em {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+  }
+</style>
