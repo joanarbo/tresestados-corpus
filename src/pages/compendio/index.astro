@@ -16,6 +16,23 @@ const tecnicas = pickByPath("/compendio/tecnicas/");
 const recetas = pickByPath("/recetas-agenticas/");
 const casos = pickByPath("/casos/");
 const glosario = pickByPath("/glosario/");
+
+const siteOrigin = Astro.site ?? new URL("https://tresestados.design");
+const publishedItems = [...componentes, ...tecnicas, ...recetas, ...casos, ...glosario];
+const collectionJsonLd = {
+  "@type": "CollectionPage",
+  "@id": new URL("/compendio#collection", siteOrigin).toString(),
+  name: "Compendio · Catálogo del corpus",
+  url: new URL("/compendio", siteOrigin).toString(),
+  inLanguage: "es-ES",
+  isPartOf: { "@id": new URL("/#website", siteOrigin).toString() },
+  hasPart: publishedItems.map((p) => ({
+    "@type": "CreativeWork",
+    name: p.title,
+    identifier: p.cat,
+    url: new URL(p.path ?? "/compendio", siteOrigin).toString(),
+  })),
+};
 ---
 
 <BaseLayout
@@ -23,6 +40,8 @@ const glosario = pickByPath("/glosario/");
   description="Mapa navegable del corpus de tresestados.design. Componentes, técnicas de governance, recetas agénticas, casos documentados y glosario editorial. Cada pieza con su número de catálogo Guillamet."
   pathname="/compendio"
   type="website"
+  ogImage="/og/compendio.svg"
+  jsonLd={collectionJsonLd}
 >
   <article class="compendio">
     <div class="compendio__inner">

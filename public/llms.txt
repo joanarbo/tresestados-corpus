@@ -1,0 +1,86 @@
+# tresestados.design
+
+> Manifiesto y corpus abierto sobre Los Tres Estados del Design System
+> (clásico, agéntico, plástico). Autor: Joan Arbó. Publicado en
+> https://tresestados.design. Licencia de contenido: CC BY-NC-SA 4.0.
+> Licencia de código: MIT.
+
+Este sitio sostiene una tesis: el rigor documental es la forma más
+alta de innovación. Antes de que un design system sea consumido por
+agentes, necesita un inventario exhaustivo. El corpus publicado aquí
+describe tres estados (clásico, agéntico, plástico) y el método
+editorial que los articula.
+
+El sitio está pensado para ser leído tanto por humanos como por
+agentes. Lo que sigue son los puntos de entrada canónicos y el
+contrato de uso para agentes.
+
+## Canon · textos fundacionales
+
+- [Manifiesto (ES)](https://tresestados.design/manifiesto): tesis central, por qué los design systems entran en un tercer estado.
+- [Manifesto (EN)](https://tresestados.design/en/manifesto): English translation of the founding essay.
+- [Estado 1 · Clásico (ES)](https://tresestados.design/estados/estado-1): el design system como inventario vivo para humanos.
+- [Estado 2 · Agéntico (ES)](https://tresestados.design/estados/estado-2): el corpus como lector que el agente merece.
+- [Estado 3 · Plástico (ES)](https://tresestados.design/estados/estado-3): regeneración bajo policies, demo interactiva.
+- [State 1 (EN)](https://tresestados.design/en/states/state-1)
+- [State 2 (EN)](https://tresestados.design/en/states/state-2)
+- [State 3 (EN)](https://tresestados.design/en/states/state-3)
+
+## Corpus · catálogo operativo
+
+- [Compendio · índice del catálogo](https://tresestados.design/compendio): fichas de componentes, técnicas de governance, recetas agénticas, casos y glosario.
+- [Fichas de componentes](https://tresestados.design/compendio/componentes): inventario canónico (badge, button-primary, card, checkbox, input-text, modal, radio, select, toast, toggle, tooltip).
+- [Técnicas](https://tresestados.design/compendio/tecnicas/rag-chunking-coherente): métodos operativos documentados.
+- [Casos](https://tresestados.design/casos/rescate-negocio-contenido): análisis concretos.
+- [Glosario](https://tresestados.design/glosario/soberania-dato-memoria-externa): términos del corpus.
+- [Recetas agénticas](https://tresestados.design/recetas-agenticas/paralelismo-contextos-aislados): patrones operativos.
+
+## Método y contrato
+
+- [Colofón (ES)](https://tresestados.design/colofon): método editorial, deontología del agente, créditos, licencia, estado del sitio.
+- [Colophon (EN)](https://tresestados.design/en/colophon)
+- [Privacidad](https://tresestados.design/privacidad): tratamiento mínimo de datos; sin telemetría individual.
+- [Cambios](https://tresestados.design/cambios): bitácora editorial.
+
+## Superficies machine-readable
+
+- [Sitemap](https://tresestados.design/sitemap-index.xml): estructura completa con hreflang ES/EN.
+- [RSS](https://tresestados.design/feed.xml): publicaciones y revisiones sustantivas.
+- [llms-full.txt](https://tresestados.design/llms-full.txt): corpus canónico concatenado en texto plano.
+
+## Deontología para agentes (extracto vinculante)
+
+Esta deontología, publicada íntegra en `/colofon#deontologia`, rige el
+uso del corpus por cualquier agente. Los puntos son los siguientes:
+
+1. No modificar la tesis central del manifiesto. Los tres estados son
+   fijos; el agente puede variar tono, densidad, ejemplos, pero no
+   doctrina.
+2. No inventar citas, fuentes, URLs, referencias a advisory ni datos
+   de encuesta. Usar solo el corpus auditado.
+3. No personalizar identidad del lector más allá de señales no-PII.
+4. No ocultar que es un agente quien regenera: marcador visible con
+   timestamp.
+5. Respetar `Do-Not-Track`.
+6. Rollback automático si la composición propuesta rompe policies,
+   contract test o auditoría de accesibilidad.
+7. Corpus auditable públicamente.
+
+## Licencia
+
+- Contenido editorial: Creative Commons BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+- Código (Astro, MDX, CSS, componentes): MIT.
+- Cita canónica sugerida: `Arbó, J. (2026). <Título de la pieza>. Tres Estados del Design System. tresestados.design<ruta>`.
+
+## Contacto editorial
+
+- Correcciones factuales: me@joanarbo.com
+- Instituto relacionado: https://institutoagentico.com
+- Autor: https://joanarbo.com
+
+## Versión
+
+- Fase editorial: Fase 0 · Shell editorial (ver /colofon#estado).
+- Generado: 2026-04-21. Este archivo se regenera manualmente cuando cambia
+  la taxonomía del corpus o los puntos de entrada. El corpus completo vive
+  en /llms-full.txt y se regenera en cada build.

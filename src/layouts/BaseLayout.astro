@@ -7,6 +7,7 @@ import SkipLink from "../components/SkipLink.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import CorpusNavigator from "../components/CorpusNavigator.astro";
+import JsonLd from "../components/JsonLd.astro";
 import { getLocaleFromPath, toLocalePath, hasEnglishVersion } from "../i18n/ui";
 
 interface Props {
@@ -14,6 +15,8 @@ interface Props {
   description: string;
   pathname?: string;
   type?: "website" | "article";
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
@@ -21,22 +24,68 @@ const {
   description,
   pathname = Astro.url.pathname,
   type = "website",
+  ogImage,
+  jsonLd,
 } = Astro.props;
 
-const locale = getLocaleFromPath(pathname);
-const canonical = new URL(pathname, Astro.site ?? "https://tresestados.design");
+const siteOrigin = Astro.site ?? new URL("https://tresestados.design");
+// Astro SSG con `build.format: "file"` expone `Astro.url.pathname` con
+// sufijo `.html`. Normalizamos para alinear canonical/og:url/JSON-LD con
+// `trailingSlash: "never"`.
+const normalizedPath = pathname
+  .replace(/\/index\.html$/, "/")
+  .replace(/\.html$/, "");
+const locale = getLocaleFromPath(normalizedPath);
+const canonical = new URL(normalizedPath, siteOrigin);
 const tagline =
   locale === "en"
     ? "Three States of the Design System"
     : "Los Tres Estados del Design System";
 const fullTitle =
-  pathname === "/" || pathname === "/en" ? title : `${title} · ${tagline}`;
+  normalizedPath === "/" || normalizedPath === "/en" ? title : `${title} · ${tagline}`;
 const langAttr = locale === "en" ? "en" : "es";
 const ogLocale = locale === "en" ? "en_GB" : "es_ES";
-const altPath = toLocalePath(pathname, locale === "en" ? "es" : "en");
+const altPath = toLocalePath(normalizedPath, locale === "en" ? "es" : "en");
 const altSite = altPath
-  ? new URL(altPath, Astro.site ?? "https://tresestados.design").toString()
+  ? new URL(altPath, siteOrigin).toString()
   : null;
+const resolvedOgImage = new URL(ogImage ?? "/og/default.svg", siteOrigin).toString();
+
+const baseGraph: Array<Record<string, unknown>> = [
+  {
+    "@type": "Organization",
+    "@id": new URL("/#organization", siteOrigin).toString(),
+    name: "tresestados.design",
+    url: siteOrigin.toString(),
+    logo: new URL("/favicon.svg", siteOrigin).toString(),
+    founder: {
+      "@type": "Person",
+      name: "Joan Arbó",
+      url: "https://joanarbo.com",
+    },
+    sameAs: [
+      "https://joanarbo.com",
+      "https://institutoagentico.com",
+    ],
+  },
+  {
+    "@type": "WebSite",
+    "@id": new URL("/#website", siteOrigin).toString(),
+    url: siteOrigin.toString(),
+    name: "tresestados.design",
+    inLanguage: langAttr === "en" ? "en-GB" : "es-ES",
+    publisher: { "@id": new URL("/#organization", siteOrigin).toString() },
+    author: {
+      "@type": "Person",
+      name: "Joan Arbó",
+      url: "https://joanarbo.com",
+    },
+    license: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  },
+];
+
+const pageGraph = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const graph = { "@context": "https://schema.org", "@graph": [...baseGraph, ...pageGraph] };
 ---
 
 <!doctype html>
@@ -45,19 +94,29 @@ const altSite = altPath
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fdfcf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1816" media="(prefers-color-scheme: dark)" />
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
     <link rel="canonical" href={canonical.toString()} />
 
-    {altSite && hasEnglishVersion(pathname) && (
+    {altSite && hasEnglishVersion(normalizedPath) && (
+      <link
+        rel="alternate"
+        hreflang={locale === "en" ? "en" : "es"}
+        href={canonical.toString()}
+      />
+    )}
+    {altSite && hasEnglishVersion(normalizedPath) && (
       <link
         rel="alternate"
         hreflang={locale === "es" ? "en" : "es"}
         href={altSite}
       />
     )}
-    {altSite && hasEnglishVersion(pathname) && (
+    {altSite && hasEnglishVersion(normalizedPath) && (
       <link
         rel="alternate"
         hreflang="x-default"
@@ -69,17 +128,19 @@ const altSite = altPath
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.toString()} />
-    <meta property="og:image" content="/og/default.svg" />
+    <meta property="og:image" content={resolvedOgImage} />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content="tresestados.design" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/og/default.svg" />
+    <meta name="twitter:image" content={resolvedOgImage} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link
       rel="alternate"
@@ -91,12 +152,14 @@ const altSite = altPath
     <meta name="author" content="Joan Arbó" />
     <meta name="generator" content={Astro.generator} />
 
+    <JsonLd data={graph} />
+
     <slot name="head" />
   </head>
 
   <body>
     <SkipLink />
-    <SiteHeader current={pathname} locale={locale} />
+    <SiteHeader current={normalizedPath} locale={locale} />
     <main id="contenido" tabindex="-1">
       <slot />
     </main>

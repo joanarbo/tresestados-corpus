@@ -1,0 +1,818 @@
+# tresestados.design · corpus canónico
+
+Texto plano del corpus fundacional de tresestados.design para ingestión por LLMs.
+Autor: Joan Arbó. Contenido bajo CC BY-NC-SA 4.0.
+Generado automáticamente desde los MDX canónicos. No editar a mano.
+
+Deontología para agentes en https://tresestados.design/colofon#deontologia
+
+---
+
+# Manifiesto · tresestados.design
+Fuente: https://tresestados.design/manifiesto
+
+Este manifiesto comienza por donde la tesis lo pide: por la voz, no por la
+taxonomía. No es un inventario todavía (el Compendio llegará en una
+siguiente fase, y cuando llegue será consecuencia directa de lo que aquí
+se sostiene). Es la declaración editorial de por qué en los próximos
+dieciocho meses habrá un libro, un instituto, un corpus público y un
+agente leyendo todo ello. No es una hoja de ruta. Es la hipótesis que
+justifica la hoja de ruta.
+
+La tesis, en una frase: el rigor documental es la forma más alta de
+innovación. Una lección que cuatro disciplinas (cartografía, diseño
+editorial, información cuantitativa y catalogación exhaustiva)
+aprendieron por separado y que la disciplina del design system aún
+está aprendiendo.
+
+## Cuatro maestros y una sola lección
+
+Charles Joseph Minard, ingeniero civil jubilado, dibujó en 1869 la Carte
+figurative des pertes successives en hommes de l'Armée Française dans la
+campagne de Russie 1812–1813. Seis variables (número de soldados, dirección
+del avance, temperatura, latitud, longitud, tiempo) codificadas en un plano de
+dos tintas. Edward Tufte pondría esa lámina en la portada de The Visual
+Display of Quantitative Information un siglo más tarde con un argumento
+sencillo: la jerarquía la impone el dato, no la decoración. Minard no
+ilustraba la campaña; la documentaba, y esa documentación exhaustiva
+fue lo que permitió ver.
+
+## El momento
+
+Este manifiesto se escribe en abril de 2026. Hace dieciocho meses que los
+agentes basados en LLM empezaron a escribir, ejecutar y componer interfaces
+con autonomía creciente. Hace año y medio que el Model Context Protocol (https://www.anthropic.com/news/model-context-protocol)
+se publicó (Anthropic, noviembre de 2024) y dejó a las empresas razonables pensando
+en exponer su design system como contexto legible por máquinas. Brad Frost lleva
+años escribiendo sobre design systems agénticos en
+bradfrost.com (https://bradfrost.com/), y en octubre de 2025 el Design Tokens Community Group (https://www.designtokens.org/)
+publicó su primera versión estable (https://www.w3.org/community/design-tokens/2025/10/28/design-tokens-specification-reaches-first-stable-version/),
+sobre la que este corpus propone usar el campo abierto $extensions para anotar
+políticas ($extensions.policy); la convención exacta que se discute aquí es
+propuesta editorial del autor, no parte ratificada del estándar.
+
+Otras formas (libro digital en español, white paper de campo, edición internacional, agente integrado en Fase 3) aparecerán en este corpus solo cuando exista compromiso firmado o ejecución empezada. Anunciarlas antes sería poblar el roadmap con deseo en vez de con plan.
+
+## Por qué ahora
+
+El design system clásico (Estado 1) se acerca a la máquina solo cuando la persona que lo mantiene se obliga a documentar lo que antes dejaba implícito. No hay agente útil sin documentación exhaustiva previa. Es el mismo principio que Mendeléyev aplicó en 1869 con los elementos químicos: ordenar lo conocido permite predecir lo desconocido sin inventar fantasmas. El Compendio es el equivalente operativo para un design system que se prepara a ser consumido por máquinas: sin corpus ordenado, el agente alucina; con corpus ordenado, el agente extiende lo existente.
+
+El design system del futuro cercano, el que los equipos estamos a punto de
+construir, es ese mismo Compendio. El agente no es la novedad. La novedad
+es el corpus. El agente es solo el lector que el corpus merece.
+
+## Lo que no es este manifiesto
+
+No es profecía. Los LLM de 2028 harán cosas difíciles de imaginar en 2026
+y cometerán errores que hoy parecen resueltos. No es evangelio vibe
+coding. No celebra la generación sin contexto. Al contrario: celebra
+el rigor extremo, literalmente extremo, como condición sine qua non
+para que la generación tenga valor.
+
+Tampoco es una crítica al design system clásico. El Estado 1 sigue siendo,
+en mi estimación, la mayor parte del trabajo real de los equipos, y lo
+seguirá siendo durante años; es una observación de campo, no una cifra
+de encuesta pública. El Estado 2 no sustituye al Estado 1; lo
+habilita para una nueva clase de lectores.
+El Estado 3 no sustituye al Estado 2; demuestra qué es posible cuando las
+policies están escritas.
+
+Tampoco pretende ser una declaración solitaria. Los design systems se construyen entre muchos; el método, también. Cada vez que una persona del campo (autor, practitioner, investigador) acepte ser citada o aporte una corrección documentada, su nombre aparecerá en el colofón (/colofon#dialogo) con la fecha de la conversación. Hasta entonces no se enumeran adhesiones que no existen.
+
+## Cómo leer esto
+
+Mejor en este orden:
+
+- Leer los tres estados (en /estados/estado-1,
+  /estados/estado-2,
+  /estados/estado-3). Veinte minutos.
+- Leer el colofón (/colofon): allí se declara
+  la deontología del agente, los créditos y qué NO hará este sitio nunca,
+  aunque pueda.
+- Volver dentro de unos meses. El Compendio llegará por partes. El
+  agente llegará más tarde. Cada trimestre, este sitio será un poco más
+  él mismo.
+
+La presentación de una obra cambia con el tiempo porque el mundo cambia;
+su lógica interna se queda. Este manifiesto es la lógica. Todo lo demás
+es presentación que se irá perfeccionando con cada revisión pública.
+
+  Draft 1 · Mayo 2026 · Edición abierta · Comentarios a me@joanarbo.com
+
+---
+
+
+# Estado 1 · Clásico · tresestados.design
+Fuente: https://tresestados.design/estados/estado-1
+
+Hay algo tramposo en hablar del Estado 2 o del Estado 3 antes de reconocer
+qué hemos construido en el Estado 1. La última década de design systems
+(desde Material Design en 2014 y Lightning en 2015 hasta Primer, Polaris,
+Carbon, GOV.UK y los sistemas internos de casi todas las organizaciones
+medianas) ha producido un cuerpo de trabajo enorme. Lo primero es honrarlo.
+
+## Qué es
+
+El Estado 1 es el design system que inventa la disciplina. Una
+colección estructurada de decisiones de diseño (tokens, componentes,
+patrones, guidelines, voz, accesibilidad) empaquetada de forma que varios
+equipos puedan usarla sin tener que redescubrirla. Lenguaje común. Economía
+cognitiva. Consistencia como valor de producto.
+
+Sus piezas canónicas son conocidas:
+
+- Tokens: variables de color, espacio, tipografía, radios, sombras,
+  duraciones. Primero como JSON, después como Style Dictionary, hoy como
+  Design Tokens Community Group (DTCG) format 2025.10.
+- Componentes: Button, Input, Card, Modal, Dialog, Toast, DataTable.
+  Implementados una vez, documentados con props estables, versionados.
+- Documentación: Storybook o similar. Prosa editorial para el diseñador
+  y el frontend. Ejemplos canónicos por componente.
+- Contribución: RFCs, design reviews, versioning semántico, changelog.
+- Governance: por convención humana. Pull requests, revisiones,
+  aprobación manual. Basada en confianza dentro del equipo.
+
+## Dónde se queda corto
+
+El Estado 1 asume un consumidor humano. Todo en él (los nombres, la
+documentación, los ejemplos, la resolución de ambigüedades) está pensado
+para que una persona con contexto complete lo no dicho. Un diseñador sabe
+que button.primary significa "acción principal de la vista" aunque no
+esté escrito. Un frontend sabe que space.4 es "ni tan pequeño como un
+inset interno, ni tan grande como una separación de sección" aunque nadie
+lo haya codificado.
+
+Un agente LLM no sabe eso. O peor: lo infiere, y a veces infiere
+correctamente, y otras veces infiere un variant="destructive-outline"
+que no existe. La documentación implícita que hace viable el Estado 1 para
+humanos es lo que lo vuelve frágil frente a máquinas.
+
+## La trampa del dark mode
+
+Hay un síntoma reconocible. Muchos design systems pensaron que dark mode
+se resolvería duplicando paletas. Fue la primera gran señal de que las
+abstracciones no estaban suficientemente estratificadas: primitive,
+semantic, component. Quien tuvo esa jerarquía clara,
+añadió dark mode en semanas. Quien no, sigue peleando con ella en 2026.
+
+Ese mismo patrón se repite ahora con los agentes. Quien tenga tokens
+canónicos, schemas estrictos, contract tests y documentación estructurada
+pasará al Estado 2 en meses. Quien no, dedicará trimestres a desenredar el
+ovillo primero.
+
+## La decomposición del sistema
+
+El Método Mendeléyev desmonta el design system en seis capas nombradas. Cada una tiene su contrato y su dominio de variación. El Estado 1 bien ejecutado ya trabaja sobre cinco de ellas; lo que le falta al Estado 1 para pasar al Estado 2 no son capas nuevas, sino que las existentes se vuelvan auditables por máquina.
+
+- Átomo = token primitivo (color.red.500, space.4, duration.120). Valor sin intención.
+- Compuesto = token semántico (color.action.primary, space.input.y). Primitivo más intención editorial.
+- Regla = convención humana en el Estado 1 (pull request, code review, design review). En el Estado 2 se vuelve contract test + OPA policy + schema.
+- Pieza = componente con props estables (``).
+- Familia = conjunto de piezas emparentadas (Inputs, Feedback, Overlays).
+- Estado = comportamiento temporal (hover, focus, loading, disabled).
+
+Lo que falta al Estado 1 es la catalogación exhaustiva: que cada capa esté nombrada y auditable. Storybook cubre la pieza. Los tokens cubren átomo y compuesto. La familia vive en la documentación. La regla vive en la convención humana, no en código. El estado se testea desigualmente. La exhaustividad es lo que separa un Estado 1 maduro de uno frágil.
+
+## Qué hacer si estás en el Estado 1
+
+Lo mejor: quedarte ahí bien. No saltes al Estado 2 porque sí. Antes de
+exponer un sistema a agentes, verifica:
+
+1. Estratificación real: ¿tienes primitive / semantic / component
+   separados, o todo es una colección plana de variables CSS?
+2. Cobertura de documentación: ¿cada componente tiene ejemplos
+   canónicos, estados cubiertos, constraints de uso?
+3. Contract testing: ¿tus tests fallan cuando un prop cambia? ¿O solo
+   cuando el screenshot cambia?
+4. Telemetría básica: ¿sabes qué componentes se usan y cuáles no?
+5. Nomenclatura consistente: ¿un agente que lea tus nombres puede
+   inferir intención, o necesita leer docs?
+
+Si estos cinco puntos están sólidos, el Estado 2 es un salto de semanas.
+Si no, son años.
+
+  Draft 1 · Mayo 2026 · Continúa en Estado 2 · Agéntico
+
+---
+
+
+# Estado 2 · Agéntico · tresestados.design
+Fuente: https://tresestados.design/estados/estado-2
+
+El Estado 2 empieza cuando dejamos de tratar al agente como un problema
+que hay que resolver con prompts mejores, y empezamos a tratarlo como un
+lector al que hay que dar contexto estructurado. El salto no es técnico;
+es editorial. El agente lee lo que le damos. Si le damos poco, inventa.
+Si le damos demasiado, se pierde. Si le damos lo estructurado, compone.
+
+## Qué cambia
+
+Seis cambios concretos separan el Estado 1 del Estado 2.
+
+### Uno. Tokens con metadatos de política
+
+Los tokens del Estado 1 son valores con nombres. Los del Estado 2 son
+valores con nombres y policies. El campo $extensions.policy del
+DTCG 2025.10 permite declarar:
+
+``json
+{
+  "color.action.primary": {
+    "$value": { "colorSpace": "oklch", "components": [0.53, 0.18, 26] },
+    "$type": "color",
+    "$extensions": {
+      "policy": {
+        "mutableBy": "agent:tier-2",
+        "rollback": "auto",
+        "requires": ["visual-regression-pass", "contrast-aa"]
+      }
+    }
+  }
+}
+`
+
+El agente lee esa declaración y sabe qué puede tocar y qué no. El humano
+también. La governance, que antes vivía en convenciones implícitas, vive
+ahora en el propio token.
+
+### Cinco. Exposición vía MCP
+
+El Model Context Protocol, ratificado en 2024 y maduro en 2026, permite a
+un servidor publicar herramientas que un cliente LLM consume de forma
+estructurada. Un mcp.sistema.empresa.com puede exponer:
+
+`
+list_tokens(filter?)              → tokens disponibles
+get_component_contract(name)      → schema de props
+validate_composition(tree)        → OPA + tests + a11y
+render_preview(tree, context)     → screenshot + reporte
+`
+
+- El desmontaje es atómico. Un componente compuesto () se descompone explícitamente en sus unidades recombinables ( +  +  + ). El agente puede recomponer dentro del espacio declarado sin inventar primitivos.
+- Los descartes se catalogan. Las variants propuestas y rechazadas se documentan con año y motivo. Un compendio del Estado 2 no es solo la lista de lo que existe: es también la lista de lo que se rechazó y por qué. La memoria negativa protege del reinventar.
+
+## El riesgo que no conviene esconder
+
+Hay un peligro editorial. Convertir el design system en algo tan
+estructurado que deje de ser usable por humanos sin ayuda de un agente.
+Ese sería el fallo. El Estado 2 no es un estado solo para máquinas;
+es un estado legible por máquinas y humanos. Cada decisión
+(cada policy, cada schema, cada metadato) debe hacer la experiencia
+humana igual o mejor. Si un schema te obliga a leer JSON para entender
+un componente, el schema es el problema.
+
+La prueba: si un nuevo diseñador junior llega al sistema y no puede
+contribuir sin dominar OPA, hemos fracasado. El Estado 2 tiene que ser
+más amable que el Estado 1, no menos.
+
+## Qué hacer si quieres entrar en el Estado 2
+
+1. Auditar el Estado 1 primero. Sin una base estratificada, el Estado
+   2 es humo.
+2. Elegir un componente piloto. El  es clásico. Aplica
+   $extensions.policy`, escribe su contract test, exponlo vía MCP.
+3. Medir. Telemetría desde el primer día. Sin medición, no sabemos si
+   el Estado 2 está funcionando.
+4. Escribir las policies en público. Commit-able, revisable, versionable.
+   Nada de tribal knowledge.
+5. Invitar al agente a participar, no a liderar. El agente propone;
+   la policy decide.
+
+## Qué aún no es el Estado 2
+
+Generar componentes enteros "desde cero" con IA. Dejar al agente modificar
+tokens primitive en runtime. Confiar en una única evaluación humana post-hoc
+sin contract testing. Todo eso es Estado 1 con IA atornillada, que
+es una categoría peligrosa que produce falsos positivos durante meses antes
+de romperse.
+
+El Estado 2, bien construido, es menos espectacular que esa versión
+atornillada. Pero es el único que sobrevive al primer año en producción.
+
+  Draft 1 · Mayo 2026 · Continúa en Estado 3 · Plástico
+
+---
+
+
+# Estado 3 · Plástico · tresestados.design
+Fuente: https://tresestados.design/estados/estado-3
+
+Esta página es Estado 3 parcial en Fase 0. Cinco mutaciones
+    deterministas están activas en este momento. Ninguna usa agente; todas usan
+    reglas publicadas. Cuando lleguen los agentes en Fase 3, se anunciará con
+    cambio de versión visible.
+  
+
+Éste es el estado que más fácil es malinterpretar. El Estado 3 no es
+"web bonita con IA". No es generación aleatoria de layouts. No es
+personalización silenciosa al estilo Spotify Daylist. Es algo más
+modesto y, a la vez, más exigente: un sistema que puede
+regenerarse en runtime dentro de policies estrictas y publicadas,
+y que declara cuándo lo hace.
+
+## La tesis
+
+Un componente plástico, como un material plástico, mantiene su materia (tokens, contratos, estructura semántica) y adopta formas distintas según el contexto. En un sistema agéntico con Estado 3 activado, el contexto puede ser hora local del lector, preferencia de esquema de color, modo reducido de movimiento, tipo de dispositivo, velocidad de lectura, idioma, región geográfica del caso de estudio, bandwidth disponible, postura del dispositivo.
+
+Con toda esa información, y solo esa (sin PII, sin perfilado, sin seguimiento entre sitios), un agente regenera una variante del componente que mejora la experiencia para ese lector concreto. Y lo declara.
+
+Cinco estados. Los cuatro primeros están en producción hoy (en sistemas maduros; no en esta web todavía). El quinto, el plástico, es el que esta página demuestra parcialmente con reglas deterministas.
+
+## Cinco demos ejecutadas
+
+Lo que viene no describe el Estado 3. Lo ejecuta con reglas publicadas. Ninguna demo usa modelo, agente, ni telemetría externa. Son funciones puras de hora local, scroll, zona horaria e historial en tu navegador.
+
+Demo uno · Cromatismo temporal
+
+El rojo de acento que está viendo ahora mismo en esta página depende de la hora local del lector. De seis a once, baja 10% de saturación (amanecer). De once a diecisiete, es el rojo canónico. De diecisiete a veintiuno, baja 12% (atardecer). De veintiuno a seis, saturación reducida 18% (noche).
+
+ cuyos repositorios públicos contienen elementos compatibles con lo que aquí llamamos Estado 2 (tokens en JSON, contract tests, exposición vía API documentada). La lista es inevitablemente parcial; el ejercicio es ilustrativo.
+
+La detección usa Intl.DateTimeFormat().resolvedOptions().timeZone, que el navegador proporciona sin cookies. Si la zona horaria no encaja en una región conocida, se cae al listado global.
+
+---
+
+
+# Colofón · tresestados.design
+Fuente: https://tresestados.design/colofon
+
+## Joan Arbó
+
+Principal UX Engineer. Ex-Amazon Alexa, Design & Dev Lead en una
+fintech con agentes humanos en 40 mercados y 14 lenguas, fundador del
+Instituto de Diseño Agéntico (https://institutoagentico.com). Escribe
+desde Barcelona sobre rigor documental como forma de innovación. Este
+sitio es su manifiesto y corpus público sobre los tres estados del
+design system.
+
+- Email: hola@joanarbo.com (mailto:hola@joanarbo.com)
+- Web personal: joanarbo.com (https://joanarbo.com)
+- LinkedIn: linkedin.com/in/joanarbo (https://linkedin.com/in/joanarbo)
+- Instituto: institutoagentico.com (https://institutoagentico.com)
+
+## Método editorial
+
+Este sitio sigue un método inspirado en tres fuentes:
+
+1. El Unigrid de Vignelli (National Park Service, 1977). El sistema
+   vive más que la pieza; cualquier revisión trimestral futura se lee como
+   parte de la misma familia.
+2. El Catálogo General de El Bulli (2005–2011, fotografía de
+   Francesc Guillamet). La ficha como unidad editorial. La catalogación
+   incluye los descartes, no solo los éxitos.
+3. El principio data-ink de Tufte. Todo elemento que no informa es
+   ruido. El rojo se reserva a lo crítico. El crema es el protagonista.
+
+El asterisco de seis puntas ⁕ cierra cada pieza. Herencia editorial del
+crucigrama de fin de artículo en prensa cultural: una marca silenciosa
+que dice «aquí termina la lectura, el resto es maquinaria».
+
+Cada pieza publicada pasa por cuatro filtros antes de aparecer:
+
+- Rigor documental: la afirmación tiene fuente o se marca como
+  hipótesis.
+- Medida editorial: la prosa cabe en una medida cómoda de lectura
+  (55–68 caracteres por línea).
+- Accesibilidad: contraste mínimo AA en cuerpo, AAA en cuerpo prolongado,
+  compatibilidad con lector de pantalla, foco visible.
+- Bajo esfuerzo para el lector: si requiere más de una lectura, algo
+  está mal en la escritura, no en el lector.
+
+Los tiempos de lectura declarados en cada pieza (p. ej. «18 min», «6 min»)
+son estimaciones a razón de 230 palabras por minuto, redondeadas al
+minuto. Varían según el lector y no pretenden ser medición precisa.
+
+Deontología del agente
+
+A partir de Fase 3, previsiblemente primavera de 2027, este sitio
+integrará un agente Claude con acceso al corpus vía MCP. Antes de
+construirlo, aquí se publica lo que ese agente nunca hará. Estas
+siete reglas son constitucionales: solo cambian por revisión pública y
+anuncio explícito.
+
+  
+    Nunca modifica la tesis central del manifiesto. Los
+    tres estados son fijos. El agente puede variar tono, densidad,
+    ejemplos, pero no doctrina.
+  
+  
+    Nunca inventa citas, fuentes, URLs, referencias a
+    advisory, datos de encuesta. Usa solo el corpus auditado.
+  
+  
+    Nunca personaliza identidad del lector más allá de señales
+    no-PII: hora, dispositivo, preferencias del navegador, scroll.
+    No lee tu email. No te perfila.
+  
+  
+    Nunca oculta que es el agente quien regenera. Cada
+    variante generada lleva un marcador visible con timestamp y un enlace
+    a esta sección.
+  
+  
+    Respeta Do-Not-Track desactivando toda telemetría
+    que no sea estrictamente necesaria para servir la página.
+  
+  
+    Rollback automático si la composición propuesta falla
+    policies OPA, contract test o auditoría de accesibilidad. Nunca publica
+    algo que rompa contraste, semántica o contrato.
+  
+  
+    Corpus auditable públicamente en github.com/joanarbo/tresestados-corpus. Cualquier persona puede inspeccionar qué lee el agente.
+  
+
+Cualquier incumplimiento detectado por un lector se considera un bug grave
+y se corrige públicamente en el changelog. El agente no es una figura
+autoritaria: es un colaborador restringido. La restricción es la garantía.
+
+Estado del sitio
+
+  
+    Fase actual
+    Fase 1 · Shell editorial · primeras demostraciones.
+  
+  
+    Publicado
+    Mayo de 2026.
+  
+  
+    Próxima fase
+    Fase 2 (Q3 2026) · primera tanda de fichas de Compendio.
+  
+  
+    Hitos previstos
+    
+      15 jun 2026 · libro digital ES  · 
+      5 nov 2026 · White Paper "State of Agentic DS 2026"  · 
+      15 sep 2027 · libro Rosenfeld EN
+    
+  
+  
+    Agente activo
+    No. Todo el texto está escrito por Joan Arbó.
+  
+  
+    Telemetría
+    No. Ningún script de analítica en Fase 1.
+  
+  
+    Cookies
+    Ninguna propia. Netlify puede establecer una de sesión interna.
+  
+
+## Triangulación
+
+Este sitio es uno de tres. Los tres están conectados y cumplen funciones
+distintas.
+
+- joanarbo.com (https://joanarbo.com) · la persona, la trayectoria,
+  las charlas, los contactos profesionales. Donde pienso en primera persona.
+- institutoagentico.com (https://institutoagentico.com) · el programa
+  ejecutivo, las cohortes, las inscripciones, los precios. Donde se practica.
+- tresestados.design · el manifiesto y el corpus. Donde vive el método.
+
+Ningún sitio vende desde el otro. El footer de tresestados.design enlaza
+al Instituto como lectura recomendada, no como llamada comercial. El
+footer del Instituto enlaza al manifiesto como pre-lectura del programa.
+Es la estructura de elBullifoundation + elBulli1846 + Bullipedia, trasladada
+al diseño.
+
+## Advisory informal
+
+Durante 2026 y 2027 este corpus dialogará con personas cuyo trabajo es
+su referencia directa. Sus contribuciones aparecerán como citas puntuales,
+nunca como endorsement. El orden de conversación previsto:
+
+- Brad Frost · autor de Agentic Design Systems.
+- Lou Rosenfeld · editor de Rosenfeld Media, que publicará el libro en
+  inglés.
+- Robin Berjon · governance y policy en tecnología.
+- Nicole Sullivan · OOCSS, SMACSS, fundamentos del Estado 1.
+- Nathan Curtis · EightShapes.
+- Jina Anne · DTCG, Design Tokens.
+- Ben Callahan · sistemas como práctica.
+- Josh Clark · AI y diseño de producto.
+- Brian Mall · governance en sistemas corporativos grandes.
+
+Si eres una de estas personas y estás leyendo esto: cuenta con una
+invitación abierta. Si no apareces y crees que deberías: el canal sigue
+abierto en hola@joanarbo.com.
+
+## Créditos
+
+- Texto: Joan Arbó. Todo. Sin agente, en Fase 1.
+- Diseño y desarrollo: Joan Arbó, con asistencia conversacional de
+  Claude (Anthropic) para aspectos de scaffolding técnico, declarada aquí
+  por coherencia deontológica.
+- Fotografía (próxima Fase 2): Dídac Alcoba, con referencia explícita
+  al lenguaje visual de Francesc Guillamet.
+- Revisión editorial: pendiente de asignación.
+
+## Referencias audiovisuales
+
+Cuatro piezas que este corpus reconoce como antecedentes directos. Los
+vídeos se embedan desde sus canales oficiales con youtube-nocookie.com
+para no depositar cookies antes del play. Ningún reproductor arranca
+solo: el play es siempre opt-in del lector.
+
+## Contacto
+
+- hola@joanarbo.com · correspondencia editorial, entrevistas,
+  contribuciones al corpus.
+- cohortes@institutoagentico.com · inscripciones al Instituto.
+- press@joanarbo.com · prensa, reseñas, citas.
+
+## Ficha técnica
+
+Este sitio es tresestados.design, manifiesto editorial de Los Tres
+Estados del Design System. Se escribe y se mantiene en Barcelona. Se
+publica por fases. Se reescribe deliberadamente despacio.
+
+- Stack: Astro 5, TypeScript, MDX. Sin framework cliente pesado.
+- Hosting: Netlify. Build estático, sin servidor dinámico en Fase 1.
+- Repo: github.com/joanarbo/tresestados (https://github.com/joanarbo/tresestados).
+- Licencia del corpus: CC BY-NC-SA 4.0. Texto reusable con atribución,
+  no comercial, comparte igual. Código bajo MIT.
+- Tipografía: Klim Type Foundry (Söhne Breit, Founders Grotesk,
+  Söhne Mono, Tiempos Text), con stack fallback de sistema mientras se
+  cargan las licencias.
+- Paleta: papel crema #F4ECDC, tinta #1A1713, rojo acento #C8321C,
+  más una escala intermedia de grises cálidos. Declarada en OKLCH con
+  fallback sRGB.
+
+  Versión 0.1 · Mayo 2026 · Cambios significativos se registrarán aquí.
+
+---
+
+
+# Técnica · RAG con chunking coherente · tresestados.design
+Fuente: https://tresestados.design/compendio/tecnicas/rag-chunking-coherente
+
+## Qué resuelve
+
+Permite que un agente LLM consulte un corpus mucho mayor que su ventana de contexto sin perder coherencia. El sistema indexa el corpus en vectores, recibe una pregunta, recupera los K fragmentos más similares, y los pasa al LLM como contexto. Sin chunking correcto, los fragmentos recuperados son ruido.
+
+## Chunking ingenuo contra chunking coherente
+
+### El chunking ingenuo
+
+Trocea el texto cada N caracteres o cada N tokens. Resultado: fragmentos cortados en mitad de frase, listas partidas en dos, tablas decapitadas. La búsqueda devuelve párrafos rotos que el LLM no sabe interpretar. El usuario percibe alucinación; en realidad es chunking malo.
+
+### El chunking coherente
+
+Trocea por unidades semánticas: una sección de markdown, un párrafo cerrado, una entrada de FAQ, una receta completa. El criterio operativo es este: cada chunk debe ser legible si lo pegas en un email a alguien que no leyó el original.
+
+## Receta operativa
+
+### Uno. Elegir el tamaño correcto
+
+Entre 128 y 512 tokens por chunk para la mayoría de casos. Por debajo de 128, el chunk pierde contexto. Por encima de 512, el chunk diluye la señal y la similitud semántica se vuelve borrosa.
+
+Excepciones documentadas:
+
+- Código fuente. Chunk por función o clase, sin importar tamaño.
+- Tablas. Una tabla nunca se parte. Si supera los mil tokens, va a su propia colección.
+- Definiciones de API. Chunk por endpoint completo.
+
+### Dos. Respetar fronteras semánticas
+
+Chunkear por nodos del árbol del documento, no por offset. En markdown, eso significa cortar en headings (H2 o H3, según densidad). En código, en límites de función. En PDF, por sección detectada.
+
+### Tres. Enriquecer cada chunk con metadatos
+
+Cada chunk se almacena con un objeto similar a este:
+
+``json
+{
+  "id": "doc-247-chunk-3",
+  "source_doc": "estado-2-agentico.mdx",
+  "section": "Tokens con metadatos de política",
+  "token_count": 318,
+  "type": "concept",
+  "embedded_with": "text-embedding-3-large",
+  "embedded_at": "2026-05-12T10:30:00Z"
+}
+`
+
+El metadato section permite recuperar el contexto narrativo si el LLM lo pide. El token_count permite truncar inteligentemente si el contexto se llena.
+
+### Cuatro. Validar empíricamente
+
+Para cada nuevo corpus indexado, hacer este test:
+
+1. Coger veinte preguntas reales que el agente debería poder responder.
+2. Para cada una, recuperar los top cinco chunks.
+3. Leer manualmente los cien chunks resultantes.
+4. Si más del quince por ciento son fragmentos rotos o irrelevantes, el chunking falla. Reajustar tamaño o fronteras.
+
+Este test cuesta una tarde y ahorra meses de soporte explicando alucinaciones.
+
+## Herramientas tipo
+
+- pgvector (extensión de Postgres, desde 2021). La elección por defecto para corpus pequeños y medios. Integra con tu base de datos relacional.
+- Pinecone (SaaS, desde 2021). Para corpus grandes y multi-tenant. Pago por uso.
+- Qdrant (Rust, open source). Alternativa self-hosted con buen rendimiento.
+- Chroma (Python, open source). La más simple para empezar y prototipar.
+- LlamaIndex o LangChain. Frameworks que abstraen el ciclo chunking, embedding, retrieval.
+
+Embedding models recomendados (2026):
+
+- text-embedding-3-large (OpenAI). Calidad alta, coste medio.
+- voyage-3 (Voyage AI). Calidad superior en dominios técnicos.
+- bge-m3 (open source). Para self-hosted sin enviar datos fuera.
+
+## Anti-patrones documentados
+
+- Chunking por número fijo de oraciones. Falla en textos con frases largas o cortas; introduce sesgo de tamaño.
+- Re-chunking en cada cambio de embedding model. Si cambias modelo, conserva el chunking; solo recalcula vectores.
+- Mezclar idiomas en una misma colección sin metadato de idioma. Las búsquedas devolverán resultados cross-lingual no deseados.
+- No versionar el chunking. Si reorganizas chunks, los IDs antiguos quedan huérfanos. Versiona la estrategia.
+
+## Por qué encaja en el Estado 2
+
+El Estado 2 (/estados/estado-2) expone el design system vía MCP a agentes externos. Esos agentes necesitan recuperar contexto sobre componentes, tokens, decisiones históricas. Sin RAG con chunking coherente, el agente recibe páginas enteras que saturan su contexto, o fragmentos rotos que generan respuestas confusas. Esta técnica es la condición técnica para que el MCP del sitio funcione bien.
+
+## Caso de aplicación en este sitio
+
+A partir de Fase 2 (Q4 2026), tresestados.design indexará todo su corpus MDX en pgvector con esta misma técnica. Cada ficha de Compendio se chunk-eará por sección (## tokens consumidos, ## técnicas, ## genealogía, etcétera), con metadato de número de ficha y familia. El agente integrado en /dialogo` consultará vía MCP. La demostración del Estado 3 será literalmente esta técnica funcionando sobre este sitio.
+
+---
+
+
+# Receta · Paralelismo con contextos aislados · tresestados.design
+Fuente: https://tresestados.design/recetas-agenticas/paralelismo-contextos-aislados
+
+## Cuándo aplicarla
+
+Esta receta da retorno cuando:
+
+- La tarea final exige consultar más de ocho o diez fuentes distintas.
+- Las fuentes son independientes entre sí (no requieren contexto compartido).
+- El criterio de síntesis lo aplica el humano o un orquestador único al final.
+- El coste de un solo prompt larguísimo (con todas las fuentes en contexto) supera al de N prompts paralelos.
+
+No la apliques cuando las fuentes se referencian unas a otras y el orden de lectura importa. En ese caso lo correcto es un único agente con contexto secuencial.
+
+## La receta en cuatro pasos
+
+### Uno. Fragmentar la tarea
+
+Identificar la unidad mínima de investigación independiente. Si tu tarea es escribe un informe sobre el estado de los design systems en banca europea, las unidades pueden ser cada banco (BBVA, ING, N26, Revolut, Monzo). Cada unidad genera un subagente.
+
+### Dos. Aislar contexto por subagente
+
+Cada subagente arranca con prompt limpio, su unidad asignada, y herramientas específicas (búsqueda web, lectura de URL, análisis de DOM). No comparte memoria con los demás. Esto es contraintuitivo si vienes de programación tradicional, donde compartir estado parece eficiente. En LLM contamina.
+
+### Tres. Sintetizar al final
+
+Un único agente orquestador (o el humano editor) recibe los N outputs como bloques separados y produce la síntesis. La síntesis es la única fase donde existe contexto cruzado. Si se hace síntesis demasiado pronto, se pierde la ventaja del paralelismo.
+
+### Cuatro. Auditar el output por subagente
+
+Antes de aceptar la síntesis, revisar al menos un output de subagente al azar. Si alucinó, los demás también lo harán probablemente. La auditoría aleatoria es la red de seguridad mínima.
+
+## Caso documentado · rescate de un negocio de contenido (2024 a 2025)
+
+Patrón observado en operaciones públicas que rescataron servicios de resúmenes y librerías curadas. Para cada nueva unidad de contenido, se lanzaban N subagentes consultando decenas de fuentes distintas (reseñas, ensayos, podcasts, conferencias del autor). Un orquestador final compilaba la salida.
+
+Resultado típico: producción que antes era una unidad al mes pasó a una al día, con mayor profundidad que la versión humana original. El truco editorial no fue el modelo concreto; fue la disciplina del aislamiento.
+
+Caso completo en Nº 030 · Rescate de un negocio de contenido (/casos/rescate-negocio-contenido).
+
+## Herramientas tipo
+
+- Claude Agent SDK (Anthropic, 2026). Orquestación nativa de subagentes.
+- LangGraph (LangChain, 2024). Grafos de agentes con estado compartido opcional.
+- Mastra (TypeScript, 2025). Orquestación liviana con control fino del contexto.
+- Para tareas pequeñas, Promise.all() sobre N llamadas a la API es suficiente.
+
+## Por qué encaja en el Estado 3
+
+Esta receta es la mecánica que hace posible el Estado 3 (/estados/estado-3). La web plástica regenera variantes consultando subagentes especializados (uno para tono, uno para densidad, uno para ejemplos geográficos). Cada subagente opera en su contexto. El orquestador sintetiza la variante final bajo policies. Sin paralelismo aislado, la regeneración tarda demasiado y contamina demasiado.
+
+---
+
+
+# Caso · Rescate de un negocio de contenido · tresestados.design
+Fuente: https://tresestados.design/casos/rescate-negocio-contenido
+
+## Por qué este caso entra en el corpus
+
+Este sitio cataloga patrones del campo, no solo los propios. La metodología que se disecciona aquí emerge de varias operaciones públicas que entre 2024 y 2025 rescataron negocios de contenido editorial heredados (servicios de resúmenes, repositorios de notas estructuradas, librerías curadas) usando un mismo conjunto de técnicas. La ficha es un composite editorial: el cuadro común de esas operaciones, no la copia atribuida de una sola.
+
+Sus cuatro pilares técnicos son ejecuciones limpias del Estado 2 (/estados/estado-2) y embriones del Estado 3 (/estados/estado-3) aplicados a un dominio distinto del diseño: contenido editorial. Las técnicas son transferibles; los matices comerciales (fijación de precio, distribución, modelo de suscripción) pertenecen al dominio del negocio y se omiten deliberadamente. Este sitio extrae solo lo transferible al diseño de sistemas.
+
+## Diagnóstico de partida
+
+El escenario tipo del rescate tiene tres síntomas concretos, recurrentes en las operaciones observadas:
+
+- Tecnología obsoleta heredada del proveedor o equipo anterior.
+- Dependencia operativa de un tercero que controla los datos.
+- Producción manual con coste creciente y escalabilidad nula.
+
+Es el escenario donde la metodología agéntica da más retorno. Negocios ya escalados o sin deuda técnica tienen menos margen de arbitraje.
+
+## Los cuatro pilares técnicos
+
+### Pilar uno. Reconstrucción asistida por IA
+
+La plataforma se reescribe desde cero usando un LLM como par de programación, no como autor. Las operaciones documentadas reportan reducciones de orden de magnitud (del orden de 10×) frente al coste de una reescritura tradicional con agencia.
+
+Importante para nuestro corpus: este pilar no es vibe coding. Es reconstrucción bajo governance humana. El humano firma cada decisión arquitectural, escribe los tests, audita el output del modelo. Sin esa governance, el ahorro se evapora en deuda técnica. Es el matiz que el manifiesto del Estado 2 ya defiende.
+
+### Pilar dos. Liberación de datos
+
+Cuando el proveedor anterior bloquea el acceso al contenido propio (o cuando nunca hubo exportación clara), se construye un agente scraper que recupera el material. El patrón observado es de centenares a unos miles de registros liberados en horas, no semanas.
+
+Este pilar materializa el principio de soberanía del dato: nunca aceptar una arquitectura donde no puedas exportar tu propio contenido. Si ya estás dentro de una, libéralo con scraping propio. Ver Nº 032 · Glosario de soberanía del dato y memoria externa (/glosario/soberania-dato-memoria-externa).
+
+### Pilar tres. Motor multi-agente con paralelismo
+
+Para cada nueva unidad de contenido (un libro a resumir, un dossier a sintetizar) se lanzan N subagentes en paralelo que consultan decenas de fuentes distintas (reseñas, ensayos, podcasts, conferencias del autor). Un orquestador final compone la salida.
+
+Resultado típico: producción que antes era una unidad al mes pasa a una unidad al día, con mayor profundidad que la versión humana. El truco no es el modelo concreto; es el paralelismo con contextos aislados, técnica documentada en Nº 010 (/recetas-agenticas/paralelismo-contextos-aislados).
+
+### Pilar cuatro. RAG con base vectorial
+
+Toda la biblioteca recuperada se indexa en una base vectorial (pgvector u otra) con chunking coherente. El agente conversacional del producto consulta esa biblioteca por similitud semántica.
+
+El truco no es el vector DB; es el chunking. Detalle técnico en Nº 007 · RAG con chunking coherente (/compendio/tecnicas/rag-chunking-coherente).
+
+## Mapeo a los tres estados
+
+| Pilar | Estado al que pertenece | Por qué |
+|---|---|---|
+| Reconstrucción con IA | Estado 1 maduro | Sigue siendo arquitectura clásica, ejecutada con asistencia |
+| Liberación de datos | Pre-Estado 2 | Condición previa: sin datos propios no hay governance |
+| Motor multi-agente | Estado 2 más Estado 3 | El paralelismo es Estado 2; la auto-generación de contenido nuevo, Estado 3 |
+| RAG vectorial | Estado 2 | Memoria externa consultable bajo policy |
+
+## Los siete principios transferibles
+
+Estos invariantes son citables tal cual en el corpus porque encajan con la tesis del manifiesto y son defendibles independientemente del operador concreto que los puso en práctica:
+
+1. Soberanía del dato. Nunca aceptar arquitecturas donde no puedas exportar lo tuyo.
+2. IA como par, no como autor. El LLM programa contigo; la firma sigue siendo humana.
+3. Paralelismo sobre secuencialidad. Cuando una tarea admite fragmentación, N agentes ganan a uno solo más largo.
+4. Memoria externa antes que fine-tuning. RAG resuelve la mayoría de los casos.
+5. Loops de aprendizaje en operaciones. Cada intervención humana mejora el prompt siguiente.
+6. Catalogar para innovar. Sin contexto curado, la creatividad es imitación. Con contexto curado, es extensión.
+7. Auditar para crear. Antes de proponer, mapear lo existente. Mendeléyev como método operativo.
+
+Los siete encajan en la tesis editorial de tresestados.design. Dos están directamente reformulados en el manifiesto.
+
+## Cuándo no aplicar este patrón
+
+El patrón pierde fuerza en tres contextos, recurrentemente reportados por operadores que han intentado aplicarlo fuera de su zona:
+
+- Productos sin acervo de conocimiento. Apps transaccionales puras (reservas, pagos, mensajería) no tienen materia prima para RAG.
+- Mercados donde el humano es el activo. Coaching uno a uno, consultoría estratégica, creación artística personal. La automatización erosiona el valor.
+- Regulación pesada con responsabilidad personal. Medicina clínica, asesoría fiscal individualizada, legal litigioso. La IA genera, alguien firma. El ahorro no compensa la exposición.
+
+Esta sección merece ser citada en cualquier conversación con clientes. Es el filtro que protege contra la sobreaplicación del patrón.
+
+## Atribución
+
+Caso compuesto editorial. La descripción de los cuatro pilares y los siete principios refleja patrones públicos observados en varias operaciones documentadas entre 2024 y 2025 dentro del campo agéntico amplio. La interpretación, el mapeo a la taxonomía de los tres estados y la curaduría del listado son responsabilidad editorial de Joan Arbó.
+
+Cuando un operador concreto acepte ser citado nominalmente con su caso, esta sección se ampliará nombrándolo. Hasta entonces, el corpus prefiere documentar el patrón sin atribuir un solo nombre que no haya consentido la cita.
+
+## Referencias cruzadas
+
+- Receta técnica: Nº 010 · Paralelismo con contextos aislados (/recetas-agenticas/paralelismo-contextos-aislados).
+- Técnica de governance: Nº 007 · RAG con chunking coherente (/compendio/tecnicas/rag-chunking-coherente).
+- Glosario: Nº 032 · Soberanía del dato y memoria externa (/glosario/soberania-dato-memoria-externa).
+- Estado al que pertenece principalmente: Estado 2 · Agéntico (/estados/estado-2).
+
+---
+
+
+# Glosario · Soberanía del dato y memoria externa · tresestados.design
+Fuente: https://tresestados.design/glosario/soberania-dato-memoria-externa
+
+## Soberanía del dato
+
+Definición. Capacidad efectiva de exportar, migrar y poseer el contenido propio sin depender de un proveedor que pueda revocar el acceso.
+
+En este corpus. Aplicado a design systems significa: nunca alojar el sistema completo en una herramienta cuyos formatos de exportación sean incompletos. Si tu sistema vive solo en Figma sin tokens en JSON exportables en repo, no eres soberano de tu propio sistema. Si tu documentación vive solo en Notion sin script de exportación a markdown, tampoco. La regla práctica: un sistema cuyo backup no puedes generar mañana en menos de una hora no es tuyo.
+
+Dónde aparece. En el Estado 2 · Agéntico (/estados/estado-2), como condición previa para que las técnicas de governance tengan sentido. En el caso Nº 030 (/casos/rescate-negocio-contenido) como diagnóstico inicial del rescate.
+
+## Memoria externa
+
+Definición. Conjunto de fuentes consultables por un agente LLM mediante recuperación semántica, en lugar de inyectar todo el conocimiento dentro del modelo o del prompt.
+
+En este corpus. Aplicado a design systems significa: el agente no debe saber cómo es el `` por entrenamiento; debe consultar el corpus del sistema cada vez que lo necesite. La consecuencia operativa: tu sistema necesita estar en formato consultable (markdown estructurado, JSON normalizado, base vectorial) y necesita exponer una interfaz de consulta (típicamente MCP). Sin memoria externa estructurada, el agente alucina; con ella, extiende lo existente.
+
+Dónde aparece. En la técnica Nº 007 · RAG con chunking coherente (/compendio/tecnicas/rag-chunking-coherente). En el Estado 3 · Plástico (/estados/estado-3) como condición técnica para la auto-generación. En la deontología del agente del colofón (/colofon#deontologia).
+
+## Por qué juntos
+
+Soberanía del dato y memoria externa son las dos caras de la misma decisión arquitectural. Sin soberanía no puedes construir memoria externa propia: dependerías de la API del proveedor que ya te bloqueó. Sin memoria externa, la soberanía no se aprovecha: tienes los datos pero el agente no los usa. Las dos juntas son la condición mínima para entrar al Estado 2.
+
+## Origen del par
+
+Estos dos conceptos vienen del campo agéntico amplio (no son invenciones de este sitio). La formulación que el corpus toma como referencia emerge del patrón observado en operaciones públicas de rescate de negocios de contenido editorial entre 2024 y 2025, documentadas como caso Nº 030 (/casos/rescate-negocio-contenido). La aplicación al dominio del design system es interpretación editorial firmada por Joan Arbó.
+
+---

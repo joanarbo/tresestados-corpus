@@ -1,0 +1,28 @@
+/* TEAM */
+
+Editor · Joan Arbó
+Rol      · Autor, editor, maquetador, revisor
+Ciudad   · Barcelona
+Web      · https://joanarbo.com
+Correo   · me@joanarbo.com
+
+
+/* SITE */
+
+URL         · https://tresestados.design
+Propósito   · Manifiesto y corpus abierto sobre Los Tres Estados del Design System
+Idiomas     · Castellano (canon), Inglés (traducción editorial)
+Publicado   · Mayo de 2026
+Licencia    · Contenido CC BY-NC-SA 4.0 · Código MIT
+Hosting     · Netlify (dominio apex tresestados.design)
+Stack       · Astro estático, MDX, TypeScript
+Analítica   · Ninguna
+Cookies     · Ninguna propia
+
+
+/* GRACIAS */
+
+A los cuatro maestros que el manifiesto nombra
+(Minard, Vignelli, Tufte, Adrià) y a los practitioners que aceptaron
+ser citados y aportaron correcciones documentadas. Sus nombres y la
+fecha de cada conversación constan en /colofon#dialogo.

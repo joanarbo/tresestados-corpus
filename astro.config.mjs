@@ -12,7 +12,15 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  integrations: [mdx(), sitemap({ i18n: { defaultLocale: "es", locales: { es: "es-ES", en: "en-GB" } } })],
+  integrations: [
+    mdx(),
+    sitemap({
+      i18n: { defaultLocale: "es", locales: { es: "es-ES", en: "en-GB" } },
+      changefreq: "monthly",
+      priority: 0.7,
+      lastmod: new Date(),
+    }),
+  ],
   build: {
     format: "file",
   },

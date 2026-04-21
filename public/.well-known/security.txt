@@ -1,0 +1,5 @@
+Contact: mailto:me@joanarbo.com
+Expires: 2027-05-01T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://tresestados.design/.well-known/security.txt
+Policy: https://tresestados.design/privacidad

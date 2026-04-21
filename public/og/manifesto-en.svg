@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Manifesto · tresestados.design">
+  <rect width="1200" height="630" fill="#F4ECDC"/>
+  <rect x="60" y="60" width="1080" height="80" fill="#1A1713"/>
+  <text x="80" y="115" fill="#F4ECDC" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="28" font-weight="500" letter-spacing="4">N.º 001 · ESSAY</text>
+  <text x="80" y="320" fill="#1A1713" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="110" font-weight="500" letter-spacing="-3">Manifesto</text>
+  <text x="80" y="420" fill="#5A544A" font-family="ui-serif, Georgia, serif" font-style="italic" font-size="40">Documentary rigour as innovation.</text>
+  <g transform="translate(80 540)">
+    <circle cx="0" cy="0" r="6" fill="#C8321C"/>
+    <text x="20" y="6" fill="#5A544A" font-family="ui-monospace, monospace" font-size="22" letter-spacing="2">JOAN ARBÓ · 2026 · TRESESTADOS.DESIGN</text>
+  </g>
+</svg>

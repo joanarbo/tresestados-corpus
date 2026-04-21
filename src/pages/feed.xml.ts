@@ -24,6 +24,7 @@ export async function GET(context: APIContext) {
       "Manifiesto y corpus canónico sobre los tres estados del design system: clásico, agéntico y plástico. Editado por Joan Arbó.",
     site,
     items,
+    trailingSlash: false,
     customData: `<language>es</language><docs>https://www.rssboard.org/rss-specification</docs>`,
   });
 }

@@ -25,6 +25,7 @@ interface FichaFrontmatter {
   tipo: string;
   descripcion: string;
   canonical?: string;
+  ogImage?: string;
 }
 
 interface Props extends Partial<FichaFrontmatter> {
@@ -40,8 +41,85 @@ const ultimaRevision = Astro.props.ultima_revision ?? fm.ultima_revision;
 const descripcion = Astro.props.descripcion ?? fm.descripcion ?? "";
 const publicado = Astro.props.publicado ?? fm.publicado;
 const lectura = Astro.props.lectura ?? fm.lectura;
-const canonical = Astro.props.canonical ?? fm.canonical;
+const canonical = Astro.props.canonical ?? fm.canonical ?? Astro.url.pathname;
+const ogImage = Astro.props.ogImage ?? fm.ogImage;
 const year = new Date().getFullYear();
+
+const siteOrigin = Astro.site ?? new URL("https://tresestados.design");
+const normalizedPath = canonical
+  .replace(/\/index\.html$/, "/")
+  .replace(/\.html$/, "");
+const pageUrl = new URL(normalizedPath, siteOrigin).toString();
+const isEnglish = normalizedPath.startsWith("/en");
+
+function normalizeDate(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  if (/^\d{4}-\d{2}$/.test(raw)) return `${raw}-01`;
+  if (/^\d{4}-Q[1-4]$/.test(raw)) {
+    const [y, q] = raw.split("-Q");
+    const m = (parseInt(q, 10) - 1) * 3 + 1;
+    return `${y}-${String(m).padStart(2, "0")}-01`;
+  }
+  return raw;
+}
+
+// Breadcrumb: tresestados → Compendio → <subfamilia> → ficha.
+// La subfamilia se deduce del segmento previo al slug final del canonical.
+const segments = normalizedPath.replace(/^\/(en\/)?/, "").split("/").filter(Boolean);
+const subfamiliaSegment = segments.length >= 3 ? segments[segments.length - 2] : null;
+const subfamiliaLabel: Record<string, { es: string; en: string }> = {
+  componentes: { es: "Componentes", en: "Components" },
+  tecnicas: { es: "Técnicas", en: "Techniques" },
+};
+const enPrefix = isEnglish ? "/en" : "";
+const compendioUrl = new URL(`${enPrefix}/compendio`, siteOrigin).toString();
+const subfamiliaUrl = subfamiliaSegment
+  ? new URL(`${enPrefix}/compendio/${subfamiliaSegment}`, siteOrigin).toString()
+  : null;
+const subfamiliaName =
+  subfamiliaSegment &&
+  (subfamiliaLabel[subfamiliaSegment]?.[isEnglish ? "en" : "es"] ??
+    subfamiliaSegment);
+
+const breadcrumbItems: Array<Record<string, unknown>> = [
+  { "@type": "ListItem", position: 1, name: "tresestados.design", item: siteOrigin.toString() },
+  { "@type": "ListItem", position: 2, name: isEnglish ? "Compendium" : "Compendio", item: compendioUrl },
+];
+if (subfamiliaSegment && subfamiliaUrl && subfamiliaName) {
+  breadcrumbItems.push({
+    "@type": "ListItem",
+    position: breadcrumbItems.length + 1,
+    name: subfamiliaName,
+    item: subfamiliaUrl,
+  });
+}
+breadcrumbItems.push({
+  "@type": "ListItem",
+  position: breadcrumbItems.length + 1,
+  name: titulo,
+  item: pageUrl,
+});
+
+const fichaJsonLd: Array<Record<string, unknown>> = [
+  {
+    "@type": "Article",
+    "@id": `${pageUrl}#article`,
+    headline: titulo,
+    description: descripcion,
+    inLanguage: isEnglish ? "en-GB" : "es-ES",
+    author: { "@type": "Person", name: "Joan Arbó", url: "https://joanarbo.com" },
+    publisher: { "@id": new URL("/#organization", siteOrigin).toString() },
+    isPartOf: { "@id": new URL("/#website", siteOrigin).toString() },
+    mainEntityOfPage: pageUrl,
+    url: pageUrl,
+    license: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    ...(normalizeDate(publicado) ? { datePublished: normalizeDate(publicado) } : {}),
+    ...(normalizeDate(ultimaRevision) ? { dateModified: normalizeDate(ultimaRevision) } : {}),
+    ...(numero ? { identifier: numero } : {}),
+    ...(familia ? { about: familia } : {}),
+  },
+  { "@type": "BreadcrumbList", itemListElement: breadcrumbItems },
+];
 ---
 
 <BaseLayout
@@ -49,6 +127,8 @@ const year = new Date().getFullYear();
   description={descripcion}
   pathname={canonical}
   type="article"
+  ogImage={ogImage}
+  jsonLd={fichaJsonLd}
 >
   <article class="ficha">
     <div class="ficha__scroll">
