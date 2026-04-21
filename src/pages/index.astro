@@ -5,7 +5,7 @@ const description =
   "Manifiesto y corpus canónico sobre Los Tres Estados del Design System. Por Joan Arbó. Rigor documental como forma más alta de innovación.";
 ---
 
-<BaseLayout title="Los Tres Estados del Design System" description={description}>
+<BaseLayout title="Los Tres Estados del Design System" description={description} ogImage="/og/home.svg">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__grid">
       <p class="hero__eyebrow">
@@ -30,7 +30,8 @@ const description =
 
       <div class="hero__actions">
         <a href="/manifiesto" class="hero__cta">Leer el manifiesto</a>
-        <span class="hero__cta-meta">dieciocho minutos de lectura</span>
+        <span class="hero__cta-meta">unos dieciocho minutos de lectura</span>
+        <a href="/compendio" class="hero__cta-alt">Explorar el Compendio</a>
       </div>
     </div>
 
@@ -194,6 +195,22 @@ const description =
     font-style: italic;
     font-size: var(--step--1);
     color: var(--text-muted);
+  }
+
+  .hero__cta-alt {
+    font-family: var(--font-sans);
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-wide);
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-rule);
+    padding-bottom: 0.2em;
+    transition: border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out;
+  }
+
+  .hero__cta-alt:hover, .hero__cta-alt:focus-visible {
+    color: var(--text-accent);
+    border-color: var(--text-accent);
   }
 
   .hero__states ol {
