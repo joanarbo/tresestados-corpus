@@ -9,13 +9,15 @@
     "start": "astro dev",
     "prebuild": "node scripts/build-llms-full.mjs && node scripts/build-embeddings.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/indexnow.mjs || true",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
     "llms": "node scripts/build-llms-full.mjs",
     "embeddings": "node scripts/build-embeddings.mjs",
     "favicons": "node scripts/build-favicons.mjs",
-    "og": "node scripts/build-og.mjs"
+    "og": "node scripts/build-og.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.90.0",

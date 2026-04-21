@@ -54,6 +54,13 @@ const t = (k: string) => {
       "Algo ha fallado. Puede ser que el corpus no esté aún embebido en este entorno. Vuelve a intentarlo en un rato.",
     rate_limited:
       "Has alcanzado el límite de peticiones (15/min). Vuelve a intentarlo en un minuto.",
+    quota_remaining: "{n} de 3 regeneraciones hoy",
+    quota_exhausted_label: "Cuota agotada",
+    quota_exhausted_text:
+      "Has usado tus 3 regeneraciones de hoy. El experimento queda abierto: vuelve mañana y pídele otra cosa al corpus.",
+    quota_unavailable_label: "Almacenamiento bloqueado",
+    quota_unavailable_text:
+      "Este generador necesita usar localStorage para limitar a 3 regeneraciones por día y no quemar créditos del corpus. Parece que estás en modo privado o lo tienes bloqueado. Abre la página en una ventana normal y habilita el almacenamiento local para volver a intentarlo.",
   };
   const en: Record<string, string> = {
     eyebrow: "State 3 · live",
@@ -83,6 +90,13 @@ const t = (k: string) => {
       "Something went wrong. The corpus may not yet be embedded in this environment. Try again shortly.",
     rate_limited:
       "You've hit the request limit (15/min). Try again in a minute.",
+    quota_remaining: "{n} of 3 regenerations today",
+    quota_exhausted_label: "Daily quota reached",
+    quota_exhausted_text:
+      "You've used your 3 regenerations for today. The experiment stays open: come back tomorrow and ask the corpus for something else.",
+    quota_unavailable_label: "Storage blocked",
+    quota_unavailable_text:
+      "This generator needs localStorage to cap usage at 3 regenerations per day and protect corpus credits. It looks like you're in private mode or storage is blocked. Open the page in a normal window and enable local storage to try again.",
   };
   return (locale === "en" ? en : es)[k] || k;
 };
@@ -138,6 +152,11 @@ const t = (k: string) => {
       <span class="gen__state mono" data-gen-state aria-live="polite">
         {t("state_idle")}
       </span>
+      <span
+        class="gen__quota mono"
+        data-gen-quota
+        aria-live="polite"
+        hidden></span>
     </div>
   </form>
 
@@ -198,6 +217,13 @@ const t = (k: string) => {
           "Algo ha fallado. Puede ser que el corpus no esté aún embebido en este entorno. Vuelve a intentarlo en un rato.",
         rate_limited:
           "Has alcanzado el límite de peticiones (15/min). Vuelve a intentarlo en un minuto.",
+        quota_remaining: "{n} de 3 regeneraciones hoy",
+        quota_exhausted_label: "Cuota agotada",
+        quota_exhausted_text:
+          "Has usado tus 3 regeneraciones de hoy. El experimento queda abierto: vuelve mañana y pídele otra cosa al corpus.",
+        quota_unavailable_label: "Almacenamiento bloqueado",
+        quota_unavailable_text:
+          "Este generador necesita usar localStorage para limitar a 3 regeneraciones por día y no quemar créditos del corpus. Parece que estás en modo privado o lo tienes bloqueado. Abre la página en una ventana normal y habilita el almacenamiento local para volver a intentarlo.",
       },
       en: {
         state_idle: "idle",
@@ -209,8 +235,114 @@ const t = (k: string) => {
           "Something went wrong. The corpus may not yet be embedded in this environment. Try again shortly.",
         rate_limited:
           "You've hit the request limit (15/min). Try again in a minute.",
+        quota_remaining: "{n} of 3 regenerations today",
+        quota_exhausted_label: "Daily quota reached",
+        quota_exhausted_text:
+          "You've used your 3 regenerations for today. The experiment stays open: come back tomorrow and ask the corpus for something else.",
+        quota_unavailable_label: "Storage blocked",
+        quota_unavailable_text:
+          "This generator needs localStorage to cap usage at 3 regenerations per day and protect corpus credits. It looks like you're in private mode or storage is blocked. Open the page in a normal window and enable local storage to try again.",
       },
     }[locale] || {};
+
+    // ---- Daily client quota (localStorage) ------------------------------
+    // 3 regeneraciones por día y por navegador. Se resetea al cambiar de día
+    // local.
+    //
+    // Si localStorage NO está disponible (modo privado, cookies/storage
+    // bloqueados, iframe sin permisos) el generador se bloquea en cerrado:
+    // la cuota es la única barandilla por-usuario que tenemos y sin ella
+    // cualquier visitante podría quemar crédito del corpus sin límite.
+    const QUOTA_KEY = "tresestados:gen:quota:v1";
+    const QUOTA_MAX = 3;
+    const quotaEl = root.querySelector("[data-gen-quota]");
+
+    function localStorageAvailable() {
+      try {
+        const probe = "__tresestados_probe__";
+        localStorage.setItem(probe, probe);
+        const ok = localStorage.getItem(probe) === probe;
+        localStorage.removeItem(probe);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+    const storageOk = localStorageAvailable();
+
+    function todayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function readQuota() {
+      try {
+        const raw = localStorage.getItem(QUOTA_KEY);
+        if (!raw) return { date: todayKey(), count: 0 };
+        const parsed = JSON.parse(raw);
+        if (!parsed || parsed.date !== todayKey()) {
+          return { date: todayKey(), count: 0 };
+        }
+        return { date: parsed.date, count: Number(parsed.count) || 0 };
+      } catch (_) {
+        return { date: todayKey(), count: 0 };
+      }
+    }
+
+    function writeQuota(q) {
+      try {
+        localStorage.setItem(QUOTA_KEY, JSON.stringify(q));
+      } catch (_) {
+        // silent — quota best-effort
+      }
+    }
+
+    function remainingToday() {
+      return Math.max(0, QUOTA_MAX - readQuota().count);
+    }
+
+    function incrementQuota() {
+      const q = readQuota();
+      q.count = Math.min(QUOTA_MAX, q.count + 1);
+      writeQuota(q);
+    }
+
+    function updateQuotaUi() {
+      const left = remainingToday();
+      if (!quotaEl) return;
+      quotaEl.textContent = (T.quota_remaining || "{n}/3").replace(
+        "{n}",
+        String(left)
+      );
+      quotaEl.hidden = false;
+      quotaEl.dataset.left = String(left);
+    }
+
+    function showQuotaExhausted() {
+      setState("refused");
+      submitBtn.disabled = true;
+      clearUi();
+      refusedEl.hidden = false;
+      const k = refusedEl.querySelector(".gen__refused-key");
+      if (k) k.textContent = T.quota_exhausted_label || "Cuota agotada";
+      refusedText.textContent = T.quota_exhausted_text || "";
+    }
+
+    function showStorageUnavailable() {
+      setState("error");
+      submitBtn.disabled = true;
+      if (quotaEl) quotaEl.hidden = true;
+      clearUi();
+      refusedEl.hidden = false;
+      const k = refusedEl.querySelector(".gen__refused-key");
+      if (k)
+        k.textContent = T.quota_unavailable_label || "Almacenamiento bloqueado";
+      refusedText.textContent = T.quota_unavailable_text || "";
+    }
+    // ---------------------------------------------------------------------
 
     function setState(s) {
       stateEl.textContent = T[`state_${s}`] || s;
@@ -273,9 +405,21 @@ const t = (k: string) => {
     }
 
     async function run(prompt, target) {
+      // Gate 1: sin localStorage no podemos contar — bloqueamos en cerrado
+      // para no quemar crédito del corpus en sesiones anónimas ilimitadas.
+      if (!storageOk) {
+        showStorageUnavailable();
+        return;
+      }
+      // Gate 2: cuota diaria agotada. Rehúsa sin tocar la función.
+      if (remainingToday() <= 0) {
+        showQuotaExhausted();
+        return;
+      }
       setState("thinking");
       submitBtn.disabled = true;
       clearUi();
+      let counted = false;
       try {
         const res = await fetch("/.netlify/functions/generate", {
           method: "POST",
@@ -295,6 +439,11 @@ const t = (k: string) => {
           refusedEl.hidden = false;
           return;
         }
+        // A partir de aquí hubo una llamada útil (200 OK): cuenta, sea
+        // la respuesta una pieza válida o una negativa editorial. Ambas
+        // consumieron Claude.
+        incrementQuota();
+        counted = true;
         const data = await res.json();
         renderDeclared(data.declared_mutation);
         renderCitations(data.citations);
@@ -312,6 +461,13 @@ const t = (k: string) => {
         refusedEl.hidden = false;
       } finally {
         submitBtn.disabled = false;
+        if (counted) {
+          updateQuotaUi();
+          // Si esa llamada fue la última disponible, bloqueamos el submit.
+          if (remainingToday() <= 0) {
+            submitBtn.disabled = true;
+          }
+        }
       }
     }
 
@@ -324,11 +480,23 @@ const t = (k: string) => {
       run(prompt, target);
     });
 
+    // Arranque: si no hay storage, bloqueamos aquí y salimos.
+    if (!storageOk) {
+      showStorageUnavailable();
+      return;
+    }
+
+    // Pinta el contador de cuota y bloquea si ya no quedan.
+    updateQuotaUi();
+    if (remainingToday() <= 0) {
+      showQuotaExhausted();
+    }
+
     // Auto-dispara si llegas con ?q=… (desde el footer global).
     try {
       const qs = new URLSearchParams(window.location.search);
       const q = qs.get("q");
-      if (q) {
+      if (q && remainingToday() > 0) {
         promptEl.value = q.slice(0, 500);
         const target = qs.get("target") || "auto";
         const radio = root.querySelector(
@@ -337,12 +505,15 @@ const t = (k: string) => {
         if (radio) radio.checked = true;
         // Un tic tras montar, para que todo esté listo.
         setTimeout(() => run(promptEl.value, target), 50);
+      } else if (q) {
+        // Llega con prompt pero sin cuota: rellena sin disparar.
+        promptEl.value = q.slice(0, 500);
       }
     } catch (_) {
       // silent
     }
 
-    setState("idle");
+    if (remainingToday() > 0) setState("idle");
   })();
 </script>
 
@@ -502,6 +673,20 @@ const t = (k: string) => {
   }
   .gen__state[data-state="error"] {
     color: oklch(0.55 0.14 40);
+  }
+
+  .gen__quota {
+    margin-left: auto;
+    font-size: calc(var(--step--2) * 0.9);
+    letter-spacing: var(--tracking-unigrid);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .gen__quota[data-left="0"] {
+    color: oklch(0.55 0.14 40);
+  }
+  .gen__quota[data-left="1"] {
+    color: var(--text-accent);
   }
 
   .gen__stage {

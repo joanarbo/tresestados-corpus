@@ -1,4 +1,40 @@
+# tresestados.design · política de rastreo
+# Indexación abierta. La deontología del agente vive en /colofon#deontologia
+# y en /llms.txt (corpus para agentes LLM).
+
 User-agent: *
+Allow: /
+Disallow: /.netlify/
+Disallow: /404
+
+# Motores principales · sin restricciones adicionales
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Agentes LLM · permitidos (licencia CC BY-NC-SA 4.0, atribución a Joan Arbó).
+# El corpus agente-amigable vive en /llms.txt y /llms-full.txt.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://tresestados.design/sitemap-index.xml

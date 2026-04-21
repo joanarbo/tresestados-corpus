@@ -154,6 +154,20 @@ const graph = { "@context": "https://schema.org", "@graph": [...baseGraph, ...pa
 
     <JsonLd data={graph} />
 
+    {/* Google Analytics · gtag.js */}
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-4M5E1421J9"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-4M5E1421J9");
+    </script>
+
     <slot name="head" />
   </head>
 
