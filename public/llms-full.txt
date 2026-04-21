@@ -297,7 +297,7 @@ atornillada. Pero es el único que sobrevive al primer año en producción.
 # Estado 3 · Plástico · tresestados.design
 Fuente: https://tresestados.design/estados/estado-3
 
-Esta página es Estado 3 parcial en Fase 0. Cinco mutaciones
+Esta página es Estado 3 parcial en Fase 1. Cinco mutaciones
     deterministas están activas en este momento. Ninguna usa agente; todas usan
     reglas publicadas. Cuando lleguen los agentes en Fase 3, se anunciará con
     cambio de versión visible.

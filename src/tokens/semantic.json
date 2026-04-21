@@ -24,7 +24,7 @@
   "$extensions": {
     "policy": {
       "mutableBy": "human:editor",
-      "notes": "En Fase 0 el agente aún no toca estos tokens. En Fase 3 se expondrán vía MCP con OPA restrictivo."
+      "notes": "En Fase 1 el agente aún no toca estos tokens. En Fase 3 se expondrán vía MCP con OPA restrictivo."
     }
   }
 }

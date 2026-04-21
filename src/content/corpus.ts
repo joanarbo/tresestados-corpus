@@ -285,7 +285,7 @@ export const corpus: CorpusEntry[] = [
     date: "2026-05",
   },
 
-  // Estado 3 · demos deterministas (Fase 0 parcial)
+  // Estado 3 · demos deterministas (Fase 1 parcial)
   {
     cat: "016",
     title: "Demo · Cromatismo temporal",
