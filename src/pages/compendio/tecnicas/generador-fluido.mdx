@@ -33,7 +33,7 @@ Lo que quedaría fuera es una generación libre sin guardrails. Ese camino exist
 El corpus de este sitio son veintinueve MDX. Chunkeados a seiscientos tokens quedan entre sesenta y ciento veinte vectores. Para ese volumen, montar Neon Postgres con pgvector es matar moscas a cañonazos. El stack elegido es deliberadamente pequeño:
 
 - **Build**: un script Node (`scripts/build-embeddings.mjs`) recorre los MDX, trocea por H2, embeddea con Voyage-3 y escribe `public/corpus-embeddings.json`. Cache por hash en `.embeddings-cache/` para no quemar tokens en cada deploy. El JSON viaja versionado con el sitio.
-- **Runtime**: una única función Netlify (`netlify/functions/generate.ts`). Recibe el prompt, lo embeddea como query, hace top-k en memoria (coseno, con boost por tipo y familia), construye contexto citado, llama a Claude con *structured output*, valida paleta, devuelve JSON.
+- **Runtime**: una única función [Netlify](https://www.netlify.com/) (`netlify/functions/generate.ts`). Recibe el prompt, lo embeddea como query, hace top-k en memoria (coseno, con boost por tipo y familia), construye contexto citado, llama a Claude con *structured output*, valida paleta, devuelve JSON.
 - **Cliente**: un componente Astro vanilla con un `<iframe sandbox srcdoc>` para aislar estilos.
 
 Coste mensual previsto para tráfico editorial: céntimos. Si el sitio creciera un orden de magnitud, migrar a pgvector es un cambio de dos archivos.

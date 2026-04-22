@@ -211,7 +211,7 @@ magic by model.
 ### What exists today
 
 - Semantic HTML and progressive enhancement.
-- CSS with `oklch()` (Baseline cross-browser since May 2023).
+- CSS with [`oklch()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch) (Baseline cross-browser since May 2023).
 - `Intl.DateTimeFormat` (ECMAScript 2012).
 - `localStorage` (Web Storage API, 2009).
 - `IntersectionObserver` (Chrome 51 in 2016, cross-browser stable
@@ -222,12 +222,12 @@ magic by model.
 
 - Astro endpoint `/api/chat` with Claude Sonnet (or successor).
   Strong restriction prompts.
-- Own MCP server at `mcp.tresestados.design`. Exposes `list_tokens`,
+- Own [MCP](https://www.anthropic.com/news/model-context-protocol) server at `mcp.tresestados.design`. Exposes `list_tokens`,
   `get_component_contract`, `search_corpus`, `validate_composition`,
   `render_preview`.
-- `pgvector` in Supabase for RAG on the MDX corpus. See technique at
+- `pgvector` in [Supabase](https://supabase.com/) for RAG on the MDX corpus. See technique at
   [Nº 007](/compendio/tecnicas/rag-chunking-coherente) (in Spanish).
-- OPA in WASM at the edge evaluating every proposed composition.
+- [OPA](https://www.openpolicyagent.org/) in WASM at the edge evaluating every proposed composition.
 - Preview in `<iframe sandbox>` with strict CSP and Shadow DOM.
 
 None of this is active today. The full State 3 is the declared

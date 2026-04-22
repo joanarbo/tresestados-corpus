@@ -61,14 +61,14 @@ industry.
 
 ### Two. Contract testing with strict schemas
 
-A Button in State 1 has props documented in Storybook. A Button in
+A Button in State 1 has props documented in [Storybook](https://storybook.js.org/). A Button in
 State 2 also has a JSON schema describing which props are valid,
 which combinations are forbidden, which tokens it consumes. When an
 agent tries to compose `<Button variant="destructive-outline-ghost">`,
 the schema rejects. The agent receives an understandable error. It
 retries within the permitted space.
 
-Tools of 2026: Storybook Interactions with `play` functions, Chromatic
+Tools of 2026: Storybook Interactions with `play` functions, [Chromatic](https://www.chromatic.com/)
 TurboSnap, custom validators with Zod or JSON Schema. The principle:
 nothing the agent can propose should reach production without passing
 through the contract. See the [full fiche of the Button primary](/compendio/componentes/button-primary)
@@ -77,7 +77,7 @@ five variants discarded along the way (fiche in Spanish in Phase 1).
 
 ### Three. Policies as code
 
-Open Policy Agent (OPA) has been in the infrastructure world for
+[Open Policy Agent (OPA)](https://www.openpolicyagent.org/) has been in the infrastructure world for
 years. Translating it to design systems is direct: rules written in
 Rego that evaluate compositions before they render. Typical rules:
 
@@ -114,7 +114,7 @@ system are used fewer than ten times a month. Material for pruning.
 
 ### Five. Exposure via MCP
 
-The Model Context Protocol, published in late 2024 and mature by
+The [Model Context Protocol](https://www.anthropic.com/news/model-context-protocol), published in late 2024 and mature by
 2026, allows a server to publish tools that an LLM client consumes in
 a structured way. An `mcp.system.company.com` can expose:
 

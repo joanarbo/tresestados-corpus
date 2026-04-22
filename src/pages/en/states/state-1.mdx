@@ -39,7 +39,7 @@ Its canonical pieces are well known:
   Tokens Community Group (DTCG) format 2025.10.
 - **Components**: Button, Input, Card, Modal, Dialog, Toast, DataTable.
   Implemented once, documented with stable props, versioned.
-- **Documentation**: Storybook or similar. Editorial prose for
+- **Documentation**: [Storybook](https://storybook.js.org/) or similar. Editorial prose for
   designers and frontend engineers. Canonical examples per component.
 - **Contribution**: RFCs, design reviews, semantic versioning,
   changelog.
@@ -95,7 +95,7 @@ when it is not written. A frontend engineer knows that `space.4` is
 "neither as small as an inner inset nor as large as a section
 separator" even when no one has codified it.
 
-An LLM agent *does not* know that. Or worse: it infers, and sometimes
+An LLM (Large Language Model) agent *does not* know that. Or worse: it infers, and sometimes
 it infers correctly, and at other times it infers a
 `variant="destructive-outline"` that does not exist. The implicit
 documentation that makes State 1 viable for humans is what makes it
@@ -138,7 +138,7 @@ What State 1 lacks is exhaustive cataloguing: that each layer is
 named and auditable. Storybook covers the piece. Tokens cover atom
 and compound. The family lives in the documentation. The rule lives
 in human convention, not in code. State testing is uneven.
-Exhaustiveness is what separates a mature State 1 from a brittle one.
+Exhaustiveness is what separates a mature State 1 from a brittle one. How this decomposition becomes machine-auditable is developed in [State 2](/en/states/state-2) and in the technique [Nº 007 · RAG with coherent chunking](/compendio/tecnicas/rag-chunking-coherente) (in Spanish).
 
 ## What to do if you are in State 1
 
