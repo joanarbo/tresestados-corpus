@@ -67,14 +67,14 @@ como campo abierto. La convención `policy` la está proponiendo la industria.
 
 ### Dos. Contract testing con schemas estrictos
 
-Un Button del Estado 1 tiene props documentados en Storybook. Un Button
+Un Button del Estado 1 tiene props documentados en [Storybook](https://storybook.js.org/). Un Button
 del Estado 2 tiene además un schema JSON que describe qué props son
 válidos, qué combinaciones están prohibidas, qué tokens consume. Cuando un
 agente intenta componer `<Button variant="destructive-outline-ghost">`, el
 schema rechaza. El agente recibe un error comprensible. Reintenta dentro
 del espacio permitido.
 
-Herramientas 2026: Storybook Interactions con `play` functions, Chromatic
+Herramientas 2026: Storybook Interactions con `play` functions, [Chromatic](https://www.chromatic.com/)
 TurboSnap, validadores custom con Zod o JSON Schema. El principio: nada
 que el agente pueda proponer debe llegar a producción sin pasar por el
 contrato. Ver la [ficha completa del Button primary](/compendio/componentes/button-primary)
@@ -83,7 +83,7 @@ variants descartadas por el camino.
 
 ### Tres. Policies as code
 
-Open Policy Agent (OPA) lleva años en el mundo de infraestructura.
+[Open Policy Agent (OPA)](https://www.openpolicyagent.org/) lleva años en el mundo de infraestructura.
 Traducirlo a design systems es directo: reglas escritas en Rego que
 evalúan composiciones antes de que se rendericen. Reglas típicas:
 
@@ -101,7 +101,7 @@ didáctico.
 ### Cuatro. Telemetría de consumo
 
 En el Estado 1 no solemos saber si `<Toast>` se usa mil veces al día o
-ninguna. En el Estado 2, con OTLP hacia Grafana o PostHog, sabemos qué
+ninguna. En el Estado 2, con OTLP (OpenTelemetry Protocol, estándar abierto para emitir métricas y trazas) hacia Grafana o PostHog, sabemos qué
 componentes se renderizan, en qué rutas, con qué props, por humanos o por
 agentes. Esa telemetría es el feedback que el sistema necesita para
 evolucionar sin adivinar.
@@ -120,7 +120,7 @@ sistema se usan menos de diez veces al mes. Material para una poda.
 
 ### Cinco. Exposición vía MCP
 
-El Model Context Protocol, ratificado en 2024 y maduro en 2026, permite a
+El [Model Context Protocol](https://www.anthropic.com/news/model-context-protocol), ratificado en 2024 y maduro en 2026, permite a
 un servidor publicar herramientas que un cliente LLM consume de forma
 estructurada. Un `mcp.sistema.empresa.com` puede exponer:
 
@@ -169,7 +169,7 @@ Las seis capas del Estado 1 siguen siendo las mismas (átomo, compuesto, regla, 
   numero="061"
   ratio="1-1"
 />
-- **El desmontaje es atómico**. Un componente compuesto (`<Card>`) se descompone explícitamente en sus unidades recombinables (`<Surface>` + `<Stack>` + `<Heading>` + `<Action>`). El agente puede recomponer dentro del espacio declarado sin inventar primitivos.
+- **El desmontaje es atómico y declarado**. Criterio de madurez: para cada componente compuesto (`<Card>`, `<Dialog>`, `<Form>`), las unidades recombinables están nombradas y son consumibles por separado (`<Surface>` + `<Stack>` + `<Heading>` + `<Action>`). El agente puede recomponer dentro del espacio declarado sin inventar primitivos.
 - **Los descartes se catalogan**. Las variants propuestas y rechazadas se documentan con año y motivo. Un compendio del Estado 2 no es solo la lista de lo que existe: es también la lista de lo que se rechazó y por qué. La memoria negativa protege del reinventar.
 
 ## El riesgo que no conviene esconder

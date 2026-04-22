@@ -46,7 +46,7 @@ y que <em>declara</em> cuándo lo hace.
 
 ## La tesis
 
-Un componente plástico, como un material plástico, mantiene su materia (tokens, contratos, estructura semántica) y adopta formas distintas según el contexto. En un sistema agéntico con Estado 3 activado, el contexto puede ser hora local del lector, preferencia de esquema de color, modo reducido de movimiento, tipo de dispositivo, velocidad de lectura, idioma, región geográfica del caso de estudio, bandwidth disponible, postura del dispositivo.
+Un componente plástico, como un material plástico, mantiene su materia (tokens, contratos, estructura semántica) y adopta formas distintas según el contexto. En un sistema agéntico con Estado 3 activado, ese contexto tiene dos naturalezas. Señales del sistema operativo: hora local del lector, preferencia de esquema de color, modo reducido de movimiento. Señales del entorno: tipo de dispositivo, velocidad de lectura, idioma, región geográfica del caso de estudio, bandwidth disponible, postura del dispositivo.
 
 Con toda esa información, y solo esa (sin PII, sin perfilado, sin seguimiento entre sitios), un agente regenera una variante del componente que mejora la experiencia para ese lector concreto. Y lo declara.
 
@@ -68,7 +68,7 @@ obra se explica.
 
 <DiagramaCicloVida />
 
-Cinco estados. Los cuatro primeros están en producción hoy (en sistemas maduros; no en esta web todavía). El quinto, el plástico, es el que esta página demuestra parcialmente con reglas deterministas.
+Cinco estados: definición, distribución, consumo, deprecación y regeneración plástica. Los cuatro primeros están en producción hoy (en sistemas maduros; no en esta web todavía). El quinto, el plástico, es el que esta página demuestra parcialmente con reglas deterministas.
 
 ## Cinco demos ejecutadas
 
@@ -163,7 +163,7 @@ La séptima regla es la que separa un Estado 3 serio de una copia *techno-soluti
 ### Lo que hay hoy
 
 - HTML semántico y progresive enhancement.
-- CSS con `oklch()` (Baseline cross-browser desde mayo de 2023).
+- CSS con [`oklch()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch) (Baseline cross-browser desde mayo de 2023).
 - `Intl.DateTimeFormat` (ECMAScript 2012).
 - `localStorage` (Web Storage API, 2009).
 - `IntersectionObserver` (Chrome 51 en 2016, cross-browser estable desde Safari 12.1 en marzo de 2019).
@@ -172,9 +172,9 @@ La séptima regla es la que separa un Estado 3 serio de una copia *techno-soluti
 ### Lo que vendrá en Fase 3
 
 - Astro endpoint `/api/chat` con Claude Sonnet (o sucesor). Prompts de restricción fuertes.
-- MCP server propio en `mcp.tresestados.design`. Expone `list_tokens`, `get_component_contract`, `search_corpus`, `validate_composition`, `render_preview`.
-- `pgvector` en Supabase para RAG sobre el corpus MDX. Ver técnica en [Nº 007](/compendio/tecnicas/rag-chunking-coherente).
-- OPA en WASM en el edge evaluando cada composición propuesta.
+- [MCP](https://www.anthropic.com/news/model-context-protocol) server propio en `mcp.tresestados.design`. Expone `list_tokens`, `get_component_contract`, `search_corpus`, `validate_composition`, `render_preview`.
+- `pgvector` en [Supabase](https://supabase.com/) para RAG sobre el corpus MDX. Ver técnica en [Nº 007](/compendio/tecnicas/rag-chunking-coherente).
+- [OPA](https://www.openpolicyagent.org/) en WASM en el edge evaluando cada composición propuesta.
 - Vista previa en `<iframe sandbox>` con CSP estricta y Shadow DOM.
 
 Nada de esto está activo hoy. El Estado 3 completo es la ambición declarada, no la realización presente. La Fase 1 ya demuestra que una parte del Estado 3 (plasticidad por policy, sin agente) es posible con herramientas deterministas publicadas en 1995 (CSS), 2012 (`Intl`) y 2023 (`oklch()`).

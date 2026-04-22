@@ -16,7 +16,7 @@ import Marginalia from "../../../components/Marginalia.astro";
 
 Permite que un visitante —humano o agente— pida una pieza de UI en lenguaje natural, y obtenga una instancia renderizada en vivo que respeta estrictamente los tokens y reglas publicados en el corpus del sitio. La diferencia con pedírselo a un chatbot cualquiera es que el modelo no puede inventar: cada decisión queda citada contra una ficha, cada color queda validado contra la paleta canónica, cada combinación prohibida queda rechazada explícitamente.
 
-Es la séptima regla del Estado 3 llevada al límite. Si el design system publica reglas, las reglas se ejecutan. Si se quedan en documentación, no eran reglas.
+Es la séptima regla del [Estado 3](/estados/estado-3) llevada al límite. Si el design system publica reglas, las reglas se ejecutan. Si se quedan en documentación, no eran reglas.
 
 ## El contrato editorial antes que el contrato técnico
 
@@ -30,10 +30,12 @@ Lo que quedaría fuera es una generación libre sin guardrails. Ese camino exist
 
 ## Arquitectura ligera, deliberadamente
 
+*Veintinueve MDX, sesenta a ciento veinte vectores, coste mensual en céntimos.*
+
 El corpus de este sitio son veintinueve MDX. Chunkeados a seiscientos tokens quedan entre sesenta y ciento veinte vectores. Para ese volumen, montar Neon Postgres con pgvector es matar moscas a cañonazos. El stack elegido es deliberadamente pequeño:
 
 - **Build**: un script Node (`scripts/build-embeddings.mjs`) recorre los MDX, trocea por H2, embeddea con Voyage-3 y escribe `public/corpus-embeddings.json`. Cache por hash en `.embeddings-cache/` para no quemar tokens en cada deploy. El JSON viaja versionado con el sitio.
-- **Runtime**: una única función Netlify (`netlify/functions/generate.ts`). Recibe el prompt, lo embeddea como query, hace top-k en memoria (coseno, con boost por tipo y familia), construye contexto citado, llama a Claude con *structured output*, valida paleta, devuelve JSON.
+- **Runtime**: una única función [Netlify](https://www.netlify.com/) (`netlify/functions/generate.ts`). Recibe el prompt, lo embeddea como query, hace top-k en memoria (coseno, con boost por tipo y familia), construye contexto citado, llama a Claude con *structured output*, valida paleta, devuelve JSON.
 - **Cliente**: un componente Astro vanilla con un `<iframe sandbox srcdoc>` para aislar estilos.
 
 Coste mensual previsto para tráfico editorial: céntimos. Si el sitio creciera un orden de magnitud, migrar a pgvector es un cambio de dos archivos.
@@ -72,3 +74,5 @@ Por diseño, no por pereza:
 ## Cuándo tiene sentido portar esto a tu sistema
 
 Si el corpus cabe en memoria, si las reglas son explicables en prosa, si la paleta es cerrada, si te importa más la trazabilidad que el "wow" del demo: ahora. Si ninguno de esos criterios se cumple, probablemente necesites algo más parecido a un agent retrieval system en condiciones, con base de datos vectorial, políticas OPA, y un equipo dedicado. Para la mayoría de design systems editoriales o de producto pequeño-mediano, la versión ligera que este sitio usa es suficiente y, lo que importa más, es auditable.
+
+Para el caso contrario —corpus que ya no cabe en memoria—, la ficha de referencia es [Nº 007 · RAG con chunking coherente](/compendio/tecnicas/rag-chunking-coherente).

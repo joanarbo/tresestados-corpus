@@ -38,7 +38,7 @@ Sus piezas canónicas son conocidas:
   Design Tokens Community Group (DTCG) format 2025.10.
 - **Componentes**: Button, Input, Card, Modal, Dialog, Toast, DataTable.
   Implementados una vez, documentados con props estables, versionados.
-- **Documentación**: Storybook o similar. Prosa editorial para el diseñador
+- **Documentación**: [Storybook](https://storybook.js.org/) o similar. Prosa editorial para el diseñador
   y el frontend. Ejemplos canónicos por componente.
 - **Contribución**: RFCs, design reviews, versioning semántico, changelog.
 - **Governance**: por convención humana. Pull requests, revisiones,
@@ -94,7 +94,7 @@ esté escrito. Un frontend sabe que `space.4` es "ni tan pequeño como un
 inset interno, ni tan grande como una separación de sección" aunque nadie
 lo haya codificado.
 
-Un agente LLM <em>no</em> sabe eso. O peor: lo infiere, y a veces infiere
+Un agente LLM (Large Language Model) <em>no</em> sabe eso. O peor: lo infiere, y a veces infiere
 correctamente, y otras veces infiere un `variant="destructive-outline"`
 que no existe. La documentación implícita que hace viable el Estado 1 para
 humanos es lo que lo vuelve frágil frente a máquinas.
@@ -114,7 +114,7 @@ ovillo primero.
 
 ## La decomposición del sistema
 
-El Método Mendeléyev desmonta el design system en seis capas nombradas. Cada una tiene su contrato y su dominio de variación. El Estado 1 bien ejecutado ya trabaja sobre cinco de ellas; lo que le falta al Estado 1 para pasar al Estado 2 no son capas nuevas, sino que las existentes se vuelvan auditables por máquina.
+El Método Mendeléyev desmonta el design system en seis capas nombradas. Cada una tiene su contrato y su dominio de variación. El Estado 1 bien ejecutado ya trabaja sobre cinco de ellas; lo que le falta al Estado 1 para pasar al Estado 2 no son capas nuevas, sino que las existentes se vuelvan auditables por máquina. La utilidad operativa de la decomposición: cuando un diseñador o un agente propone un cambio, la capa a la que afecta determina quién puede aprobarlo y qué se rompe aguas abajo.
 
 - **Átomo** = token primitivo (`color.red.500`, `space.4`, `duration.120`). Valor sin intención.
 - **Compuesto** = token semántico (`color.action.primary`, `space.input.y`). Primitivo más intención editorial.
@@ -123,7 +123,7 @@ El Método Mendeléyev desmonta el design system en seis capas nombradas. Cada u
 - **Familia** = conjunto de piezas emparentadas (Inputs, Feedback, Overlays).
 - **Estado** = comportamiento temporal (hover, focus, loading, disabled).
 
-Lo que falta al Estado 1 es la catalogación exhaustiva: que cada capa esté nombrada y auditable. Storybook cubre la pieza. Los tokens cubren átomo y compuesto. La familia vive en la documentación. La regla vive en la convención humana, no en código. El estado se testea desigualmente. La exhaustividad es lo que separa un Estado 1 maduro de uno frágil.
+Lo que falta al Estado 1 es la catalogación exhaustiva: que cada capa esté nombrada y auditable. Storybook cubre la pieza. Los tokens cubren átomo y compuesto. La familia vive en la documentación. La regla vive en la convención humana, no en código. El estado se testea desigualmente. La exhaustividad es lo que separa un Estado 1 maduro de uno frágil. Cómo esta decomposición se vuelve auditable por máquina se desarrolla en [Estado 2](/estados/estado-2) y en la técnica [Nº 007 · RAG con chunking coherente](/compendio/tecnicas/rag-chunking-coherente).
 
 ## Qué hacer si estás en el Estado 1
 

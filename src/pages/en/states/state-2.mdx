@@ -61,14 +61,14 @@ industry.
 
 ### Two. Contract testing with strict schemas
 
-A Button in State 1 has props documented in Storybook. A Button in
+A Button in State 1 has props documented in [Storybook](https://storybook.js.org/). A Button in
 State 2 also has a JSON schema describing which props are valid,
 which combinations are forbidden, which tokens it consumes. When an
 agent tries to compose `<Button variant="destructive-outline-ghost">`,
 the schema rejects. The agent receives an understandable error. It
 retries within the permitted space.
 
-Tools of 2026: Storybook Interactions with `play` functions, Chromatic
+Tools of 2026: Storybook Interactions with `play` functions, [Chromatic](https://www.chromatic.com/)
 TurboSnap, custom validators with Zod or JSON Schema. The principle:
 nothing the agent can propose should reach production without passing
 through the contract. See the [full fiche of the Button primary](/compendio/componentes/button-primary)
@@ -77,7 +77,7 @@ five variants discarded along the way (fiche in Spanish in Phase 1).
 
 ### Three. Policies as code
 
-Open Policy Agent (OPA) has been in the infrastructure world for
+[Open Policy Agent (OPA)](https://www.openpolicyagent.org/) has been in the infrastructure world for
 years. Translating it to design systems is direct: rules written in
 Rego that evaluate compositions before they render. Typical rules:
 
@@ -95,7 +95,7 @@ material.
 ### Four. Consumption telemetry
 
 In State 1 we usually do not know whether `<Toast>` is used a
-thousand times a day or none. In State 2, with OTLP flowing to
+thousand times a day or none. In State 2, with OTLP (OpenTelemetry Protocol, an open standard for emitting metrics and traces) flowing to
 Grafana or PostHog, we know which components render, on which routes,
 with which props, by humans or by agents. That telemetry is the
 feedback the system needs to evolve without guessing.
@@ -114,7 +114,7 @@ system are used fewer than ten times a month. Material for pruning.
 
 ### Five. Exposure via MCP
 
-The Model Context Protocol, published in late 2024 and mature by
+The [Model Context Protocol](https://www.anthropic.com/news/model-context-protocol), published in late 2024 and mature by
 2026, allows a server to publish tools that an LLM client consumes in
 a structured way. An `mcp.system.company.com` can expose:
 
@@ -164,10 +164,11 @@ convention. Four operational moves mark the leap:
   as hex, 2022 as semantic alias, 2024 as OKLCH, 2025 with
   `$extensions.policy`). Genealogy allows the agent to understand the
   intent of a historical change and not only the current value.
-- **Dismantling is atomic**. A compound component (`<Card>`) is
-  explicitly decomposed into its recombinable units (`<Surface>` +
-  `<Stack>` + `<Heading>` + `<Action>`). The agent can recombine
-  inside the declared space without inventing primitives.
+- **Dismantling is atomic and declared**. Maturity criterion: for each
+  compound component (`<Card>`, `<Dialog>`, `<Form>`), the recombinable
+  units are named and consumable separately (`<Surface>` + `<Stack>` +
+  `<Heading>` + `<Action>`). The agent can recombine inside the
+  declared space without inventing primitives.
 - **Discards are catalogued**. Proposed and rejected variants are
   documented with year and reason. A State 2 compendium is not just
   the list of what exists: it is also the list of what was rejected
