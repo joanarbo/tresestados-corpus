@@ -101,7 +101,7 @@ didáctico.
 ### Cuatro. Telemetría de consumo
 
 En el Estado 1 no solemos saber si `<Toast>` se usa mil veces al día o
-ninguna. En el Estado 2, con OTLP hacia Grafana o PostHog, sabemos qué
+ninguna. En el Estado 2, con OTLP (OpenTelemetry Protocol, estándar abierto para emitir métricas y trazas) hacia Grafana o PostHog, sabemos qué
 componentes se renderizan, en qué rutas, con qué props, por humanos o por
 agentes. Esa telemetría es el feedback que el sistema necesita para
 evolucionar sin adivinar.
@@ -169,7 +169,7 @@ Las seis capas del Estado 1 siguen siendo las mismas (átomo, compuesto, regla, 
   numero="061"
   ratio="1-1"
 />
-- **El desmontaje es atómico**. Un componente compuesto (`<Card>`) se descompone explícitamente en sus unidades recombinables (`<Surface>` + `<Stack>` + `<Heading>` + `<Action>`). El agente puede recomponer dentro del espacio declarado sin inventar primitivos.
+- **El desmontaje es atómico y declarado**. Criterio de madurez: para cada componente compuesto (`<Card>`, `<Dialog>`, `<Form>`), las unidades recombinables están nombradas y son consumibles por separado (`<Surface>` + `<Stack>` + `<Heading>` + `<Action>`). El agente puede recomponer dentro del espacio declarado sin inventar primitivos.
 - **Los descartes se catalogan**. Las variants propuestas y rechazadas se documentan con año y motivo. Un compendio del Estado 2 no es solo la lista de lo que existe: es también la lista de lo que se rechazó y por qué. La memoria negativa protege del reinventar.
 
 ## El riesgo que no conviene esconder

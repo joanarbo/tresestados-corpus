@@ -30,6 +30,8 @@ Lo que quedaría fuera es una generación libre sin guardrails. Ese camino exist
 
 ## Arquitectura ligera, deliberadamente
 
+*Veintinueve MDX, sesenta a ciento veinte vectores, coste mensual en céntimos.*
+
 El corpus de este sitio son veintinueve MDX. Chunkeados a seiscientos tokens quedan entre sesenta y ciento veinte vectores. Para ese volumen, montar Neon Postgres con pgvector es matar moscas a cañonazos. El stack elegido es deliberadamente pequeño:
 
 - **Build**: un script Node (`scripts/build-embeddings.mjs`) recorre los MDX, trocea por H2, embeddea con Voyage-3 y escribe `public/corpus-embeddings.json`. Cache por hash en `.embeddings-cache/` para no quemar tokens en cada deploy. El JSON viaja versionado con el sitio.
@@ -72,3 +74,5 @@ Por diseño, no por pereza:
 ## Cuándo tiene sentido portar esto a tu sistema
 
 Si el corpus cabe en memoria, si las reglas son explicables en prosa, si la paleta es cerrada, si te importa más la trazabilidad que el "wow" del demo: ahora. Si ninguno de esos criterios se cumple, probablemente necesites algo más parecido a un agent retrieval system en condiciones, con base de datos vectorial, políticas OPA, y un equipo dedicado. Para la mayoría de design systems editoriales o de producto pequeño-mediano, la versión ligera que este sitio usa es suficiente y, lo que importa más, es auditable.
+
+Para el caso contrario —corpus que ya no cabe en memoria—, la ficha de referencia es [Nº 007 · RAG con chunking coherente](/compendio/tecnicas/rag-chunking-coherente).

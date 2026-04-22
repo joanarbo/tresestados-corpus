@@ -20,6 +20,7 @@ Esta receta da retorno cuando:
 - Las fuentes son independientes entre sí (no requieren contexto compartido).
 - El criterio de síntesis lo aplica el humano o un orquestador único al final.
 - El coste de un solo prompt larguísimo (con todas las fuentes en contexto) supera al de N prompts paralelos.
+- El equipo tiene a alguien capaz de auditar la salida de cada subagente sin depender del orquestador. Sin esa capacidad humana de auditoría, la ganancia de paralelismo se convierte en multiplicación de error.
 
 No la apliques cuando las fuentes se referencian unas a otras y el orden de lectura importa. En ese caso lo correcto es un único agente con contexto secuencial.
 
